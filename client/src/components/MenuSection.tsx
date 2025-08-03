@@ -46,6 +46,14 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
     return <UtensilsCrossed className="w-5 h-5" />;
   };
 
+  const getCategoryImage = (category: string) => {
+    const cat = category.toLowerCase();
+    if (cat.includes('fingerfood')) {
+      return '/attached_assets/egusi_1754263628408.avif';
+    }
+    return null;
+  };
+
   if (isLoading) {
     return (
       <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
@@ -220,18 +228,34 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {Object.entries(groupedMenu).map(([category, subcategories]) => {
               const itemCount = Object.values(subcategories).flat().length;
+              const categoryImage = getCategoryImage(category);
               
               return (
                 <Button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
                   variant="outline"
-                  className="h-auto p-6 flex flex-col items-center gap-3 text-left hover:bg-restaurant-primary hover:text-white hover:border-restaurant-primary transition-all group"
+                  className="h-auto p-0 overflow-hidden flex flex-col hover:bg-restaurant-primary hover:text-white hover:border-restaurant-primary transition-all group relative"
                 >
-                  <div className="text-restaurant-primary group-hover:text-white">
-                    {getCategoryIcon(category)}
+                  {/* Category Image or Icon */}
+                  <div className="w-full h-32 bg-gray-100 flex items-center justify-center relative overflow-hidden">
+                    {categoryImage ? (
+                      <img
+                        src={categoryImage}
+                        alt={category}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="text-restaurant-primary group-hover:text-white scale-150">
+                        {getCategoryIcon(category)}
+                      </div>
+                    )}
+                    {/* Overlay for better text readability */}
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-restaurant-primary/30 transition-colors"></div>
                   </div>
-                  <div className="text-center">
+                  
+                  {/* Category Info */}
+                  <div className="p-4 text-center w-full">
                     <h4 className="font-bold text-lg uppercase text-restaurant-dark group-hover:text-white">
                       {category}
                     </h4>
