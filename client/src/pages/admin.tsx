@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,13 @@ import { useWebSocket } from "@/hooks/useWebSocket";
 
 export default function AdminPage() {
   const { isConnected } = useWebSocket();
+  
+  // Request notification permission on admin page load
+  useEffect(() => {
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission();
+    }
+  }, []);
 
   const { data: notifications = [] } = useQuery<Notification[]>({
     queryKey: ["/api/notifications/unread"],
@@ -152,6 +159,33 @@ export default function AdminPage() {
       </header>
 
       <div className="container mx-auto p-6">
+        {/* Urgent Notifications Banner */}
+        {notifications.length > 0 && (
+          <div className="mb-6 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-lg p-4 shadow-lg animate-pulse">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                <Bell className="w-6 h-6 animate-bounce" />
+                <div>
+                  <h3 className="font-bold text-lg">
+                    🔥 {notifications.length} NOUVELLE{notifications.length > 1 ? 'S' : ''} COMMANDE{notifications.length > 1 ? 'S' : ''} !
+                  </h3>
+                  <p className="text-sm opacity-90">
+                    {notifications.slice(0, 2).map(notif => notif.message).join(' • ')}
+                  </p>
+                </div>
+              </div>
+              <Button 
+                variant="secondary" 
+                size="sm"
+                className="bg-white text-orange-600 hover:bg-gray-100"
+                onClick={() => notifications.forEach(notif => markAsReadMutation.mutate(notif.id))}
+              >
+                Marquer comme lues
+              </Button>
+            </div>
+          </div>
+        )}
+
         {/* Stats Overview */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
           <Card className="bg-white shadow-lg">
