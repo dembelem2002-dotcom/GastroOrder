@@ -1,0 +1,88 @@
+# Overview
+
+This is a QR code-based restaurant ordering system called "D-Gastro24" that enables customers to scan QR codes at tables to view menus and place orders. The system features a React frontend for customer ordering, an Express.js backend with WebSocket support for real-time notifications, and an admin dashboard for managing orders. The application is designed for German restaurants with multilingual support and uses modern web technologies including shadcn/ui components, Tailwind CSS, and Drizzle ORM for database management.
+
+# User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+# System Architecture
+
+## Frontend Architecture
+- **Framework**: React 18 with TypeScript and Vite for fast development
+- **UI Library**: shadcn/ui components built on Radix UI primitives for accessible, customizable components
+- **Styling**: Tailwind CSS with custom restaurant theme variables and responsive design
+- **State Management**: TanStack Query (React Query) for server state management and caching
+- **Routing**: Wouter for lightweight client-side routing
+- **Forms**: React Hook Form with Zod validation for type-safe form handling
+
+## Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **Real-time Communication**: WebSocket server for live order notifications to admin dashboard
+- **API Design**: RESTful API endpoints with consistent error handling and request logging
+- **Development**: Hot reload with Vite integration for seamless full-stack development
+
+## Data Storage
+- **Database**: PostgreSQL with Drizzle ORM for type-safe database operations
+- **Schema Management**: Drizzle Kit for database migrations and schema changes
+- **Fallback Storage**: In-memory storage implementation for development/testing
+- **Connection**: Neon Database serverless PostgreSQL for production deployment
+
+## Database Schema
+- **Users**: Admin authentication with username/password
+- **Menu Items**: Product catalog with descriptions, prices, categories, images, and availability
+- **Orders**: Customer orders with table numbers, item lists, totals, and status tracking
+- **Notifications**: Real-time alerts for new orders and status updates
+
+## Authentication & Authorization
+- **Session Management**: Express sessions with PostgreSQL session store
+- **Admin Access**: Simple username/password authentication for restaurant staff
+- **Customer Access**: Table-based access via QR codes (no customer authentication required)
+
+## Real-time Features
+- **WebSocket Integration**: Bidirectional communication for instant order notifications
+- **Live Updates**: Automatic refresh of order status and admin dashboard
+- **Connection Management**: Automatic reconnection and error handling for WebSocket clients
+
+## Mobile-First Design
+- **Responsive Layout**: Optimized for mobile devices (primary customer interface)
+- **Touch-Friendly**: Large buttons and intuitive gestures for smartphone users
+- **Progressive Enhancement**: Works on all devices from mobile to desktop
+
+## Development Features
+- **Type Safety**: Full TypeScript coverage across frontend, backend, and shared schemas
+- **Code Sharing**: Shared types and schemas between client and server
+- **Development Tools**: Hot reload, error overlays, and development banner integration
+- **Build System**: Optimized production builds with code splitting and tree shaking
+
+# External Dependencies
+
+## Database Services
+- **Neon Database**: Serverless PostgreSQL hosting with connection pooling
+- **PostgreSQL**: Primary database engine for persistent data storage
+
+## UI Framework
+- **Radix UI**: Headless component primitives for accessibility and customization
+- **shadcn/ui**: Pre-built component library with consistent design system
+- **Lucide React**: Icon library for modern, consistent iconography
+
+## Development Tools
+- **Vite**: Build tool and development server with React plugin
+- **Drizzle**: Database ORM with TypeScript support and migration tools
+- **TanStack Query**: Data fetching and caching library for API state management
+
+## Runtime Dependencies
+- **Express.js**: Web application framework for Node.js backend
+- **WebSocket (ws)**: Real-time bidirectional communication library
+- **React Router (Wouter)**: Lightweight routing for single-page application
+- **Tailwind CSS**: Utility-first CSS framework for rapid UI development
+
+## Validation & Forms
+- **Zod**: TypeScript-first schema validation library
+- **React Hook Form**: Performant forms with easy validation integration
+- **Hookform Resolvers**: Bridge between React Hook Form and Zod validation
+
+## Session Management
+- **connect-pg-simple**: PostgreSQL session store for Express sessions
+- **Express Session**: Server-side session management middleware

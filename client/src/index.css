@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(60, 54%, 96%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Restaurant-specific colors */
+  --restaurant-primary: hsl(20, 59%, 27%);
+  --restaurant-secondary: hsl(39, 77%, 67%);
+  --restaurant-success: hsl(120, 60%, 34%);
+  --restaurant-warning: hsl(30, 100%, 50%);
+  --restaurant-bg: hsl(60, 54%, 96%);
+  --restaurant-dark: hsl(0, 0%, 17%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-restaurant-primary {
+    background-color: var(--restaurant-primary);
+  }
+  
+  .bg-restaurant-secondary {
+    background-color: var(--restaurant-secondary);
+  }
+  
+  .bg-restaurant-success {
+    background-color: var(--restaurant-success);
+  }
+  
+  .bg-restaurant-warning {
+    background-color: var(--restaurant-warning);
+  }
+  
+  .bg-restaurant-bg {
+    background-color: var(--restaurant-bg);
+  }
+  
+  .bg-restaurant-dark {
+    background-color: var(--restaurant-dark);
+  }
+  
+  .text-restaurant-primary {
+    color: var(--restaurant-primary);
+  }
+  
+  .text-restaurant-secondary {
+    color: var(--restaurant-secondary);
+  }
+  
+  .text-restaurant-success {
+    color: var(--restaurant-success);
+  }
+  
+  .text-restaurant-warning {
+    color: var(--restaurant-warning);
+  }
+  
+  .text-restaurant-dark {
+    color: var(--restaurant-dark);
+  }
+  
+  .border-restaurant-primary {
+    border-color: var(--restaurant-primary);
+  }
+  
+  .border-restaurant-secondary {
+    border-color: var(--restaurant-secondary);
+  }
+  
+  .border-restaurant-success {
+    border-color: var(--restaurant-success);
+  }
+  
+  .border-restaurant-warning {
+    border-color: var(--restaurant-warning);
+  }
+  
+  .hover\:bg-restaurant-primary\/90:hover {
+    background-color: hsl(from var(--restaurant-primary) h s l / 0.9);
+  }
+  
+  .hover\:bg-restaurant-success\/90:hover {
+    background-color: hsl(from var(--restaurant-success) h s l / 0.9);
+  }
+  
+  .hover\:bg-restaurant-primary\/10:hover {
+    background-color: hsl(from var(--restaurant-primary) h s l / 0.1);
+  }
+  
+  .hover\:bg-restaurant-success\/10:hover {
+    background-color: hsl(from var(--restaurant-success) h s l / 0.1);
+  }
+  
+  .bg-restaurant-warning\/10 {
+    background-color: hsl(from var(--restaurant-warning) h s l / 0.1);
+  }
+  
+  .border-restaurant-warning\/20 {
+    border-color: hsl(from var(--restaurant-warning) h s l / 0.2);
+  }
+  
+  .border-restaurant-secondary\/20 {
+    border-color: hsl(from var(--restaurant-secondary) h s l / 0.2);
+  }
+}
