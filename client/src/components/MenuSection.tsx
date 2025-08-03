@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft } from "lucide-react";
+import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft, GlassWater } from "lucide-react";
 import { useState } from "react";
 import type { MenuItem } from "@shared/schema";
 
@@ -37,12 +37,18 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
 
   const getCategoryIcon = (category: string) => {
     const cat = category.toLowerCase();
+    // Specific icon for "Boissons" category
+    if (cat === 'boissons') {
+      return <GlassWater className="w-5 h-5" />;
+    }
+    // Legacy drink categories
     if (cat.includes('drink') || cat.includes('alkohol') || cat.includes('juice') || cat.includes('wein') || cat.includes('bier') || cat.includes('shot') || cat.includes('cognac') || cat.includes('wodka') || cat.includes('whiskey') || cat.includes('champagne') || cat.includes('sekt') || cat.includes('wine') || cat.includes('coctail')) {
       return <Wine className="w-5 h-5" />;
     }
     if (cat.includes('hot') || cat.includes('coffee') || cat.includes('tea')) {
       return <Coffee className="w-5 h-5" />;
     }
+    // Default icon for food/"Plats" and other categories
     return <UtensilsCrossed className="w-5 h-5" />;
   };
 
