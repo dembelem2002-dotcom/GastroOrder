@@ -161,7 +161,7 @@ export default function ClientPage() {
         {/* Mobile Navigation Tabs */}
         <div className="lg:hidden mb-6">
           <Tabs defaultValue="menu" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="menu" className="flex items-center space-x-2">
                 <MenuIcon className="w-4 h-4" />
                 <span>Menü</span>
@@ -169,9 +169,6 @@ export default function ClientPage() {
               <TabsTrigger value="orders" className="flex items-center space-x-2">
                 <History className="w-4 h-4" />
                 <span>Bestellungen</span>
-              </TabsTrigger>
-              <TabsTrigger value="notifications" className="flex items-center space-x-2">
-                <span>Updates</span>
               </TabsTrigger>
             </TabsList>
             
@@ -181,10 +178,6 @@ export default function ClientPage() {
             
             <TabsContent value="orders" className="mt-6">
               <OrderHistory tableNumber={tableNumber} />
-            </TabsContent>
-            
-            <TabsContent value="notifications" className="mt-6">
-              <CustomerNotifications tableNumber={tableNumber} />
             </TabsContent>
           </Tabs>
         </div>
@@ -198,7 +191,6 @@ export default function ClientPage() {
 
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-6">
-            <CustomerNotifications tableNumber={tableNumber} />
             <OrderSummary
               orderItems={orderItems}
               onUpdateQuantity={handleUpdateQuantity}
