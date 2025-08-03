@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useParams } from "wouter";
 import { ShoppingCart, Menu as MenuIcon, X, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import MenuSection from "@/components/MenuSection";
 import OrderSummary from "@/components/OrderSummary";
 import OrderHistory from "@/components/OrderHistory";
 import CustomerNotifications from "@/components/CustomerNotifications";
+import OrderConfirmation from "@/components/OrderConfirmation";
 import Header from "@/components/Header";
 import TableSelector from "@/components/TableSelector";
 import { useToast } from "@/hooks/use-toast";
@@ -20,7 +21,14 @@ export default function ClientPage() {
   const [tableNumber, setTableNumber] = useState<number | null>(null);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [showMobileCart, setShowMobileCart] = useState(false);
+  const [lastOrder, setLastOrder] = useState<any>(null);
+  const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
   const { toast } = useToast();
+
+  // Fetch menu items
+  const { data: menuItems = [] } = useQuery({
+    queryKey: ["/api/menu"],
+  });
 
   // Handle table number from URL parameters (QR code scanning)
   useEffect(() => {
@@ -50,13 +58,11 @@ export default function ClientPage() {
         status: "pending",
       });
     },
-    onSuccess: () => {
-      toast({
-        title: "Bestellung erfolgreich!",
-        description: "Ihre Bestellung wurde an die Küche weitergeleitet.",
-      });
+    onSuccess: (data: any) => {
       setOrderItems([]);
       setShowMobileCart(false);
+      setLastOrder(data);
+      setShowOrderConfirmation(true);
       queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
       queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
       queryClient.invalidateQueries({ queryKey: ["/api/stats/today"] });
@@ -113,9 +119,34 @@ export default function ClientPage() {
     return orderItems.reduce((sum, item) => sum + item.quantity, 0);
   }, [orderItems]);
 
+  const handleContinueShopping = () => {
+    setShowOrderConfirmation(false);
+    setLastOrder(null);
+  };
+
+  const handleViewOrders = () => {
+    setShowOrderConfirmation(false);
+    setLastOrder(null);
+    // Could add navigation to orders tab here
+  };
+
   // Show table selector if no table is selected
   if (!tableNumber) {
     return <TableSelector onTableSelect={setTableNumber} />;
+  }
+
+  // Show order confirmation if just placed an order
+  if (showOrderConfirmation && lastOrder) {
+    return (
+      <div className="min-h-screen bg-restaurant-bg">
+        <OrderConfirmation
+          order={lastOrder}
+          menuItems={menuItems as MenuItem[]}
+          onContinueShopping={handleContinueShopping}
+          onViewOrders={handleViewOrders}
+        />
+      </div>
+    );
   }
 
   return (
