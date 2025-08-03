@@ -1,0 +1,66 @@
+// 📌 Système de commande QR pour le restaurant https://d-gastro24.de/stg
+// Frontend en React avec Tailwind, backend simple simulé (Firebase ou WebSocket à intégrer pour notifications en temps réel)
+
+import { useState, useEffect } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+const MENU = [
+  { id: 1, name: "Schnitzel mit Pommes", price: 12 },
+  { id: 2, name: "Bratwurst mit Sauerkraut", price: 9 },
+  { id: 3, name: "Veggie-Burger", price: 10 },
+];
+
+let notificationId = 0;
+
+export default function QRBestellungSystem() {
+  const [bestellung, setBestellung] = useState([]);
+  const [notifs, setNotifs] = useState([]);
+
+  const handleBestellen = (item) => {
+    setBestellung((prev) => [...prev, item]);
+    setNotifs((prev) => [
+      { id: ++notificationId, text: `Neue Bestellung: ${item.name}` },
+      ...prev,
+    ]);
+  };
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+      <div>
+        <h1 className="text-2xl font-bold mb-4">🍽️ Menü – D-Gastro24</h1>
+        {MENU.map((item) => (
+          <Card key={item.id} className="mb-2">
+            <CardContent className="flex justify-between items-center p-4">
+              <div>
+                <p className="font-semibold">{item.name}</p>
+                <p className="text-sm">{item.price}€</p>
+              </div>
+              <Button onClick={() => handleBestellen(item)}>
+                Jetzt bestellen
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+        <p className="mt-4 text-sm text-gray-500">💰 Zahlung nur in bar beim Servicepersonal.</p>
+      </div>
+
+      <div>
+        <h2 className="text-xl font-bold mb-4">📋 Admin-Dashboard</h2>
+        <div className="border p-2 rounded h-64 overflow-y-auto">
+          {notifs.length === 0 ? (
+            <p className="text-gray-500">Keine Bestellungen</p>
+          ) : (
+            notifs.map((n) => (
+              <div key={n.id} className="border-b py-1 text-sm">
+                {n.text}
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
