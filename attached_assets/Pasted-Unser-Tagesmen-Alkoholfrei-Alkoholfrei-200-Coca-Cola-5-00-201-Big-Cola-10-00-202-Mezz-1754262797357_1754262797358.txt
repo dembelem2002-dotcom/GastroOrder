@@ -1,0 +1,278 @@
+Unser Tagesmenü
+Alkoholfrei
+Alkoholfrei
+200. Coca Cola
+5,00 €
+201. Big Cola
+10,00 €
+202. Mezzo-Mix
+5,00 €
+203. Sprite
+4,00 €
+204. Fanta 
+5,00 €
+205. Cola Light
+5,00 €
+206. Cola Zero
+5,00 €
+207. Wasser Still
+3,00 €
+208. Wasser Spritzig 
+3,00 €
+Energy
+210. Red Bull
+5,00 €
+211. Smirnoff ice
+5,00 €
+212. Oragin
+4,00 €
+Fresh Juice
+Fresh Juice
+220. Orange
+5,00 €
+221. Orangen Saft
+5,00 €
+222. Pineapple
+5,00 €
+223. Ananas Saft 
+5,00 €
+224. Watermelon
+5,00 €
+225. Wassermelonen Saft
+5,00 €
+226. Mix Juice
+5,00 €
+227. Gemischten Saft
+5,00 €
+Wein
+Wein
+230. Dry wine
+30,00 €
+231. Red wine
+30,00 €
+232. White Wine
+30,00 €
+233. White sweet wine
+30,00 €
+234. Red sweet wine
+30,00 €
+235. Rose Wein
+30,00 €
+236. Prosecco
+30,00 €
+Bier
+Bier
+240. Heineken
+5,00 €
+241. Guiness
+5,00 €
+242. Corona
+5,00 €
+243. Becks
+5,00 €
+244. Warsteiner
+5,00 €
+245. Krombacher Radler
+5,00 €
+246. Pils
+5,00 €
+Shot
+Shot
+250. Jack Daniel Cola
+10,00 €
+251. Redbull
+10,00 €
+252. Havanna rum shot
+4,00 €
+253. Gin tonic
+10,00 €
+254. Jägermeister shot
+4,00 €
+255. Hennessy
+10,00 €
+256. Wodka Tonic
+10,00 €
+257. Remy Martin
+5,00 €
+258. Ciroc
+5,00 €
+259. Martell
+5,00 €
+COGNAC
+COGNAC
+270. Hennessy
+100,00 €
+271. Hennessy VSOP
+130,00 €
+272. Remy Martin
+100,00 €
+273. Remy Martin VSOP
+120,00 €
+274. Martell
+90,00 €
+WODKA
+WODKA
+275. Absolut
+60,00 €
+276. Ciroc
+90,00 €
+277. Grey Goose
+120,00 €
+Whiskey Bottle
+Whiskey Bottle
+280. Johnnie Walker Red Label
+60,00 €
+281. Johnnie walker Black label
+70,00 €
+282. Johnnie gold label
+100,00 €
+283. Johnnie Blue Label
+70,00 €
+284. CHIVAS
+70,00 €
+285. Baileys
+70,00 €
+286. Baileys Strawberry 
+80,00 €
+Champagne
+Champagne
+290. Moet Chandon Brut
+120,00 €
+291. Moet Chandon Rose
+140,00 €
+292. Moet Chandon Ice
+140,00 €
+293. Dom Perignon
+340,00 €
+294. Luc Belaiere Rose Fantome 
+80,00 €
+Sekt
+Sekt
+300. Hugo
+30,00 €
+301. Henkel Sekt
+30,00 €
+302. Mumm extra dry
+30,00 €
+303. Apero Spritz
+30,00 €
+304. Freixenst
+30,00 €
+Wine
+Wine
+310. Dry wine
+30,00 €
+311. Red wine
+30,00 €
+312. White Wine
+30,00 €
+313. White sweet wine
+30,00 €
+314. Red sweet wine
+30,00 €
+Coctails
+Coctails
+320. Mojito
+10,00 €
+Rum, lime juice,simple syrup and fresh mint.
+321. Classic Margarita
+10,00 €
+Tequila mixed with sugar and lime
+322. Royal Martini
+10,00 €
+Freshly brewed expresso mixed with rum & lime
+323. Raspberry Mojito
+10,00 €
+Rum stirred with raspberry, fresh mint, lime & sugar
+324. Old Fashion
+10,00 €
+Whiskey,bitter,sugar and garnish.
+325. Tequila Sunrise
+10,00 €
+Tequila, orange Juice and Grenadine syrup.
+326. Comospolitan
+10,00 €
+Vodka, ginger beer, ice and lime
+327. Mai Tai
+10,00 €
+Rum, fresh lime juice, orange ligueur and syrup.
+328. Sex On The Beach
+10,00 €
+Vodka, peach tree, lemon juice, Grenadine, orange juice & pineaple.
+329. Pinacolada
+10,00 €
+Cocomilk, pineaple juice, white rum
+330. Long Island
+10,00 €
+Tequila, vodka, rum, gin, triple sec & lemon juice
+331. STG Special
+8,00 €
+Hot Drinks
+Hot Drinks
+340. Coffee
+4,00 €
+341. Cappuccino
+4,00 €
+342. Tea
+2,00 €
+FINGERFOOD
+FINGERFOOD
+F1. Snacks
+3,00 €
+(puff puff/meatpie/fishroll/moi moi/akara)
+F2. Pommes ( French fries )
+5,00 €
+F3. Yam fries
+5,00 €
+F4. Plantain ( fried )
+5,00 €
+F5. Beef Suya
+2,00 €
+F6. Goat Suya
+2,00 €
+F7. Chicken Suya
+2,00 €
+F8. Gizzard & Plantain
+10,00 €
+F9. Fish Pepper Soup
+10,00 €
+F10. Goat Meat Pepper Soup
+10,00 €
+F11. Assorted Meat Pepper Soup
+10,00 €
+F12. Asun Goat Meat
+5,00 €
+F13. Fried Chicken & Pommes
+10,00 €
+F14. Grilled Fish & Salat
+15,00 €
+F15. Chicken Wings bq
+10,00 €
+MAIN DISHES
+MAIN DISHES
+M1. JOLLOF RICE
+15,00 €
+M2. FRED RICE
+15,00 €
+M3. WHITE RICE
+15,00 €
+M4. STEW
+15,00 €
+M5. AYEMENSE
+15,00 €
+M6. OKRO SOUP & FUFU
+15,00 €
+M7. OGBONO SOUP
+15,00 €
+M8. EGUSI SOUP & POUNDO
+15,00 €
+M9. PEPPER SOUP - goat
+15,00 €
+M10. PEPPER SOUP - chicken
+15,00 €
+M11. PEPPER SOUP - assortedmeat
+15,00 €
+STG
+TN N6 68161 Mannheim
++49 931 6605 7362
+

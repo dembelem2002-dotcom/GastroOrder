@@ -11,14 +11,17 @@ export const users = pgTable("users", {
 
 export const menuItems = pgTable("menu_items", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  itemNumber: text("item_number"), // Like "200", "201", "F1", "M1", etc.
   name: text("name").notNull(),
-  description: text("description").notNull(),
+  description: text("description"),
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
-  category: text("category"),
+  category: text("category").notNull(),
+  subcategory: text("subcategory"), // For subcategories like "Energy" under "Alkoholfrei" 
   imageUrl: text("image_url"),
   preparationTime: text("preparation_time"),
   tags: text("tags").array(),
   available: boolean("available").default(true),
+  sortOrder: integer("sort_order").default(0), // For custom ordering
 });
 
 export const orders = pgTable("orders", {

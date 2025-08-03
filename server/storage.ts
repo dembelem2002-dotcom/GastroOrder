@@ -55,36 +55,152 @@ export class MemStorage implements IStorage {
 
   private initializeDefaultMenu() {
     const defaultItems: InsertMenuItem[] = [
-      {
-        name: "Wiener Schnitzel mit Pommes",
-        description: "Zartes Kalbsschnitzel, goldbraun gebraten, serviert mit knusprigen Pommes frites und frischem Salat",
-        price: "12.00",
-        category: "Hauptgerichte",
-        imageUrl: "https://pixabay.com/get/g02c368e059bdc918e7d7af24e7dc00636c42ccff95f5e1d3ba7f51a225913c26d6f8646b89e45a47e765f3b252a18ea2c9cc215aa541f890a5be49550e4e0e06_1280.jpg",
-        preparationTime: "15-20 Min",
-        tags: ["Frisch zubereitet"],
-        available: true,
-      },
-      {
-        name: "Thüringer Bratwurst mit Sauerkraut",
-        description: "Original Thüringer Bratwurst gegrillt, dazu hausgemachtes Sauerkraut und Senf",
-        price: "9.00",
-        category: "Hauptgerichte",
-        imageUrl: "https://pixabay.com/get/g02a2c79e9d41389c8561c586662082fb9262357c21200140fb99b240fca9ecf841f47557e601946d5b4ad2c30afc09c5e26db207bb21a6359108148437bb7f9d_1280.jpg",
-        preparationTime: "10-15 Min",
-        tags: ["Traditionell"],
-        available: true,
-      },
-      {
-        name: "Veggie-Burger Deluxe",
-        description: "Hausgemachter Gemüse-Patty mit Avocado, Tomaten und Rucola im Brioche-Brötchen",
-        price: "10.00",
-        category: "Hauptgerichte",
-        imageUrl: "https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200",
-        preparationTime: "12-18 Min",
-        tags: ["Vegetarisch"],
-        available: true,
-      },
+      // ALKOHOLFREI - Alkoholfrei
+      { itemNumber: "200", name: "Coca Cola", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 1 },
+      { itemNumber: "201", name: "Big Cola", description: "", price: "10.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 2 },
+      { itemNumber: "202", name: "Mezzo-Mix", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 3 },
+      { itemNumber: "203", name: "Sprite", description: "", price: "4.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 4 },
+      { itemNumber: "204", name: "Fanta", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 5 },
+      { itemNumber: "205", name: "Cola Light", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 6 },
+      { itemNumber: "206", name: "Cola Zero", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 7 },
+      { itemNumber: "207", name: "Wasser Still", description: "", price: "3.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 8 },
+      { itemNumber: "208", name: "Wasser Spritzig", description: "", price: "3.00", category: "Alkoholfrei", subcategory: "Alkoholfrei", sortOrder: 9 },
+      
+      // ALKOHOLFREI - Energy
+      { itemNumber: "210", name: "Red Bull", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Energy", sortOrder: 10 },
+      { itemNumber: "211", name: "Smirnoff ice", description: "", price: "5.00", category: "Alkoholfrei", subcategory: "Energy", sortOrder: 11 },
+      { itemNumber: "212", name: "Oragin", description: "", price: "4.00", category: "Alkoholfrei", subcategory: "Energy", sortOrder: 12 },
+
+      // Fresh Juice
+      { itemNumber: "220", name: "Orange", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 20 },
+      { itemNumber: "221", name: "Orangen Saft", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 21 },
+      { itemNumber: "222", name: "Pineapple", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 22 },
+      { itemNumber: "223", name: "Ananas Saft", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 23 },
+      { itemNumber: "224", name: "Watermelon", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 24 },
+      { itemNumber: "225", name: "Wassermelonen Saft", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 25 },
+      { itemNumber: "226", name: "Mix Juice", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 26 },
+      { itemNumber: "227", name: "Gemischten Saft", description: "", price: "5.00", category: "Fresh Juice", subcategory: null, sortOrder: 27 },
+
+      // Wein
+      { itemNumber: "230", name: "Dry wine", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 30 },
+      { itemNumber: "231", name: "Red wine", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 31 },
+      { itemNumber: "232", name: "White Wine", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 32 },
+      { itemNumber: "233", name: "White sweet wine", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 33 },
+      { itemNumber: "234", name: "Red sweet wine", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 34 },
+      { itemNumber: "235", name: "Rose Wein", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 35 },
+      { itemNumber: "236", name: "Prosecco", description: "", price: "30.00", category: "Wein", subcategory: null, sortOrder: 36 },
+
+      // Bier
+      { itemNumber: "240", name: "Heineken", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 40 },
+      { itemNumber: "241", name: "Guiness", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 41 },
+      { itemNumber: "242", name: "Corona", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 42 },
+      { itemNumber: "243", name: "Becks", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 43 },
+      { itemNumber: "244", name: "Warsteiner", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 44 },
+      { itemNumber: "245", name: "Krombacher Radler", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 45 },
+      { itemNumber: "246", name: "Pils", description: "", price: "5.00", category: "Bier", subcategory: null, sortOrder: 46 },
+
+      // Shot
+      { itemNumber: "250", name: "Jack Daniel Cola", description: "", price: "10.00", category: "Shot", subcategory: null, sortOrder: 50 },
+      { itemNumber: "251", name: "Redbull", description: "", price: "10.00", category: "Shot", subcategory: null, sortOrder: 51 },
+      { itemNumber: "252", name: "Havanna rum shot", description: "", price: "4.00", category: "Shot", subcategory: null, sortOrder: 52 },
+      { itemNumber: "253", name: "Gin tonic", description: "", price: "10.00", category: "Shot", subcategory: null, sortOrder: 53 },
+      { itemNumber: "254", name: "Jägermeister shot", description: "", price: "4.00", category: "Shot", subcategory: null, sortOrder: 54 },
+      { itemNumber: "255", name: "Hennessy", description: "", price: "10.00", category: "Shot", subcategory: null, sortOrder: 55 },
+      { itemNumber: "256", name: "Wodka Tonic", description: "", price: "10.00", category: "Shot", subcategory: null, sortOrder: 56 },
+      { itemNumber: "257", name: "Remy Martin", description: "", price: "5.00", category: "Shot", subcategory: null, sortOrder: 57 },
+      { itemNumber: "258", name: "Ciroc", description: "", price: "5.00", category: "Shot", subcategory: null, sortOrder: 58 },
+      { itemNumber: "259", name: "Martell", description: "", price: "5.00", category: "Shot", subcategory: null, sortOrder: 59 },
+
+      // COGNAC
+      { itemNumber: "270", name: "Hennessy", description: "", price: "100.00", category: "COGNAC", subcategory: null, sortOrder: 70 },
+      { itemNumber: "271", name: "Hennessy VSOP", description: "", price: "130.00", category: "COGNAC", subcategory: null, sortOrder: 71 },
+      { itemNumber: "272", name: "Remy Martin", description: "", price: "100.00", category: "COGNAC", subcategory: null, sortOrder: 72 },
+      { itemNumber: "273", name: "Remy Martin VSOP", description: "", price: "120.00", category: "COGNAC", subcategory: null, sortOrder: 73 },
+      { itemNumber: "274", name: "Martell", description: "", price: "90.00", category: "COGNAC", subcategory: null, sortOrder: 74 },
+
+      // WODKA
+      { itemNumber: "275", name: "Absolut", description: "", price: "60.00", category: "WODKA", subcategory: null, sortOrder: 75 },
+      { itemNumber: "276", name: "Ciroc", description: "", price: "90.00", category: "WODKA", subcategory: null, sortOrder: 76 },
+      { itemNumber: "277", name: "Grey Goose", description: "", price: "120.00", category: "WODKA", subcategory: null, sortOrder: 77 },
+
+      // Whiskey Bottle
+      { itemNumber: "280", name: "Johnnie Walker Red Label", description: "", price: "60.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 80 },
+      { itemNumber: "281", name: "Johnnie walker Black label", description: "", price: "70.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 81 },
+      { itemNumber: "282", name: "Johnnie gold label", description: "", price: "100.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 82 },
+      { itemNumber: "283", name: "Johnnie Blue Label", description: "", price: "70.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 83 },
+      { itemNumber: "284", name: "CHIVAS", description: "", price: "70.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 84 },
+      { itemNumber: "285", name: "Baileys", description: "", price: "70.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 85 },
+      { itemNumber: "286", name: "Baileys Strawberry", description: "", price: "80.00", category: "Whiskey Bottle", subcategory: null, sortOrder: 86 },
+
+      // Champagne
+      { itemNumber: "290", name: "Moet Chandon Brut", description: "", price: "120.00", category: "Champagne", subcategory: null, sortOrder: 90 },
+      { itemNumber: "291", name: "Moet Chandon Rose", description: "", price: "140.00", category: "Champagne", subcategory: null, sortOrder: 91 },
+      { itemNumber: "292", name: "Moet Chandon Ice", description: "", price: "140.00", category: "Champagne", subcategory: null, sortOrder: 92 },
+      { itemNumber: "293", name: "Dom Perignon", description: "", price: "340.00", category: "Champagne", subcategory: null, sortOrder: 93 },
+      { itemNumber: "294", name: "Luc Belaiere Rose Fantome", description: "", price: "80.00", category: "Champagne", subcategory: null, sortOrder: 94 },
+
+      // Sekt
+      { itemNumber: "300", name: "Hugo", description: "", price: "30.00", category: "Sekt", subcategory: null, sortOrder: 100 },
+      { itemNumber: "301", name: "Henkel Sekt", description: "", price: "30.00", category: "Sekt", subcategory: null, sortOrder: 101 },
+      { itemNumber: "302", name: "Mumm extra dry", description: "", price: "30.00", category: "Sekt", subcategory: null, sortOrder: 102 },
+      { itemNumber: "303", name: "Apero Spritz", description: "", price: "30.00", category: "Sekt", subcategory: null, sortOrder: 103 },
+      { itemNumber: "304", name: "Freixenst", description: "", price: "30.00", category: "Sekt", subcategory: null, sortOrder: 104 },
+
+      // Wine (duplicate category - second instance)
+      { itemNumber: "310", name: "Dry wine", description: "", price: "30.00", category: "Wine", subcategory: null, sortOrder: 110 },
+      { itemNumber: "311", name: "Red wine", description: "", price: "30.00", category: "Wine", subcategory: null, sortOrder: 111 },
+      { itemNumber: "312", name: "White Wine", description: "", price: "30.00", category: "Wine", subcategory: null, sortOrder: 112 },
+      { itemNumber: "313", name: "White sweet wine", description: "", price: "30.00", category: "Wine", subcategory: null, sortOrder: 113 },
+      { itemNumber: "314", name: "Red sweet wine", description: "", price: "30.00", category: "Wine", subcategory: null, sortOrder: 114 },
+
+      // Cocktails
+      { itemNumber: "320", name: "Mojito", description: "Rum, lime juice,simple syrup and fresh mint.", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 120 },
+      { itemNumber: "321", name: "Classic Margarita", description: "Tequila mixed with sugar and lime", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 121 },
+      { itemNumber: "322", name: "Royal Martini", description: "Freshly brewed expresso mixed with rum & lime", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 122 },
+      { itemNumber: "323", name: "Raspberry Mojito", description: "Rum stirred with raspberry, fresh mint, lime & sugar", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 123 },
+      { itemNumber: "324", name: "Old Fashion", description: "Whiskey,bitter,sugar and garnish.", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 124 },
+      { itemNumber: "325", name: "Tequila Sunrise", description: "Tequila, orange Juice and Grenadine syrup.", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 125 },
+      { itemNumber: "326", name: "Comospolitan", description: "Vodka, ginger beer, ice and lime", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 126 },
+      { itemNumber: "327", name: "Mai Tai", description: "Rum, fresh lime juice, orange ligueur and syrup.", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 127 },
+      { itemNumber: "328", name: "Sex On The Beach", description: "Vodka, peach tree, lemon juice, Grenadine, orange juice & pineaple.", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 128 },
+      { itemNumber: "329", name: "Pinacolada", description: "Cocomilk, pineaple juice, white rum", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 129 },
+      { itemNumber: "330", name: "Long Island", description: "Tequila, vodka, rum, gin, triple sec & lemon juice", price: "10.00", category: "Coctails", subcategory: null, sortOrder: 130 },
+      { itemNumber: "331", name: "STG Special", description: "", price: "8.00", category: "Coctails", subcategory: null, sortOrder: 131 },
+
+      // Hot Drinks
+      { itemNumber: "340", name: "Coffee", description: "", price: "4.00", category: "Hot Drinks", subcategory: null, sortOrder: 140 },
+      { itemNumber: "341", name: "Cappuccino", description: "", price: "4.00", category: "Hot Drinks", subcategory: null, sortOrder: 141 },
+      { itemNumber: "342", name: "Tea", description: "", price: "2.00", category: "Hot Drinks", subcategory: null, sortOrder: 142 },
+
+      // FINGERFOOD
+      { itemNumber: "F1", name: "Snacks", description: "(puff puff/meatpie/fishroll/moi moi/akara)", price: "3.00", category: "FINGERFOOD", subcategory: null, sortOrder: 200 },
+      { itemNumber: "F2", name: "Pommes ( French fries )", description: "", price: "5.00", category: "FINGERFOOD", subcategory: null, sortOrder: 201 },
+      { itemNumber: "F3", name: "Yam fries", description: "", price: "5.00", category: "FINGERFOOD", subcategory: null, sortOrder: 202 },
+      { itemNumber: "F4", name: "Plantain ( fried )", description: "", price: "5.00", category: "FINGERFOOD", subcategory: null, sortOrder: 203 },
+      { itemNumber: "F5", name: "Beef Suya", description: "", price: "2.00", category: "FINGERFOOD", subcategory: null, sortOrder: 204 },
+      { itemNumber: "F6", name: "Goat Suya", description: "", price: "2.00", category: "FINGERFOOD", subcategory: null, sortOrder: 205 },
+      { itemNumber: "F7", name: "Chicken Suya", description: "", price: "2.00", category: "FINGERFOOD", subcategory: null, sortOrder: 206 },
+      { itemNumber: "F8", name: "Gizzard & Plantain", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 207 },
+      { itemNumber: "F9", name: "Fish Pepper Soup", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 208 },
+      { itemNumber: "F10", name: "Goat Meat Pepper Soup", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 209 },
+      { itemNumber: "F11", name: "Assorted Meat Pepper Soup", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 210 },
+      { itemNumber: "F12", name: "Asun Goat Meat", description: "", price: "5.00", category: "FINGERFOOD", subcategory: null, sortOrder: 211 },
+      { itemNumber: "F13", name: "Fried Chicken & Pommes", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 212 },
+      { itemNumber: "F14", name: "Grilled Fish & Salat", description: "", price: "15.00", category: "FINGERFOOD", subcategory: null, sortOrder: 213 },
+      { itemNumber: "F15", name: "Chicken Wings bq", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 214 },
+
+      // MAIN DISHES
+      { itemNumber: "M1", name: "JOLLOF RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 300 },
+      { itemNumber: "M2", name: "FRED RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 301 },
+      { itemNumber: "M3", name: "WHITE RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 302 },
+      { itemNumber: "M4", name: "STEW", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 303 },
+      { itemNumber: "M5", name: "AYEMENSE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 304 },
+      { itemNumber: "M6", name: "OKRO SOUP & FUFU", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 305 },
+      { itemNumber: "M7", name: "OGBONO SOUP", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 306 },
+      { itemNumber: "M8", name: "EGUSI SOUP & POUNDO", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 307 },
+      { itemNumber: "M9", name: "PEPPER SOUP - goat", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 308 },
+      { itemNumber: "M10", name: "PEPPER SOUP - chicken", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 309 },
+      { itemNumber: "M11", name: "PEPPER SOUP - assortedmeat", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 310 },
     ];
 
     defaultItems.forEach(item => {
@@ -92,11 +208,15 @@ export class MemStorage implements IStorage {
       const menuItem: MenuItem = { 
         ...item, 
         id,
-        category: item.category || null,
+        itemNumber: item.itemNumber || null,
+        description: item.description || null,
+        category: item.category,
+        subcategory: item.subcategory || null,
         imageUrl: item.imageUrl || null,
         preparationTime: item.preparationTime || null,
         tags: item.tags || null,
-        available: item.available ?? true
+        available: item.available ?? true,
+        sortOrder: item.sortOrder || 0
       };
       this.menuItems.set(id, menuItem);
     });
@@ -134,11 +254,15 @@ export class MemStorage implements IStorage {
     const menuItem: MenuItem = { 
       ...item, 
       id,
-      category: item.category || null,
+      itemNumber: item.itemNumber || null,
+      description: item.description || null,
+      category: item.category,
+      subcategory: item.subcategory || null,
       imageUrl: item.imageUrl || null,
       preparationTime: item.preparationTime || null,
       tags: item.tags || null,
-      available: item.available ?? true
+      available: item.available ?? true,
+      sortOrder: item.sortOrder || 0
     };
     this.menuItems.set(id, menuItem);
     return menuItem;

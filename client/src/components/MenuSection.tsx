@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Clock, Leaf, Flame, Sprout, Plus } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera } from "lucide-react";
 import type { MenuItem } from "@shared/schema";
 
 interface MenuSectionProps {
@@ -13,30 +15,33 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
     queryKey: ["/api/menu"],
   });
 
-  const getTagIcon = (tag: string) => {
-    switch (tag.toLowerCase()) {
-      case 'frisch zubereitet':
-        return <Leaf className="w-3 h-3 mr-1" />;
-      case 'traditionell':
-        return <Flame className="w-3 h-3 mr-1" />;
-      case 'vegetarisch':
-        return <Sprout className="w-3 h-3 mr-1" />;
-      default:
-        return null;
-    }
-  };
+  // Group items by category and subcategory
+  const groupedMenu = menuItems
+    .filter(item => item.available)
+    .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
+    .reduce((acc, item) => {
+      if (!acc[item.category]) {
+        acc[item.category] = {};
+      }
+      
+      const subCategory = item.subcategory || 'main';
+      if (!acc[item.category][subCategory]) {
+        acc[item.category][subCategory] = [];
+      }
+      
+      acc[item.category][subCategory].push(item);
+      return acc;
+    }, {} as Record<string, Record<string, MenuItem[]>>);
 
-  const getTagColor = (tag: string) => {
-    switch (tag.toLowerCase()) {
-      case 'frisch zubereitet':
-        return 'bg-green-100 text-green-800';
-      case 'traditionell':
-        return 'bg-red-100 text-red-800';
-      case 'vegetarisch':
-        return 'bg-green-100 text-green-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
+  const getCategoryIcon = (category: string) => {
+    const cat = category.toLowerCase();
+    if (cat.includes('drink') || cat.includes('alkohol') || cat.includes('juice') || cat.includes('wein') || cat.includes('bier') || cat.includes('shot') || cat.includes('cognac') || cat.includes('wodka') || cat.includes('whiskey') || cat.includes('champagne') || cat.includes('sekt') || cat.includes('wine') || cat.includes('coctail')) {
+      return <Wine className="w-5 h-5" />;
     }
+    if (cat.includes('hot') || cat.includes('coffee') || cat.includes('tea')) {
+      return <Coffee className="w-5 h-5" />;
+    }
+    return <UtensilsCrossed className="w-5 h-5" />;
   };
 
   if (isLoading) {
@@ -46,11 +51,9 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
           <div className="h-8 bg-gray-200 rounded w-1/3"></div>
           {[1, 2, 3].map((i) => (
             <div key={i} className="flex gap-4">
-              <div className="w-32 h-24 bg-gray-200 rounded-lg"></div>
               <div className="flex-1 space-y-2">
-                <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+                <div className="h-6 bg-gray-200 rounded w-1/2"></div>
                 <div className="h-4 bg-gray-200 rounded w-full"></div>
-                <div className="h-4 bg-gray-200 rounded w-1/2"></div>
               </div>
             </div>
           ))}
@@ -60,78 +63,126 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-restaurant-dark flex items-center">
-          <i className="fas fa-book-open mr-3 text-restaurant-primary"></i>
-          Unsere Speisekarte
-        </h2>
-        <div className="text-sm text-gray-500">
-          <Clock className="w-4 h-4 inline mr-1" />
-          Küche bis 22:00 Uhr
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        {menuItems.map((item) => (
-          <Card key={item.id} className="bg-gradient-to-r from-white to-restaurant-bg border border-restaurant-secondary/20 shadow-sm hover:shadow-md transition-shadow">
-            <CardContent className="p-4">
-              <div className="flex flex-col sm:flex-row gap-4">
-                {item.imageUrl && (
-                  <img 
-                    src={item.imageUrl} 
-                    alt={item.name}
-                    className="w-full sm:w-32 h-24 object-cover rounded-lg"
-                  />
-                )}
-                <div className="flex-1">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-lg font-semibold text-restaurant-dark">{item.name}</h3>
-                    <span className="text-xl font-bold text-restaurant-primary">{item.price}€</span>
-                  </div>
-                  <p className="text-sm text-gray-600 mb-3">{item.description}</p>
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2 text-xs text-gray-500">
-                      {item.tags && item.tags.length > 0 && (
-                        <span className={`px-2 py-1 rounded-full ${getTagColor(item.tags[0])}`}>
-                          {getTagIcon(item.tags[0])}
-                          {item.tags[0]}
-                        </span>
-                      )}
-                      {item.preparationTime && (
-                        <span>
-                          <Clock className="w-3 h-3 inline mr-1" />
-                          {item.preparationTime}
-                        </span>
-                      )}
-                    </div>
-                    
-                    <Button 
-                      onClick={() => onAddToOrder(item)}
-                      className="bg-restaurant-primary hover:bg-restaurant-primary/90 text-white font-medium"
-                    >
-                      <Plus className="w-4 h-4 mr-2" />
-                      Bestellen
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      {/* Payment Info */}
-      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-6">
-        <div className="flex items-start space-x-3">
-          <i className="fas fa-info-circle text-yellow-600 mt-1"></i>
-          <div>
-            <h4 className="font-semibold text-yellow-800 mb-1">Zahlungshinweis</h4>
-            <p className="text-sm text-yellow-700">💰 Zahlung erfolgt in bar beim Servicepersonal. Karten- und Digitalzahlung auf Anfrage möglich.</p>
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="bg-white rounded-xl shadow-lg p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-3xl font-bold text-restaurant-dark flex items-center">
+            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
+            D-Gastro24 Menü
+          </h2>
+          <div className="text-sm text-gray-500 flex items-center">
+            <Clock className="w-4 h-4 mr-1" />
+            Küche bis 22:00 Uhr
           </div>
         </div>
+        <p className="text-gray-600 mt-2">
+          Authentische internationale Küche • STG Restaurant • TN N6 68161 Mannheim
+        </p>
       </div>
+
+      {/* Menu Categories */}
+      {Object.entries(groupedMenu).map(([category, subcategories]) => (
+        <Card key={category} className="bg-white shadow-lg">
+          <CardContent className="p-6">
+            {/* Category Header */}
+            <div className="flex items-center mb-6">
+              {getCategoryIcon(category)}
+              <h3 className="text-2xl font-bold text-restaurant-dark ml-3 uppercase">
+                {category}
+              </h3>
+            </div>
+
+            {/* Subcategories */}
+            {Object.entries(subcategories).map(([subcategory, items], index) => (
+              <div key={subcategory} className="mb-6 last:mb-0">
+                {subcategory !== 'main' && (
+                  <div className="mb-4">
+                    <h4 className="text-lg font-semibold text-restaurant-primary uppercase mb-3">
+                      {subcategory}
+                    </h4>
+                    <Separator className="mb-4" />
+                  </div>
+                )}
+
+                {/* Menu Items */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {items.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex items-center justify-between p-4 border border-gray-100 rounded-lg hover:border-restaurant-primary/30 hover:bg-restaurant-primary/5 transition-all group"
+                    >
+                      <div className="flex-1">
+                        <div className="flex items-start gap-3">
+                          {/* Item Number */}
+                          {item.itemNumber && (
+                            <Badge 
+                              variant="outline" 
+                              className="text-xs font-mono bg-restaurant-primary/10 text-restaurant-primary border-restaurant-primary/30"
+                            >
+                              {item.itemNumber}
+                            </Badge>
+                          )}
+                          
+                          <div className="flex-1">
+                            <div className="flex items-center justify-between">
+                              <h5 className="font-semibold text-gray-800 group-hover:text-restaurant-dark">
+                                {item.name}
+                              </h5>
+                              <div className="flex items-center gap-2">
+                                <span className="text-lg font-bold text-restaurant-primary">
+                                  {item.price}€
+                                </span>
+                              </div>
+                            </div>
+                            
+                            {item.description && (
+                              <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                                {item.description}
+                              </p>
+                            )}
+
+                            {/* Image placeholder for easy addition */}
+                            {!item.imageUrl && (
+                              <div className="mt-2 flex items-center text-xs text-gray-400">
+                                <Camera className="w-3 h-3 mr-1" />
+                                Bild hinzufügen
+                              </div>
+                            )}
+
+                            {item.imageUrl && (
+                              <div className="mt-3">
+                                <img
+                                  src={item.imageUrl}
+                                  alt={item.name}
+                                  className="w-20 h-16 object-cover rounded-md border"
+                                />
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <Button
+                        onClick={() => onAddToOrder(item)}
+                        size="sm"
+                        className="ml-4 bg-restaurant-primary hover:bg-restaurant-primary/90 text-white shrink-0"
+                      >
+                        <Plus className="w-4 h-4 mr-1" />
+                        Hinzufügen
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+
+                {index < Object.entries(subcategories).length - 1 && (
+                  <Separator className="mt-6" />
+                )}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }
