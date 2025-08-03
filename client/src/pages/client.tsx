@@ -22,6 +22,7 @@ export default function ClientPage() {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [showMobileCart, setShowMobileCart] = useState(false);
   const [lastOrder, setLastOrder] = useState<any>(null);
+  const [lastOrderItems, setLastOrderItems] = useState<OrderItem[]>([]);
   const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
   const { toast } = useToast();
 
@@ -66,16 +67,13 @@ export default function ClientPage() {
     },
     onSuccess: (data: any) => {
       console.log('Order submitted successfully:', data);
+      
+      // Save the order items before clearing them
+      setLastOrderItems([...orderItems]);
       setOrderItems([]);
       setShowMobileCart(false);
       setLastOrder(data);
       setShowOrderConfirmation(true);
-      
-      // Temporary toast to show order was placed
-      toast({
-        title: "Bestellung erfolgreich!",
-        description: "Ihre Bestellung wurde an die Küche weitergeleitet.",
-      });
       
       queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
       queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
@@ -149,20 +147,11 @@ export default function ClientPage() {
     return <TableSelector onTableSelect={setTableNumber} />;
   }
 
-  // Show order confirmation if just placed an order
-  if (showOrderConfirmation && lastOrder) {
-    console.log('Showing order confirmation:', lastOrder);
-    return (
-      <div className="min-h-screen bg-restaurant-bg">
-        <OrderConfirmation
-          order={lastOrder}
-          menuItems={menuItems as MenuItem[]}
-          onContinueShopping={handleContinueShopping}
-          onViewOrders={handleViewOrders}
-        />
-      </div>
-    );
-  }
+  const handleCloseConfirmation = () => {
+    setShowOrderConfirmation(false);
+    setLastOrder(null);
+    setLastOrderItems([]);
+  };
 
   return (
     <div className="min-h-screen bg-restaurant-bg">
@@ -267,6 +256,16 @@ export default function ClientPage() {
           Tisch ändern
         </Button>
       </div>
+
+      {/* Order Confirmation Overlay */}
+      {showOrderConfirmation && lastOrder && lastOrderItems.length > 0 && (
+        <OrderConfirmation
+          tableNumber={tableNumber}
+          orderItems={lastOrderItems}
+          totalAmount={lastOrderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0)}
+          onClose={handleCloseConfirmation}
+        />
+      )}
     </div>
   );
 }
