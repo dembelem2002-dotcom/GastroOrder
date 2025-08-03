@@ -190,7 +190,7 @@ export class MemStorage implements IStorage {
       { itemNumber: "F15", name: "Chicken Wings bq", description: "", price: "10.00", category: "FINGERFOOD", subcategory: null, sortOrder: 214 },
 
       // MAIN DISHES
-      { itemNumber: "M1", name: "JOLLOF RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 300 },
+      { itemNumber: "M1", name: "JOLLOF RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 300, imageUrl: "/attached_assets/jollof-rice_1754263927653.jpg" },
       { itemNumber: "M2", name: "FRED RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 301 },
       { itemNumber: "M3", name: "WHITE RICE", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 302 },
       { itemNumber: "M4", name: "STEW", description: "", price: "15.00", category: "MAIN DISHES", subcategory: null, sortOrder: 303 },
