@@ -220,7 +220,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
           </div>
         </div>
         <p className="text-gray-600 mt-2">
-          Authentische internationale Küche • STG Restaurant • TN N6 68161 Mannheim
+          Entdecken Sie die Wärme und Vielfalt Afrikas • Traditionelle Aromen • Herzliche Gastfreundschaft
         </p>
       </div>
 
