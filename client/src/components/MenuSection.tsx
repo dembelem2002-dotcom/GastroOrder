@@ -3,7 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera } from "lucide-react";
+import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft } from "lucide-react";
+import { useState } from "react";
 import type { MenuItem } from "@shared/schema";
 
 interface MenuSectionProps {
@@ -11,6 +12,7 @@ interface MenuSectionProps {
 }
 
 export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const { data: menuItems = [], isLoading } = useQuery<MenuItem[]>({
     queryKey: ["/api/menu"],
   });
@@ -62,43 +64,45 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
     );
   }
 
-  return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="bg-white rounded-xl shadow-lg p-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold text-restaurant-dark flex items-center">
-            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
-            D-Gastro24 Menü
-          </h2>
-          <div className="text-sm text-gray-500 flex items-center">
-            <Clock className="w-4 h-4 mr-1" />
-            Küche bis 22:00 Uhr
-          </div>
-        </div>
-        <p className="text-gray-600 mt-2">
-          Authentische internationale Küche • STG Restaurant • TN N6 68161 Mannheim
-        </p>
-      </div>
+  // If a category is selected, show only that category
+  if (selectedCategory) {
+    const categoryData = groupedMenu[selectedCategory];
+    if (!categoryData) {
+      setSelectedCategory(null);
+      return null;
+    }
 
-      {/* Menu Categories */}
-      {Object.entries(groupedMenu).map(([category, subcategories]) => (
-        <Card key={category} className="bg-white shadow-lg">
+    return (
+      <div className="space-y-6">
+        {/* Back Button */}
+        <div className="bg-white rounded-xl shadow-lg p-4">
+          <Button
+            onClick={() => setSelectedCategory(null)}
+            variant="outline"
+            className="flex items-center gap-2 text-restaurant-primary border-restaurant-primary hover:bg-restaurant-primary hover:text-white"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Zurück zum Hauptmenü
+          </Button>
+        </div>
+
+        {/* Selected Category */}
+        <Card className="bg-white shadow-lg">
           <CardContent className="p-6">
             {/* Category Header */}
             <div className="flex items-center mb-6">
-              {getCategoryIcon(category)}
-              <h3 className="text-2xl font-bold text-restaurant-dark ml-3 uppercase">
-                {category}
+              {getCategoryIcon(selectedCategory)}
+              <h3 className="text-3xl font-bold text-restaurant-dark ml-3 uppercase">
+                {selectedCategory}
               </h3>
             </div>
 
             {/* Subcategories */}
-            {Object.entries(subcategories).map(([subcategory, items], index) => (
+            {Object.entries(categoryData).map(([subcategory, items], index) => (
               <div key={subcategory} className="mb-6 last:mb-0">
                 {subcategory !== 'main' && (
                   <div className="mb-4">
-                    <h4 className="text-lg font-semibold text-restaurant-primary uppercase mb-3">
+                    <h4 className="text-xl font-semibold text-restaurant-primary uppercase mb-3">
                       {subcategory}
                     </h4>
                     <Separator className="mb-4" />
@@ -175,14 +179,72 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                   ))}
                 </div>
 
-                {index < Object.entries(subcategories).length - 1 && (
+                {index < Object.entries(categoryData).length - 1 && (
                   <Separator className="mt-6" />
                 )}
               </div>
             ))}
           </CardContent>
         </Card>
-      ))}
+      </div>
+    );
+  }
+
+  // Main menu with category buttons
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="bg-white rounded-xl shadow-lg p-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-3xl font-bold text-restaurant-dark flex items-center">
+            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
+            D-Gastro24 Menü
+          </h2>
+          <div className="text-sm text-gray-500 flex items-center">
+            <Clock className="w-4 h-4 mr-1" />
+            Küche bis 22:00 Uhr
+          </div>
+        </div>
+        <p className="text-gray-600 mt-2">
+          Authentische internationale Küche • STG Restaurant • TN N6 68161 Mannheim
+        </p>
+      </div>
+
+      {/* Category Selection */}
+      <Card className="bg-white shadow-lg">
+        <CardContent className="p-6">
+          <h3 className="text-2xl font-bold text-restaurant-dark mb-6 text-center">
+            Wählen Sie eine Kategorie
+          </h3>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {Object.entries(groupedMenu).map(([category, subcategories]) => {
+              const itemCount = Object.values(subcategories).flat().length;
+              
+              return (
+                <Button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  variant="outline"
+                  className="h-auto p-6 flex flex-col items-center gap-3 text-left hover:bg-restaurant-primary hover:text-white hover:border-restaurant-primary transition-all group"
+                >
+                  <div className="text-restaurant-primary group-hover:text-white">
+                    {getCategoryIcon(category)}
+                  </div>
+                  <div className="text-center">
+                    <h4 className="font-bold text-lg uppercase text-restaurant-dark group-hover:text-white">
+                      {category}
+                    </h4>
+                    <p className="text-sm text-gray-500 group-hover:text-white/80 mt-1">
+                      {itemCount} {itemCount === 1 ? 'Artikel' : 'Artikel'}
+                    </p>
+                  </div>
+                </Button>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
