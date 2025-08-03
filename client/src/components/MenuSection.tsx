@@ -220,7 +220,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
           </div>
         </div>
         <p className="text-gray-600 mt-2">
-          Entdecken Sie die Wärme und Vielfalt Afrikas • Traditionelle Aromen • Herzliche Gastfreundschaft
+          Welcome in Afro Lounge Mannheim • Entdecken Sie die Wärme und Vielfalt Afrikas • Traditionelle Aromen
         </p>
       </div>
 
