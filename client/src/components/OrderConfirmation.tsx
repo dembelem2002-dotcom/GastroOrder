@@ -16,7 +16,21 @@ export default function OrderConfirmation({
   onContinueShopping, 
   onViewOrders 
 }: OrderConfirmationProps) {
-  const orderItems = JSON.parse(order.items);
+  if (!order || !order.items) {
+    return (
+      <div className="max-w-md mx-auto p-4">
+        <div className="text-center">Chargement de la confirmation...</div>
+      </div>
+    );
+  }
+
+  let orderItems = [];
+  try {
+    orderItems = JSON.parse(order.items);
+  } catch (error) {
+    console.error('Error parsing order items:', error);
+    orderItems = [];
+  }
   
   const getItemDetails = (itemId: string) => {
     return menuItems.find(item => item.id === itemId);

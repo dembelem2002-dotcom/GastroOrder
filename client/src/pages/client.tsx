@@ -25,6 +25,12 @@ export default function ClientPage() {
   const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
   const { toast } = useToast();
 
+  console.log('Client state debug:', { 
+    showOrderConfirmation, 
+    hasLastOrder: !!lastOrder,
+    lastOrderId: lastOrder?.id 
+  });
+
   // Fetch menu items
   const { data: menuItems = [] } = useQuery({
     queryKey: ["/api/menu"],
@@ -59,10 +65,18 @@ export default function ClientPage() {
       });
     },
     onSuccess: (data: any) => {
+      console.log('Order submitted successfully:', data);
       setOrderItems([]);
       setShowMobileCart(false);
       setLastOrder(data);
       setShowOrderConfirmation(true);
+      
+      // Temporary toast to show order was placed
+      toast({
+        title: "Bestellung erfolgreich!",
+        description: "Ihre Bestellung wurde an die Küche weitergeleitet.",
+      });
+      
       queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
       queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
       queryClient.invalidateQueries({ queryKey: ["/api/stats/today"] });
@@ -137,6 +151,7 @@ export default function ClientPage() {
 
   // Show order confirmation if just placed an order
   if (showOrderConfirmation && lastOrder) {
+    console.log('Showing order confirmation:', lastOrder);
     return (
       <div className="min-h-screen bg-restaurant-bg">
         <OrderConfirmation
