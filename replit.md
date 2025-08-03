@@ -1,6 +1,6 @@
 # Overview
 
-This is a QR code-based restaurant ordering system called "STG Lounge" that enables customers to scan QR codes at tables to view menus and place orders. The system features a comprehensive React frontend with separate client and admin interfaces, an Express.js backend with WebSocket support for real-time notifications, and full restaurant management capabilities. The application is designed for German restaurants with mobile-first customer interface and desktop admin dashboard, using modern web technologies including shadcn/ui components, Tailwind CSS, and Drizzle ORM for database management.
+This is a QR code-based restaurant ordering system called "STG Afro Lounge" that enables customers to scan QR codes at tables to view menus and place orders. The system features a comprehensive React frontend with separate client and admin interfaces, an Express.js backend with WebSocket support for real-time notifications, and full restaurant management capabilities. The application is designed for German restaurants with mobile-first customer interface and desktop admin dashboard, using modern web technologies including shadcn/ui components, Tailwind CSS, and Drizzle ORM for database management.
 
 ## Recent Changes (January 2025)
 - Created comprehensive client interface with table selector, order history, and customer notifications

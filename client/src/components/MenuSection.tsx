@@ -206,7 +206,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-bold text-restaurant-dark flex items-center">
             <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
-            STG Lounge Menü
+            STG Afro Lounge Menü
           </h2>
           <div className="text-sm text-gray-500 flex items-center">
             <Clock className="w-4 h-4 mr-1" />
