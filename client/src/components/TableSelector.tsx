@@ -76,7 +76,7 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-8 space-y-4">
             <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
               <div className="flex items-start space-x-3">
                 <QrCode className="w-5 h-5 text-blue-600 mt-0.5" />
@@ -85,10 +85,25 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
                     QR-Code gescannt?
                   </h4>
                   <p className="text-xs text-blue-700">
-                    Die Tischnummer sollte automatisch erkannt werden. Falls nicht, 
-                    geben Sie sie bitte manuell ein.
+                    Jeder Tisch hat einen individuellen QR-Code. Nach dem Scannen wird 
+                    die Tischnummer automatisch erkannt und Ihre Bestellungen werden 
+                    direkt diesem Tisch zugeordnet.
                   </p>
                 </div>
+              </div>
+            </div>
+            
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div className="text-center">
+                <h4 className="font-semibold text-green-800 text-sm mb-1">
+                  Vorteile der QR-Code Bestellung
+                </h4>
+                <ul className="text-xs text-green-700 space-y-1 text-left">
+                  <li>• Automatische Tischzuordnung</li>
+                  <li>• Keine Wartezeit auf Bedienung</li>
+                  <li>• Sofortiger Bestellstatus</li>
+                  <li>• Sichere und kontaktlose Bestellung</li>
+                </ul>
               </div>
             </div>
           </div>

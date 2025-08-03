@@ -1,5 +1,6 @@
-import { useState, useMemo } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState, useMemo, useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useParams } from "wouter";
 import { ShoppingCart, Menu as MenuIcon, X, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -15,10 +16,21 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { MenuItem, OrderItem } from "@shared/schema";
 
 export default function ClientPage() {
+  const params = useParams();
   const [tableNumber, setTableNumber] = useState<number | null>(null);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [showMobileCart, setShowMobileCart] = useState(false);
   const { toast } = useToast();
+
+  // Handle table number from URL parameters (QR code scanning)
+  useEffect(() => {
+    if (params.tableId) {
+      const tableId = parseInt(params.tableId);
+      if (tableId && tableId > 0) {
+        setTableNumber(tableId);
+      }
+    }
+  }, [params.tableId]);
 
   const submitOrderMutation = useMutation({
     mutationFn: async () => {

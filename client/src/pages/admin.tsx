@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import QRCodeGenerator from "@/components/QRCodeGenerator";
 import { 
   Settings, 
   Bell, 
@@ -15,7 +16,8 @@ import {
   TrendingUp,
   Users,
   Euro,
-  Calendar
+  Calendar,
+  QrCode
 } from "lucide-react";
 import type { Notification, Order, OrderItem } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -194,7 +196,7 @@ export default function AdminPage() {
         </div>
 
         <Tabs defaultValue="kitchen" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="kitchen" className="flex items-center space-x-2">
               <ChefHat className="w-4 h-4" />
               <span>Küche</span>
@@ -210,7 +212,11 @@ export default function AdminPage() {
             </TabsTrigger>
             <TabsTrigger value="orders" className="flex items-center space-x-2">
               <Clock className="w-4 h-4" />
-              <span>Alle Bestellungen</span>
+              <span>Bestellungen</span>
+            </TabsTrigger>
+            <TabsTrigger value="qrcodes" className="flex items-center space-x-2">
+              <QrCode className="w-4 h-4" />
+              <span>QR-Codes</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="flex items-center space-x-2">
               <TrendingUp className="w-4 h-4" />
@@ -413,6 +419,11 @@ export default function AdminPage() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* QR Code Generator */}
+          <TabsContent value="qrcodes" className="mt-6">
+            <QRCodeGenerator />
           </TabsContent>
 
           {/* All Orders */}
