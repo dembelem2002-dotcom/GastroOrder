@@ -1,0 +1,214 @@
+import { useState, useMemo } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { ShoppingCart, Menu as MenuIcon, X, History } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import MenuSection from "@/components/MenuSection";
+import OrderSummary from "@/components/OrderSummary";
+import OrderHistory from "@/components/OrderHistory";
+import CustomerNotifications from "@/components/CustomerNotifications";
+import Header from "@/components/Header";
+import TableSelector from "@/components/TableSelector";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import type { MenuItem, OrderItem } from "@shared/schema";
+
+export default function ClientPage() {
+  const [tableNumber, setTableNumber] = useState<number | null>(null);
+  const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
+  const [showMobileCart, setShowMobileCart] = useState(false);
+  const { toast } = useToast();
+
+  const submitOrderMutation = useMutation({
+    mutationFn: async () => {
+      if (orderItems.length === 0) {
+        throw new Error("Keine Artikel in der Bestellung");
+      }
+      if (!tableNumber) {
+        throw new Error("Tischnummer fehlt");
+      }
+
+      const totalAmount = orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      
+      return apiRequest("POST", "/api/orders", {
+        tableNumber,
+        items: JSON.stringify(orderItems),
+        totalAmount: totalAmount.toFixed(2),
+        status: "pending",
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Bestellung erfolgreich!",
+        description: "Ihre Bestellung wurde an die Küche weitergeleitet.",
+      });
+      setOrderItems([]);
+      setShowMobileCart(false);
+      queryClient.invalidateQueries({ queryKey: ["/api/orders"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/notifications"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats/today"] });
+    },
+    onError: (error) => {
+      toast({
+        title: "Fehler bei der Bestellung",
+        description: error.message || "Bitte versuchen Sie es erneut.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleAddToOrder = (menuItem: MenuItem) => {
+    setOrderItems(prev => {
+      const existingItem = prev.find(item => item.id === menuItem.id);
+      
+      if (existingItem) {
+        return prev.map(item =>
+          item.id === menuItem.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      } else {
+        const newItem: OrderItem = {
+          id: menuItem.id,
+          name: menuItem.name,
+          price: parseFloat(menuItem.price),
+          quantity: 1,
+        };
+        return [...prev, newItem];
+      }
+    });
+
+    toast({
+      title: "Artikel hinzugefügt",
+      description: `${menuItem.name} wurde zur Bestellung hinzugefügt.`,
+    });
+  };
+
+  const handleUpdateQuantity = (itemId: string, quantity: number) => {
+    if (quantity <= 0) {
+      setOrderItems(prev => prev.filter(item => item.id !== itemId));
+    } else {
+      setOrderItems(prev =>
+        prev.map(item =>
+          item.id === itemId ? { ...item, quantity } : item
+        )
+      );
+    }
+  };
+
+  const totalOrderCount = useMemo(() => {
+    return orderItems.reduce((sum, item) => sum + item.quantity, 0);
+  }, [orderItems]);
+
+  // Show table selector if no table is selected
+  if (!tableNumber) {
+    return <TableSelector onTableSelect={setTableNumber} />;
+  }
+
+  return (
+    <div className="min-h-screen bg-restaurant-bg">
+      <Header tableNumber={tableNumber} totalOrderCount={totalOrderCount} />
+
+      <div className="container mx-auto p-4">
+        {/* Mobile Navigation Tabs */}
+        <div className="lg:hidden mb-6">
+          <Tabs defaultValue="menu" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="menu" className="flex items-center space-x-2">
+                <MenuIcon className="w-4 h-4" />
+                <span>Menü</span>
+              </TabsTrigger>
+              <TabsTrigger value="orders" className="flex items-center space-x-2">
+                <History className="w-4 h-4" />
+                <span>Bestellungen</span>
+              </TabsTrigger>
+              <TabsTrigger value="notifications" className="flex items-center space-x-2">
+                <span>Updates</span>
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="menu" className="mt-6">
+              <MenuSection onAddToOrder={handleAddToOrder} />
+            </TabsContent>
+            
+            <TabsContent value="orders" className="mt-6">
+              <OrderHistory tableNumber={tableNumber} />
+            </TabsContent>
+            
+            <TabsContent value="notifications" className="mt-6">
+              <CustomerNotifications tableNumber={tableNumber} />
+            </TabsContent>
+          </Tabs>
+        </div>
+
+        {/* Desktop Layout */}
+        <div className="hidden lg:grid lg:grid-cols-3 lg:gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-2">
+            <MenuSection onAddToOrder={handleAddToOrder} />
+          </div>
+
+          {/* Sidebar */}
+          <div className="lg:col-span-1 space-y-6">
+            <CustomerNotifications tableNumber={tableNumber} />
+            <OrderSummary
+              orderItems={orderItems}
+              onUpdateQuantity={handleUpdateQuantity}
+              onSubmitOrder={() => submitOrderMutation.mutate()}
+              isSubmitting={submitOrderMutation.isPending}
+            />
+            <OrderHistory tableNumber={tableNumber} />
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Floating Cart Button */}
+      {totalOrderCount > 0 && (
+        <div className="fixed bottom-6 right-6 lg:hidden z-50">
+          <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
+            <SheetTrigger asChild>
+              <Button
+                size="lg"
+                className="w-14 h-14 rounded-full shadow-lg bg-restaurant-primary hover:bg-restaurant-primary/90 relative"
+              >
+                <ShoppingCart className="w-6 h-6" />
+                <span className="absolute -top-2 -right-2 bg-restaurant-warning text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
+                  {totalOrderCount}
+                </span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="bottom" className="h-[80vh]">
+              <SheetHeader>
+                <SheetTitle>Warenkorb</SheetTitle>
+              </SheetHeader>
+              <div className="mt-6">
+                <OrderSummary
+                  orderItems={orderItems}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onSubmitOrder={() => {
+                    submitOrderMutation.mutate();
+                    setShowMobileCart(false);
+                  }}
+                  isSubmitting={submitOrderMutation.isPending}
+                />
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      )}
+
+      {/* Change Table Button */}
+      <div className="fixed bottom-6 left-6 z-40">
+        <Button
+          variant="outline"
+          size="sm"
+          className="bg-white shadow-lg text-xs"
+          onClick={() => setTableNumber(null)}
+        >
+          Tisch ändern
+        </Button>
+      </div>
+    </div>
+  );
+}

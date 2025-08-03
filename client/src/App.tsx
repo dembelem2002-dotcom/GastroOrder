@@ -3,14 +3,18 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import ClientPage from "@/pages/client";
+import AdminPage from "@/pages/admin";
 import RestaurantPage from "@/pages/restaurant";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={RestaurantPage} />
-      <Route path="/table/:tableId" component={RestaurantPage} />
+      <Route path="/" component={ClientPage} />
+      <Route path="/table/:tableId" component={ClientPage} />
+      <Route path="/admin" component={AdminPage} />
+      <Route path="/restaurant" component={RestaurantPage} />
       <Route component={NotFound} />
     </Switch>
   );

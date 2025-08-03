@@ -89,7 +89,15 @@ export class MemStorage implements IStorage {
 
     defaultItems.forEach(item => {
       const id = randomUUID();
-      const menuItem: MenuItem = { ...item, id };
+      const menuItem: MenuItem = { 
+        ...item, 
+        id,
+        category: item.category || null,
+        imageUrl: item.imageUrl || null,
+        preparationTime: item.preparationTime || null,
+        tags: item.tags || null,
+        available: item.available ?? true
+      };
       this.menuItems.set(id, menuItem);
     });
   }
@@ -123,7 +131,15 @@ export class MemStorage implements IStorage {
 
   async createMenuItem(item: InsertMenuItem): Promise<MenuItem> {
     const id = randomUUID();
-    const menuItem: MenuItem = { ...item, id };
+    const menuItem: MenuItem = { 
+      ...item, 
+      id,
+      category: item.category || null,
+      imageUrl: item.imageUrl || null,
+      preparationTime: item.preparationTime || null,
+      tags: item.tags || null,
+      available: item.available ?? true
+    };
     this.menuItems.set(id, menuItem);
     return menuItem;
   }
@@ -156,7 +172,8 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const order: Order = { 
       ...insertOrder, 
-      id, 
+      id,
+      status: insertOrder.status || "pending",
       createdAt: new Date(),
       completedAt: null 
     };
@@ -194,7 +211,10 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const notification: Notification = { 
       ...insertNotification, 
-      id, 
+      id,
+      type: insertNotification.type || "order",
+      read: insertNotification.read ?? false,
+      orderId: insertNotification.orderId || null,
       createdAt: new Date() 
     };
     this.notifications.set(id, notification);
