@@ -48,7 +48,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
 
   const getCategoryImage = (category: string) => {
     const cat = category.toLowerCase();
-    if (cat.includes('fingerfood')) {
+    if (cat.includes('main dishes') || cat.includes('main_dishes')) {
       return '/attached_assets/egusi_1754263628408.avif';
     }
     return null;
