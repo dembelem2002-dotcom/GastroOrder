@@ -18,7 +18,7 @@ export default function Header({ tableNumber, totalOrderCount = 0 }: HeaderProps
               <Utensils className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold">D-Gastro24</h1>
+              <h1 className="text-xl font-bold">STG Lounge</h1>
               <p className="text-sm opacity-90">
                 Tisch <span className="font-semibold bg-white/20 px-2 py-0.5 rounded">{tableNumber}</span>
               </p>

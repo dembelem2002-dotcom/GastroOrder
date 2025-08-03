@@ -137,7 +137,7 @@ export default function AdminPage() {
                 <Settings className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold">D-Gastro24 Admin</h1>
+                <h1 className="text-xl font-bold">STG Lounge Admin</h1>
                 <p className="text-sm opacity-90">Restaurant Management Dashboard</p>
               </div>
             </div>
