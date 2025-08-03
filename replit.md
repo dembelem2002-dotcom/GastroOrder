@@ -3,10 +3,11 @@
 This is a QR code-based restaurant ordering system called "STG Afro Lounge" that enables customers to scan QR codes at tables to view menus and place orders. The system features a comprehensive React frontend with separate client and admin interfaces, an Express.js backend with WebSocket support for real-time notifications, and full restaurant management capabilities. The application is designed for German restaurants with mobile-first customer interface and desktop admin dashboard, using modern web technologies including shadcn/ui components, Tailwind CSS, and Drizzle ORM for database management.
 
 ## Recent Changes (January 2025)
-- Created comprehensive client interface with table selector, order history, and customer notifications
-- Built dedicated admin dashboard with kitchen management, order tracking, and analytics
-- Added mobile-responsive components with tabs and sheet overlays
-- Implemented real-time WebSocket connectivity indicators
+- Restructured menu into 2 main categories: "Boissons" and "Plats" for simplified navigation
+- Removed customer notifications section from client interface for cleaner UX
+- Rebranded application from "D-Gastro24" to "STG Afro Lounge" throughout all interfaces
+- All drink categories (alcoholic and non-alcoholic) now grouped under "Boissons"
+- All food items (fingerfood and main dishes) now grouped under "Plats"
 - Enhanced UI with proper routing for client (/), admin (/admin), and restaurant (/restaurant) views
 
 # User Preferences
