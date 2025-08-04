@@ -12,6 +12,7 @@ import CustomerNotifications from "@/components/CustomerNotifications";
 import OrderConfirmation from "@/components/OrderConfirmation";
 import Header from "@/components/Header";
 import TableSelector from "@/components/TableSelector";
+import OrderTypeSelector from "@/components/OrderTypeSelector";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -20,6 +21,7 @@ import type { MenuItem, OrderItem } from "@shared/schema";
 export default function ClientPage() {
   const params = useParams();
   const [tableNumber, setTableNumber] = useState<number | null>(null);
+  const [orderType, setOrderType] = useState<'dine_in' | 'takeaway' | null>(null);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [showMobileCart, setShowMobileCart] = useState(false);
   const [lastOrder, setLastOrder] = useState<any>(null);
@@ -61,7 +63,8 @@ export default function ClientPage() {
       const totalAmount = orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
       
       return apiRequest("POST", "/api/orders", {
-        tableNumber,
+        tableNumber: orderType === 'dine_in' ? tableNumber : null,
+        orderType,
         items: JSON.stringify(orderItems),
         totalAmount: totalAmount.toFixed(2),
         status: "pending",
@@ -151,6 +154,11 @@ export default function ClientPage() {
     return <TableSelector onTableSelect={setTableNumber} />;
   }
 
+  // Show order type selector if table is selected but order type is not
+  if (tableNumber && !orderType) {
+    return <OrderTypeSelector tableNumber={tableNumber} onOrderTypeSelect={setOrderType} />;
+  }
+
   const handleCloseConfirmation = () => {
     setShowOrderConfirmation(false);
     setLastOrder(null);
@@ -159,7 +167,7 @@ export default function ClientPage() {
 
   return (
     <div className="min-h-screen bg-restaurant-bg">
-      <Header tableNumber={tableNumber} totalOrderCount={totalOrderCount} />
+      <Header tableNumber={tableNumber} totalOrderCount={totalOrderCount} orderType={orderType} />
 
       <div className="container mx-auto p-4">
         {/* Mobile Navigation Tabs */}

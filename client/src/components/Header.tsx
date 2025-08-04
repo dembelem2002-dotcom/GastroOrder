@@ -6,9 +6,10 @@ import { Button } from "@/components/ui/button";
 interface HeaderProps {
   tableNumber: number;
   totalOrderCount?: number;
+  orderType?: 'dine_in' | 'takeaway';
 }
 
-export default function Header({ tableNumber, totalOrderCount = 0 }: HeaderProps) {
+export default function Header({ tableNumber, totalOrderCount = 0, orderType }: HeaderProps) {
   const { isConnected } = useWebSocket();
   const { language, toggleLanguage, t } = useLanguage();
 
@@ -22,9 +23,19 @@ export default function Header({ tableNumber, totalOrderCount = 0 }: HeaderProps
             </div>
             <div>
               <h1 className="text-xl font-bold">STG Afro Lounge</h1>
-              <p className="text-sm opacity-90">
-                {t('tableNumber')} <span className="font-semibold bg-white/20 px-2 py-0.5 rounded">{tableNumber}</span>
-              </p>
+              <div className="flex items-center space-x-2 text-sm opacity-90">
+                <span>
+                  {t('tableNumber')} <span className="font-semibold bg-white/20 px-2 py-0.5 rounded">{tableNumber}</span>
+                </span>
+                {orderType && (
+                  <span className="bg-white/20 px-2 py-0.5 rounded text-xs">
+                    {orderType === 'dine_in' 
+                      ? (t('language') === 'de' ? 'Im Restaurant' : 'Dine In')
+                      : (t('language') === 'de' ? 'Takeaway' : 'Takeaway')
+                    }
+                  </span>
+                )}
+              </div>
             </div>
           </div>
           
