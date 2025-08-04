@@ -26,10 +26,15 @@ export const menuItems = pgTable("menu_items", {
 
 export const orders = pgTable("orders", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  tableNumber: integer("table_number").notNull(),
+  tableNumber: integer("table_number"),
   items: text("items").notNull(), // JSON string of order items
   totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
   status: text("status").notNull().default("pending"), // pending, preparing, ready, completed
+  orderType: text("order_type").notNull().default("dine_in"), // dine_in, takeaway, delivery
+  customerName: text("customer_name"),
+  customerPhone: text("customer_phone"),
+  customerAddress: text("customer_address"), // For delivery orders
+  scheduledTime: timestamp("scheduled_time"), // For pickup/delivery scheduling
   createdAt: timestamp("created_at").defaultNow(),
   completedAt: timestamp("completed_at"),
 });
