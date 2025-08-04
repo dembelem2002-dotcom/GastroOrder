@@ -220,7 +220,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
           </div>
         </div>
         <p className="text-restaurant-dark mt-2 font-medium">
-          Willkommen bei D-Gastro24 – Der Geschmack Afrikas in jedem Bissen! Entdecken Sie authentische afrikanische Küche, zubereitet mit Leidenschaft, Tradition und einem Hauch von Heimat.
+          Willkommen bei STG Afro Lounge – Der Geschmack Afrikas in jedem Bissen! Entdecken Sie authentische afrikanische Küche, zubereitet mit Leidenschaft, Tradition und einem Hauch von Heimat.
         </p>
       </div>
 
