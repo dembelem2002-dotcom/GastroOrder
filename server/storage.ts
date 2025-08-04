@@ -291,6 +291,11 @@ export class MemStorage implements IStorage {
       ...insertOrder, 
       id,
       status: insertOrder.status || "pending",
+      orderType: insertOrder.orderType || "dine_in",
+      tableNumber: insertOrder.tableNumber || null,
+      customerName: insertOrder.customerName || null,
+      customerPhone: insertOrder.customerPhone || null,
+      scheduledTime: insertOrder.scheduledTime || null,
       createdAt: new Date(),
       completedAt: null 
     };

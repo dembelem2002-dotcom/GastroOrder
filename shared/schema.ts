@@ -30,10 +30,10 @@ export const orders = pgTable("orders", {
   items: text("items").notNull(), // JSON string of order items
   totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
   status: text("status").notNull().default("pending"), // pending, preparing, ready, completed
-  orderType: text("order_type").notNull().default("dine_in"), // dine_in, takeaway, delivery
+  orderType: text("order_type").notNull().default("dine_in"), // dine_in, takeaway
   customerName: text("customer_name"),
   customerPhone: text("customer_phone"),
-  customerAddress: text("customer_address"), // For delivery orders
+
   scheduledTime: timestamp("scheduled_time"), // For pickup/delivery scheduling
   createdAt: timestamp("created_at").defaultNow(),
   completedAt: timestamp("completed_at"),
