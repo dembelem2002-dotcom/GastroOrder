@@ -220,7 +220,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
           </div>
         </div>
         <p className="text-restaurant-dark mt-2 font-medium">
-          Welcome in Afro Lounge Mannheim • Entdecken Sie die Wärme und Vielfalt Afrikas • Traditionelle Aromen
+          Bienvenue chez D-Gastro24 – Le goût de l'Afrique dans chaque bouchée ! Découvrez une cuisine africaine authentique, préparée avec passion, tradition et un soupçon de chez-soi.
         </p>
       </div>
 
