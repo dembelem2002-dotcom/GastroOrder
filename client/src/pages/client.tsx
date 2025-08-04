@@ -13,6 +13,7 @@ import OrderConfirmation from "@/components/OrderConfirmation";
 import Header from "@/components/Header";
 import TableSelector from "@/components/TableSelector";
 import OrderTypeSelector from "@/components/OrderTypeSelector";
+import Footer from "@/components/Footer";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -270,6 +271,8 @@ export default function ClientPage() {
           onClose={handleCloseConfirmation}
         />
       )}
+      
+      <Footer />
     </div>
   );
 }

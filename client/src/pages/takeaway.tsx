@@ -6,6 +6,7 @@ import TakeawayOrder, { type TakeawayOrderData } from "@/components/TakeawayOrde
 
 import { useLanguage } from "@/hooks/useLanguage";
 import { useToast } from "@/hooks/use-toast";
+import Footer from "@/components/Footer";
 import type { MenuItem } from "@shared/schema";
 
 interface OrderItem {
@@ -253,6 +254,8 @@ export default function TakeawayPage() {
           </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 }
