@@ -93,10 +93,7 @@ export default function OrderSummary({
                 className="w-full bg-restaurant-success hover:bg-restaurant-success/90 text-white py-3 font-semibold"
               >
                 <Check className="w-4 h-4 mr-2" />
-{isSubmitting 
-                  ? (t('language') === 'de' ? "Wird gesendet..." : "Submitting...")
-                  : t('placeOrder')
-                }
+{isSubmitting ? t('submitting') : t('placeOrder')}
               </Button>
             </div>
           </>

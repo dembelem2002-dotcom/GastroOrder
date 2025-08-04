@@ -223,7 +223,7 @@ export default function ClientPage() {
             </SheetTrigger>
             <SheetContent side="bottom" className="h-[80vh]">
               <SheetHeader>
-                <SheetTitle>{t ? t('cart') : 'Warenkorb'}</SheetTitle>
+                <SheetTitle>{t('cart')}</SheetTitle>
               </SheetHeader>
               <div className="mt-6">
                 <OrderSummary
@@ -249,7 +249,7 @@ export default function ClientPage() {
           className="bg-white shadow-lg text-xs"
           onClick={() => setTableNumber(null)}
         >
-{t ? (t('language') === 'de' ? 'Tisch ändern' : 'Change table') : 'Tisch ändern'}
+{t('changeTable')}
         </Button>
       </div>
 

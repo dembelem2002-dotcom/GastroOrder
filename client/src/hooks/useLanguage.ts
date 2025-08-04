@@ -24,13 +24,13 @@ export const translations: Translations = {
     en: "Select Table"
   },
   
-  // Menu Categories
-  boissons: {
-    de: "Boissons",
+  // Menu Categories - Updated to German
+  getränke: {
+    de: "Getränke",
     en: "Beverages"
   },
-  plats: {
-    de: "Plats", 
+  gerichte: {
+    de: "Gerichte", 
     en: "Dishes"
   },
   
@@ -204,32 +204,139 @@ export const translations: Translations = {
   addedToCart: {
     de: "wurde zur Bestellung hinzugefügt",
     en: "was added to your order"
+  },
+  
+  // Menu specific optimizations
+  chooseCategory: {
+    de: "Wählen Sie eine Kategorie",
+    en: "Choose a Category"
+  },
+  kitchenHours: {
+    de: "Küche bis 22:00 Uhr",
+    en: "Kitchen until 10 PM"
+  },
+  menuTitle: {
+    de: "Menü",
+    en: "Menu"
+  },
+  changeTable: {
+    de: "Tisch ändern",
+    en: "Change table"
+  },
+  
+  // Cart optimizations
+  cartEmpty: {
+    de: "Warenkorb ist leer",
+    en: "Cart is empty"
+  },
+  continueShopping: {
+    de: "Weiter einkaufen",
+    en: "Continue shopping"
+  },
+  
+  // Number formatting
+  itemSingular: {
+    de: "Artikel",
+    en: "item"
+  },
+  itemPlural: {
+    de: "Artikel", 
+    en: "items"
+  },
+  
+  // Food preparation
+  preparationInfo: {
+    de: "Das Essen wird in der Küche zubereitet und an Ihren Tisch gebracht.",
+    en: "Your food is being prepared in the kitchen and will be brought to your table."
+  },
+  
+  // Button states
+  submitting: {
+    de: "Wird gesendet...",
+    en: "Submitting..."
+  },
+  
+  // Additional UI elements
+  remove: {
+    de: "Entfernen",
+    en: "Remove"
+  },
+  increase: {
+    de: "Erhöhen",
+    en: "Increase"
+  },
+  decrease: {
+    de: "Verringern", 
+    en: "Decrease"
+  },
+  
+  // Toast notifications
+  orderSuccessToast: {
+    de: "Bestellung erfolgreich aufgegeben!",
+    en: "Order placed successfully!"
+  },
+  orderErrorToast: {
+    de: "Fehler beim Aufgeben der Bestellung",
+    en: "Error placing order"
+  },
+  itemAdded: {
+    de: "Artikel zum Warenkorb hinzugefügt",
+    en: "Item added to cart"
+  },
+  
+  // Error messages
+  pleaseTryAgain: {
+    de: "Bitte versuchen Sie es erneut",
+    en: "Please try again"
+  },
+  networkError: {
+    de: "Netzwerkfehler",
+    en: "Network error"
+  },
+  
+  // Success messages
+  success: {
+    de: "Erfolgreich",
+    en: "Success"
+  },
+  error: {
+    de: "Fehler",
+    en: "Error"
   }
 };
 
 export function useLanguage() {
   const [language, setLanguage] = useState<Language>(() => {
-    // Check localStorage first, default to German
-    const saved = localStorage.getItem('stg-language');
-    return (saved as Language) || 'de';
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('language');
+      return (saved as Language) || 'de';
+    }
+    return 'de';
   });
 
   useEffect(() => {
-    localStorage.setItem('stg-language', language);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('language', language);
+    }
   }, [language]);
-
-  const t = (key: string): string => {
-    return translations[key]?.[language] || key;
-  };
 
   const toggleLanguage = () => {
     setLanguage(prev => prev === 'de' ? 'en' : 'de');
   };
 
+  const t = (key: string): string => {
+    const translation = translations[key];
+    if (!translation) {
+      console.warn(`Translation missing for key: ${key}`);
+      return key;
+    }
+    return translation[language];
+  };
+
   return {
     language,
     setLanguage,
-    t,
-    toggleLanguage
+    toggleLanguage,
+    t
   };
 }

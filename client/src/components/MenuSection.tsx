@@ -214,11 +214,11 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-bold bg-gradient-african bg-clip-text text-transparent flex items-center">
             <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-accent" />
-STG Afro Lounge {t('language') === 'de' ? 'Menü' : 'Menu'}
+            STG Afro Lounge {t('menuTitle')}
           </h2>
           <div className="text-sm text-gray-500 flex items-center">
             <Clock className="w-4 h-4 mr-1" />
-{t('language') === 'de' ? 'Küche bis 22:00 Uhr' : 'Kitchen until 10 PM'}
+            {t('kitchenHours')}
           </div>
         </div>
         <p className="text-restaurant-dark mt-2 font-medium">
@@ -230,7 +230,7 @@ STG Afro Lounge {t('language') === 'de' ? 'Menü' : 'Menu'}
       <Card className="bg-white shadow-lg">
         <CardContent className="p-6">
           <h3 className="text-2xl font-bold text-restaurant-dark mb-6 text-center">
-{t('language') === 'de' ? 'Wählen Sie eine Kategorie' : 'Choose a Category'}
+            {t('chooseCategory')}
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -268,7 +268,7 @@ STG Afro Lounge {t('language') === 'de' ? 'Menü' : 'Menu'}
                       {category}
                     </h4>
                     <p className="text-sm text-gray-500 group-hover:text-white/80 mt-1">
-                      {itemCount} {itemCount === 1 ? 'Artikel' : 'Artikel'}
+                      {itemCount} {itemCount === 1 ? t('itemSingular') : t('itemPlural')}
                     </p>
                   </div>
                 </Button>

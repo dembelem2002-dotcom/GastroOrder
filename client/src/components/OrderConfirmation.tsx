@@ -53,10 +53,7 @@ export default function OrderConfirmation({
         💰 {t('total')}: {totalAmount.toFixed(2)}€
       </div>
       <p style={{ fontSize: "12px", marginTop: "10px", color: "#4b5563" }}>
-        {language === 'de' 
-          ? 'Das Essen wird in der Küche zubereitet und an Ihren Tisch gebracht.'
-          : 'Your food is being prepared in the kitchen and will be brought to your table.'
-        }
+        {t('preparationInfo')}
       </p>
       <button
         onClick={onClose}
