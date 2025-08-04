@@ -39,8 +39,8 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
 
   const getCategoryIcon = (category: string) => {
     const cat = category.toLowerCase();
-    // Specific icon for "Boissons" category
-    if (cat === 'boissons') {
+    // Specific icon for "Getränke" category (German for drinks)
+    if (cat === 'getränke') {
       return <GlassWater className="w-5 h-5" />;
     }
     // Legacy drink categories
@@ -50,7 +50,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
     if (cat.includes('hot') || cat.includes('coffee') || cat.includes('tea')) {
       return <Coffee className="w-5 h-5" />;
     }
-    // Default icon for food/"Plats" and other categories
+    // Default icon for food/"Gerichte" and other categories
     return <UtensilsCrossed className="w-5 h-5" />;
   };
 
