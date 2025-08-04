@@ -183,14 +183,14 @@ export class MemStorage implements IStorage {
       { itemNumber: "F15", name: "Chicken Wings bq", description: "", price: "10.00", category: "Gerichte", subcategory: "Fingerfood", sortOrder: 214 },
 
       // GERICHTE - Main Dishes
-      { itemNumber: "M1", name: "JOLLOF RICE", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 300, imageUrl: "/attached_assets/jollof-rice_1754263927653.jpg" },
+      { itemNumber: "M1", name: "JOLLOF RICE", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 300, imageUrl: "/images/jollof-rice_1754263927653_400.avif" },
       { itemNumber: "M2", name: "FRED RICE", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 301 },
       { itemNumber: "M3", name: "WHITE RICE", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 302 },
       { itemNumber: "M4", name: "STEW", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 303 },
       { itemNumber: "M5", name: "AYEMENSE", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 304 },
       { itemNumber: "M6", name: "OKRO SOUP & FUFU", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 305 },
       { itemNumber: "M7", name: "OGBONO SOUP", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 306 },
-      { itemNumber: "M8", name: "EGUSI SOUP & POUNDO", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 307, imageUrl: "/attached_assets/egusi_1754263628408.avif" },
+      { itemNumber: "M8", name: "EGUSI SOUP & POUNDO", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 307, imageUrl: "/images/egusi_1754263628408_400.avif" },
       { itemNumber: "M9", name: "PEPPER SOUP - goat", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 308 },
       { itemNumber: "M10", name: "PEPPER SOUP - chicken", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 309 },
       { itemNumber: "M11", name: "PEPPER SOUP - assortedmeat", description: "", price: "15.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 310 },

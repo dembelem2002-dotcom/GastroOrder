@@ -1,0 +1,78 @@
+{
+  "egusi": {
+    "avif": [
+      "egusi_1754263628408.avif"
+    ],
+    "webp": [
+      "egusi_1754263628408.webp"
+    ],
+    "jpg": [
+      "egusi_1754263628408.jpg"
+    ]
+  },
+  "egusi_1754263628408": {
+    "avif": [
+      "egusi_1754263628408_1200.avif",
+      "egusi_1754263628408_400.avif",
+      "egusi_1754263628408_800.avif"
+    ],
+    "webp": [
+      "egusi_1754263628408_1200.webp",
+      "egusi_1754263628408_400.webp",
+      "egusi_1754263628408_800.webp"
+    ],
+    "jpg": [
+      "egusi_1754263628408_1200.jpg",
+      "egusi_1754263628408_400.jpg",
+      "egusi_1754263628408_800.jpg"
+    ]
+  },
+  "jollof-rice": {
+    "avif": [
+      "jollof-rice_1754262698210.avif",
+      "jollof-rice_1754263927653.avif"
+    ],
+    "webp": [
+      "jollof-rice_1754262698210.webp",
+      "jollof-rice_1754263927653.webp"
+    ],
+    "jpg": [
+      "jollof-rice_1754262698210.jpg",
+      "jollof-rice_1754263927653.jpg"
+    ]
+  },
+  "jollof-rice_1754262698210": {
+    "avif": [
+      "jollof-rice_1754262698210_1200.avif",
+      "jollof-rice_1754262698210_400.avif",
+      "jollof-rice_1754262698210_800.avif"
+    ],
+    "webp": [
+      "jollof-rice_1754262698210_1200.webp",
+      "jollof-rice_1754262698210_400.webp",
+      "jollof-rice_1754262698210_800.webp"
+    ],
+    "jpg": [
+      "jollof-rice_1754262698210_1200.jpg",
+      "jollof-rice_1754262698210_400.jpg",
+      "jollof-rice_1754262698210_800.jpg"
+    ]
+  },
+  "jollof-rice_1754263927653": {
+    "avif": [
+      "jollof-rice_1754263927653_1200.avif",
+      "jollof-rice_1754263927653_400.avif",
+      "jollof-rice_1754263927653_800.avif"
+    ],
+    "webp": [
+      "jollof-rice_1754263927653_1200.webp",
+      "jollof-rice_1754263927653_400.webp",
+      "jollof-rice_1754263927653_800.webp"
+    ],
+    "jpg": [
+      "jollof-rice_1754263927653_1200.jpg",
+      "jollof-rice_1754263927653_400.jpg",
+      "jollof-rice_1754263927653_800.jpg"
+    ]
+  }
+}

@@ -6,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft, GlassWater } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
+import OptimizedImage from "@/components/OptimizedImage";
 import type { MenuItem } from "@shared/schema";
 
 interface MenuSectionProps {
@@ -172,10 +173,13 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
 
                             {item.imageUrl && (
                               <div className="mt-3">
-                                <img
+                                <OptimizedImage
                                   src={item.imageUrl}
                                   alt={item.name}
                                   className="w-20 h-16 object-cover rounded-md border"
+                                  width={80}
+                                  height={64}
+                                  sizes="80px"
                                 />
                               </div>
                             )}
