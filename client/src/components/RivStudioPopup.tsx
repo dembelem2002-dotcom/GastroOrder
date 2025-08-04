@@ -39,7 +39,7 @@ export default function RivStudioPopup() {
   if (!isVisible || isAdminPage) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-8 animate-fade-in">
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-start justify-center pt-16 p-8 animate-fade-in">
       <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-6 overflow-hidden relative transform">
         {/* Close button */}
         <Button
