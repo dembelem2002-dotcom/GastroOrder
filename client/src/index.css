@@ -266,4 +266,26 @@
       transition: none;
     }
   }
+  
+  /* RivStudio Popup Animations */
+  .animate-fade-in {
+    animation: fadeInPopup 0.4s ease-out;
+  }
+  
+  @keyframes fadeInPopup {
+    from { 
+      opacity: 0; 
+      transform: scale(0.9) translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1) translateY(0); 
+    }
+  }
+  
+  /* Popup backdrop blur effect */
+  .backdrop-blur-sm {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
 }

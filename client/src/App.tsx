@@ -8,6 +8,7 @@ import AdminPage from "@/pages/admin";
 import RestaurantPage from "@/pages/restaurant";
 import TakeawayPage from "@/pages/takeaway";
 import NotFound from "@/pages/not-found";
+import RivStudioPopup from "@/components/RivStudioPopup";
 
 function Router() {
   return (
@@ -29,6 +30,7 @@ function App() {
         <div className="mobile-safe-area mobile-stable scroll-container">
           <Toaster />
           <Router />
+          <RivStudioPopup />
         </div>
       </TooltipProvider>
     </QueryClientProvider>
