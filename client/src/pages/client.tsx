@@ -167,7 +167,7 @@ export default function ClientPage() {
   };
 
   return (
-    <div className="min-h-screen bg-restaurant-bg">
+    <div className="min-h-screen bg-restaurant-bg pb-20 lg:pb-6">
       <Header tableNumber={tableNumber} totalOrderCount={totalOrderCount} orderType={orderType} />
 
       <div className="container mx-auto p-4">
@@ -215,21 +215,32 @@ export default function ClientPage() {
         </div>
       </div>
 
-      {/* Mobile Floating Cart Button */}
-      {totalOrderCount > 0 && (
-        <div className="fixed bottom-6 right-6 lg:hidden z-50">
-          <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
-            <SheetTrigger asChild>
-              <Button
-                size="lg"
-                className="w-14 h-14 rounded-full shadow-lg bg-restaurant-primary hover:bg-restaurant-primary/90 relative"
-              >
-                <ShoppingCart className="w-6 h-6" />
-                <span className="absolute -top-2 -right-2 bg-restaurant-warning text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
-                  {totalOrderCount}
-                </span>
-              </Button>
-            </SheetTrigger>
+      {/* Enhanced Mobile Floating Cart Button */}
+      <div className="fixed bottom-4 right-4 lg:hidden z-50">
+        <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
+          <SheetTrigger asChild>
+            <Button
+              size="lg"
+              className={`relative shadow-2xl transition-all duration-300 ${
+                totalOrderCount > 0 
+                  ? 'w-20 h-16 bg-gradient-to-r from-restaurant-primary to-restaurant-warning hover:from-restaurant-warning hover:to-restaurant-primary animate-pulse-warm' 
+                  : 'w-16 h-16 bg-gray-400 opacity-50'
+              } rounded-2xl flex flex-col items-center justify-center`}
+              disabled={totalOrderCount === 0}
+            >
+              <ShoppingCart className={`${totalOrderCount > 0 ? 'w-6 h-6' : 'w-5 h-5'} text-white mb-1`} />
+              {totalOrderCount > 0 && (
+                <>
+                  <span className="text-white text-xs font-bold">
+                    {totalOrderCount}
+                  </span>
+                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold animate-bounce">
+                    {totalOrderCount}
+                  </div>
+                </>
+              )}
+            </Button>
+          </SheetTrigger>
             <SheetContent side="bottom" className="h-[80vh]">
               <SheetHeader>
                 <SheetTitle>{t('cart')}</SheetTitle>
@@ -248,24 +259,57 @@ export default function ClientPage() {
             </SheetContent>
           </Sheet>
         </div>
-      )}
+      )
 
-      {/* Change Table Button */}
-      <div className="fixed bottom-6 left-6 z-40">
-        <Button
-          variant="outline"
-          size="sm"
-          className="bg-white shadow-lg text-xs"
-          onClick={() => setTableNumber(null)}
-        >
-{t('changeTable')}
-        </Button>
+      {/* Mobile Bottom Navigation Bar */}
+      <div className="fixed bottom-0 left-0 right-0 lg:hidden bg-white border-t border-gray-200 shadow-2xl z-40">
+        <div className="flex items-center justify-between px-4 py-3">
+          {/* Table Info */}
+          <div className="flex items-center space-x-2">
+            <div className="w-8 h-8 bg-restaurant-primary rounded-full flex items-center justify-center">
+              <span className="text-white text-xs font-bold">{tableNumber}</span>
+            </div>
+            <div className="text-sm">
+              <div className="font-semibold text-gray-800">{t('tableNumber')}</div>
+              <div className="text-xs text-gray-500">
+                {orderType === 'dine_in' 
+                  ? (t('language') === 'de' ? 'Im Restaurant' : 'Dine In')
+                  : (t('language') === 'de' ? 'Takeaway' : 'Takeaway')
+                }
+              </div>
+            </div>
+          </div>
+
+          {/* Cart Summary */}
+          {totalOrderCount > 0 && (
+            <div className="flex items-center space-x-3">
+              <div className="text-right">
+                <div className="text-sm font-semibold text-gray-800">
+                  {totalOrderCount} {t('language') === 'de' ? 'Artikel' : (totalOrderCount === 1 ? 'item' : 'items')}
+                </div>
+                <div className="text-xs text-restaurant-primary font-bold">
+                  {orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}€
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Change Table Button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-xs text-gray-600 hover:text-restaurant-primary"
+            onClick={() => setTableNumber(null)}
+          >
+            {t('language') === 'de' ? 'Tisch ändern' : 'Change'}
+          </Button>
+        </div>
       </div>
 
       {/* Order Confirmation Overlay */}
       {showOrderConfirmation && lastOrder && lastOrderItems.length > 0 && (
         <OrderConfirmation
-          tableNumber={tableNumber}
+          tableNumber={tableNumber || 0}
           orderItems={lastOrderItems}
           totalAmount={lastOrderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0)}
           onClose={handleCloseConfirmation}
