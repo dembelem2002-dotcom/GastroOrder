@@ -20,10 +20,10 @@ export default function OrderTypeSelector({ tableNumber, onOrderTypeSelect }: Or
               STG Afro Lounge
             </h1>
             <p className="text-gray-600 mb-4">
-              {t('language') === 'de' ? `Tisch ${tableNumber}` : `Table ${tableNumber}`}
+              Tisch {tableNumber}
             </p>
             <p className="text-lg font-semibold text-restaurant-primary">
-              {t('language') === 'de' ? 'Wie möchten Sie bestellen?' : 'How would you like to order?'}
+              Wie möchten Sie bestellen?
             </p>
           </div>
 
@@ -36,10 +36,10 @@ export default function OrderTypeSelector({ tableNumber, onOrderTypeSelect }: Or
               <Utensils className="w-8 h-8" />
               <div className="text-center">
                 <div className="font-bold text-lg">
-                  {t('language') === 'de' ? 'Im Restaurant essen' : 'Dine In'}
+                  Im Restaurant essen
                 </div>
                 <div className="text-sm opacity-90">
-                  {t('language') === 'de' ? 'Direkt an Ihren Tisch serviert' : 'Served directly to your table'}
+                  Direkt an Ihren Tisch serviert
                 </div>
               </div>
             </Button>
@@ -52,10 +52,10 @@ export default function OrderTypeSelector({ tableNumber, onOrderTypeSelect }: Or
               <ShoppingBag className="w-8 h-8" />
               <div className="text-center">
                 <div className="font-bold text-lg">
-                  {t('language') === 'de' ? 'Zum Mitnehmen' : 'Takeaway'}
+                  Zum Mitnehmen
                 </div>
                 <div className="text-sm opacity-90">
-                  {t('language') === 'de' ? 'Zur Abholung bestellen' : 'Order for pickup'}
+                  Zur Abholung bestellen
                 </div>
               </div>
             </Button>
@@ -63,10 +63,7 @@ export default function OrderTypeSelector({ tableNumber, onOrderTypeSelect }: Or
 
           <div className="mt-8 p-4 bg-blue-50 border border-blue-200 rounded-lg">
             <p className="text-xs text-blue-700 text-center">
-              {t('language') === 'de' 
-                ? 'Beide Optionen nutzen das gleiche Menü. Sie können jederzeit Ihre Auswahl ändern.'
-                : 'Both options use the same menu. You can change your selection at any time.'
-              }
+              Beide Optionen nutzen das gleiche Menü. Sie können jederzeit Ihre Auswahl ändern.
             </p>
           </div>
         </CardContent>

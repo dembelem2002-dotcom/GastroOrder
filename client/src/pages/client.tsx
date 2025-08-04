@@ -21,7 +21,7 @@ import type { MenuItem, OrderItem } from "@shared/schema";
 export default function ClientPage() {
   const params = useParams();
   const [tableNumber, setTableNumber] = useState<number | null>(null);
-  const [orderType, setOrderType] = useState<'dine_in' | 'takeaway' | null>(null);
+  const [orderType, setOrderType] = useState<'dine_in' | 'takeaway' | undefined>(undefined);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [showMobileCart, setShowMobileCart] = useState(false);
   const [lastOrder, setLastOrder] = useState<any>(null);
@@ -56,7 +56,7 @@ export default function ClientPage() {
       if (orderItems.length === 0) {
         throw new Error(t('noItemsError'));
       }
-      if (!tableNumber) {
+      if (!tableNumber && orderType === 'dine_in') {
         throw new Error(t('tableNumberMissing'));
       }
 
