@@ -87,13 +87,13 @@ export default function AdminPage() {
   const getStatusText = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'Wartend';
+        return 'Pending';
       case 'preparing':
-        return 'In Zubereitung';
+        return 'Preparing';
       case 'ready':
-        return 'Fertig';
+        return 'Ready';
       case 'completed':
-        return 'Abgeholt';
+        return 'Completed';
       default:
         return status;
     }
@@ -105,16 +105,16 @@ export default function AdminPage() {
     const then = new Date(date);
     const diffInMinutes = Math.floor((now.getTime() - then.getTime()) / (1000 * 60));
     
-    if (diffInMinutes < 1) return 'gerade eben';
-    if (diffInMinutes < 60) return `vor ${diffInMinutes} Min`;
+    if (diffInMinutes < 1) return 'just now';
+    if (diffInMinutes < 60) return `${diffInMinutes} min ago`;
     const diffInHours = Math.floor(diffInMinutes / 60);
-    if (diffInHours < 24) return `vor ${diffInHours} Std`;
-    return `vor ${Math.floor(diffInHours / 24)} Tag(en)`;
+    if (diffInHours < 24) return `${diffInHours} hours ago`;
+    return `${Math.floor(diffInHours / 24)} days ago`;
   };
 
   const formatTime = (date: Date | string | null) => {
     if (!date) return '';
-    return new Date(date).toLocaleTimeString('de-DE', { 
+    return new Date(date).toLocaleTimeString('en-US', { 
       hour: '2-digit', 
       minute: '2-digit' 
     });
@@ -150,7 +150,7 @@ export default function AdminPage() {
               
               {notifications.length > 0 && (
                 <Badge variant="secondary" className="bg-gradient-gold text-white shadow-african hover-glow">
-                  {notifications.length} neue
+                  {notifications.length} new
                 </Badge>
               )}
             </div>
@@ -167,7 +167,7 @@ export default function AdminPage() {
                 <Bell className="w-6 h-6 animate-bounce" />
                 <div>
                   <h3 className="font-bold text-lg">
-                    🔥 {notifications.length} NOUVELLE{notifications.length > 1 ? 'S' : ''} COMMANDE{notifications.length > 1 ? 'S' : ''} !
+                    🔥 {notifications.length} NEW ORDER{notifications.length > 1 ? 'S' : ''} !
                   </h3>
                   <p className="text-sm opacity-90">
                     {notifications.slice(0, 2).map(notif => notif.message).join(' • ')}
@@ -180,7 +180,7 @@ export default function AdminPage() {
                 className="bg-white text-orange-600 hover:bg-gray-100"
                 onClick={() => notifications.forEach(notif => markAsReadMutation.mutate(notif.id))}
               >
-                Marquer comme lues
+                Mark as Read
               </Button>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold text-restaurant-primary">
                 {stats?.todayOrders || 0}
               </div>
-              <div className="text-sm text-gray-600">Heutige Bestellungen</div>
+              <div className="text-sm text-gray-600">Today's Orders</div>
             </CardContent>
           </Card>
           
@@ -204,7 +204,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold text-green-600">
                 {stats?.todayRevenue || '0.00'}€
               </div>
-              <div className="text-sm text-gray-600">Heutiger Umsatz</div>
+              <div className="text-sm text-gray-600">Today's Revenue</div>
             </CardContent>
           </Card>
           
@@ -214,7 +214,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold text-blue-600">
                 {activeOrders.length}
               </div>
-              <div className="text-sm text-gray-600">Aktive Bestellungen</div>
+              <div className="text-sm text-gray-600">Active Orders</div>
             </CardContent>
           </Card>
           
@@ -224,7 +224,7 @@ export default function AdminPage() {
               <div className="text-2xl font-bold text-restaurant-warning">
                 {notifications.length}
               </div>
-              <div className="text-sm text-gray-600">Ungelesene Benachrichtigungen</div>
+              <div className="text-sm text-gray-600">Unread Notifications</div>
             </CardContent>
           </Card>
         </div>
@@ -233,11 +233,11 @@ export default function AdminPage() {
           <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="kitchen" className="flex items-center space-x-2">
               <ChefHat className="w-4 h-4" />
-              <span>Küche</span>
+              <span>Kitchen</span>
             </TabsTrigger>
             <TabsTrigger value="notifications" className="flex items-center space-x-2">
               <Bell className="w-4 h-4" />
-              <span>Benachrichtigungen</span>
+              <span>Notifications</span>
               {notifications.length > 0 && (
                 <Badge variant="secondary" className="ml-1 text-xs">
                   {notifications.length}
@@ -246,15 +246,15 @@ export default function AdminPage() {
             </TabsTrigger>
             <TabsTrigger value="orders" className="flex items-center space-x-2">
               <Clock className="w-4 h-4" />
-              <span>Bestellungen</span>
+              <span>Orders</span>
             </TabsTrigger>
             <TabsTrigger value="qrcodes" className="flex items-center space-x-2">
               <QrCode className="w-4 h-4" />
-              <span>QR-Codes</span>
+              <span>QR Codes</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="flex items-center space-x-2">
               <TrendingUp className="w-4 h-4" />
-              <span>Statistiken</span>
+              <span>Analytics</span>
             </TabsTrigger>
           </TabsList>
 
@@ -266,7 +266,7 @@ export default function AdminPage() {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-restaurant-dark mb-4 flex items-center">
                     <Clock className="w-5 h-5 mr-2 text-yellow-600" />
-                    Wartend ({pendingOrders.length})
+                    Pending ({pendingOrders.length})
                   </h3>
                   <div className="space-y-3 max-h-96 overflow-y-auto">
                     {pendingOrders.map((order) => {
@@ -277,7 +277,7 @@ export default function AdminPage() {
                         <div key={order.id} className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <span className="font-semibold">Tisch {order.tableNumber}</span>
+                              <span className="font-semibold">Table {order.tableNumber}</span>
                               <p className="text-sm text-gray-600">{itemNames}</p>
                               <p className="text-xs text-gray-500">{formatTime(order.createdAt)}</p>
                             </div>
@@ -302,7 +302,7 @@ export default function AdminPage() {
                     {pendingOrders.length === 0 && (
                       <div className="text-center py-8 text-gray-500">
                         <Clock className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                        <p>Keine wartenden Bestellungen</p>
+                        <p>No pending orders</p>
                       </div>
                     )}
                   </div>
@@ -314,7 +314,7 @@ export default function AdminPage() {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-restaurant-dark mb-4 flex items-center">
                     <ChefHat className="w-5 h-5 mr-2 text-blue-600" />
-                    In Zubereitung ({preparingOrders.length})
+                    Preparing ({preparingOrders.length})
                   </h3>
                   <div className="space-y-3 max-h-96 overflow-y-auto">
                     {preparingOrders.map((order) => {
@@ -325,7 +325,7 @@ export default function AdminPage() {
                         <div key={order.id} className="bg-blue-50 border border-blue-200 rounded-lg p-3">
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <span className="font-semibold">Tisch {order.tableNumber}</span>
+                              <span className="font-semibold">Table {order.tableNumber}</span>
                               <p className="text-sm text-gray-600">{itemNames}</p>
                               <p className="text-xs text-gray-500">{formatTime(order.createdAt)}</p>
                             </div>
@@ -340,7 +340,7 @@ export default function AdminPage() {
                                 disabled={updateOrderStatusMutation.isPending}
                                 className="mt-1 bg-green-600 hover:bg-green-700 text-white"
                               >
-                                Fertig
+                                Ready
                               </Button>
                             </div>
                           </div>
@@ -350,7 +350,7 @@ export default function AdminPage() {
                     {preparingOrders.length === 0 && (
                       <div className="text-center py-8 text-gray-500">
                         <ChefHat className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                        <p>Nichts in Zubereitung</p>
+                        <p>Nothing in preparation</p>
                       </div>
                     )}
                   </div>
@@ -362,7 +362,7 @@ export default function AdminPage() {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-restaurant-dark mb-4 flex items-center">
                     <Check className="w-5 h-5 mr-2 text-green-600" />
-                    Bereit ({readyOrders.length})
+                    Ready ({readyOrders.length})
                   </h3>
                   <div className="space-y-3 max-h-96 overflow-y-auto">
                     {readyOrders.map((order) => {
@@ -373,7 +373,7 @@ export default function AdminPage() {
                         <div key={order.id} className="bg-green-50 border border-green-200 rounded-lg p-3">
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <span className="font-semibold">Tisch {order.tableNumber}</span>
+                              <span className="font-semibold">Table {order.tableNumber}</span>
                               <p className="text-sm text-gray-600">{itemNames}</p>
                               <p className="text-xs text-gray-500">{formatTime(order.createdAt)}</p>
                             </div>
@@ -398,7 +398,7 @@ export default function AdminPage() {
                     {readyOrders.length === 0 && (
                       <div className="text-center py-8 text-gray-500">
                         <Check className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                        <p>Keine fertigen Bestellungen</p>
+                        <p>No ready orders</p>
                       </div>
                     )}
                   </div>
@@ -412,7 +412,7 @@ export default function AdminPage() {
             <Card className="bg-white shadow-lg">
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-restaurant-dark mb-4">
-                  Alle Benachrichtigungen ({allNotifications.length})
+                  All Notifications ({allNotifications.length})
                 </h3>
                 <div className="space-y-3 max-h-96 overflow-y-auto">
                   {allNotifications.map((notification) => (
@@ -447,7 +447,7 @@ export default function AdminPage() {
                   {allNotifications.length === 0 && (
                     <div className="text-center py-8 text-gray-500">
                       <Inbox className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                      <p>Keine Benachrichtigungen</p>
+                      <p>No notifications</p>
                     </div>
                   )}
                 </div>
@@ -465,7 +465,7 @@ export default function AdminPage() {
             <Card className="bg-white shadow-lg">
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-restaurant-dark mb-4">
-                  Alle Bestellungen ({orders.length})
+                  All Orders ({orders.length})
                 </h3>
                 <div className="space-y-3 max-h-96 overflow-y-auto">
                   {orders.map((order) => {
@@ -499,7 +499,7 @@ export default function AdminPage() {
                   {orders.length === 0 && (
                     <div className="text-center py-8 text-gray-500">
                       <Clock className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                      <p>Keine Bestellungen</p>
+                      <p>No orders</p>
                     </div>
                   )}
                 </div>
@@ -512,22 +512,22 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card className="bg-white shadow-lg">
                 <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-restaurant-dark mb-4">Heutige Statistiken</h3>
+                  <h3 className="text-lg font-bold text-restaurant-dark mb-4">Today's Statistics</h3>
                   <div className="space-y-4">
                     <div className="flex justify-between items-center">
-                      <span>Gesamtbestellungen:</span>
+                      <span>Total Orders:</span>
                       <span className="font-bold">{stats?.todayOrders || 0}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span>Gesamtumsatz:</span>
+                      <span>Total Revenue:</span>
                       <span className="font-bold text-green-600">{stats?.todayRevenue || '0.00'}€</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span>Aktive Bestellungen:</span>
+                      <span>Active Orders:</span>
                       <span className="font-bold text-blue-600">{activeOrders.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span>Durchschnitt pro Bestellung:</span>
+                      <span>Average per Order:</span>
                       <span className="font-bold">
                         {stats?.todayOrders && stats.todayOrders > 0 
                           ? (parseFloat(stats.todayRevenue) / stats.todayOrders).toFixed(2)
@@ -541,33 +541,33 @@ export default function AdminPage() {
 
               <Card className="bg-white shadow-lg">
                 <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-restaurant-dark mb-4">Bestellstatus</h3>
+                  <h3 className="text-lg font-bold text-restaurant-dark mb-4">Order Status</h3>
                   <div className="space-y-3">
                     <div className="flex justify-between items-center">
                       <div className="flex items-center space-x-2">
                         <Clock className="w-4 h-4 text-yellow-600" />
-                        <span>Wartend</span>
+                        <span>Pending</span>
                       </div>
                       <span className="font-bold text-yellow-600">{pendingOrders.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center space-x-2">
                         <ChefHat className="w-4 h-4 text-blue-600" />
-                        <span>In Zubereitung</span>
+                        <span>Preparing</span>
                       </div>
                       <span className="font-bold text-blue-600">{preparingOrders.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center space-x-2">
                         <Check className="w-4 h-4 text-green-600" />
-                        <span>Bereit</span>
+                        <span>Ready</span>
                       </div>
                       <span className="font-bold text-green-600">{readyOrders.length}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center space-x-2">
                         <Check className="w-4 h-4 text-gray-600" />
-                        <span>Abgeholt</span>
+                        <span>Completed</span>
                       </div>
                       <span className="font-bold text-gray-600">
                         {orders.filter(o => o.status === 'completed').length}
