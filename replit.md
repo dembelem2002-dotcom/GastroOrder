@@ -10,6 +10,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - All food items (fingerfood and main dishes) now grouped under "Gerichte" (German)
 - Enhanced UI with proper routing for client (/), admin (/admin), and restaurant (/restaurant) views
 - **Translation Optimization (January 4, 2025)**: Implemented comprehensive bilingual system with 90+ translations, optimized for German/English switching, improved UX with context-aware translations and proper localization for dates/times
+- **Invitation System Removed (August 4, 2025)**: Completely removed invitation link system per user request - restaurant now has open access without invitation codes
 
 # User Preferences
 

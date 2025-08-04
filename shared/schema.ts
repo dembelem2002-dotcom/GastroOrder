@@ -49,18 +49,7 @@ export const notifications = pgTable("notifications", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const invitations = pgTable("invitations", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  code: text("code").notNull().unique(), // Short invitation code like "STG2025"
-  name: text("name").notNull(), // Display name for the invitation
-  description: text("description"), // Optional description
-  isActive: boolean("is_active").default(true),
-  maxUses: integer("max_uses"), // Optional limit on number of uses
-  currentUses: integer("current_uses").default(0),
-  expiresAt: timestamp("expires_at"), // Optional expiration date
-  createdBy: varchar("created_by").references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+
 
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -82,11 +71,7 @@ export const insertNotificationSchema = createInsertSchema(notifications).omit({
   createdAt: true,
 });
 
-export const insertInvitationSchema = createInsertSchema(invitations).omit({
-  id: true,
-  createdAt: true,
-  currentUses: true,
-});
+
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -100,8 +85,7 @@ export type Order = typeof orders.$inferSelect;
 export type InsertNotification = z.infer<typeof insertNotificationSchema>;
 export type Notification = typeof notifications.$inferSelect;
 
-export type InsertInvitation = z.infer<typeof insertInvitationSchema>;
-export type Invitation = typeof invitations.$inferSelect;
+
 
 // Order item type for the items JSON field
 export interface OrderItem {

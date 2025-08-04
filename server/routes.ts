@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { insertOrderSchema, insertNotificationSchema, insertInvitationSchema, type OrderItem } from "@shared/schema";
+import { insertOrderSchema, insertNotificationSchema, type OrderItem } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -205,107 +205,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch daily stats" });
-    }
-  });
-
-  // Invitation routes
-
-  // Validate invitation code
-  app.get("/api/invitations/validate/:code", async (req, res) => {
-    try {
-      const { code } = req.params;
-      const invitation = await storage.getInvitationByCode(code);
-      
-      if (!invitation) {
-        return res.status(404).json({ message: "Invitation not found" });
-      }
-
-      // Check if invitation is active
-      if (!invitation.isActive) {
-        return res.status(400).json({ message: "Invitation is not active" });
-      }
-
-      // Check if invitation has expired
-      if (invitation.expiresAt && new Date() > new Date(invitation.expiresAt)) {
-        return res.status(400).json({ message: "Invitation has expired" });
-      }
-
-      // Check if invitation has reached max uses
-      if (invitation.maxUses && invitation.currentUses >= invitation.maxUses) {
-        return res.status(400).json({ message: "Invitation has reached maximum uses" });
-      }
-
-      res.json({ 
-        valid: true, 
-        invitation: {
-          id: invitation.id,
-          name: invitation.name,
-          description: invitation.description,
-          code: invitation.code
-        }
-      });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to validate invitation" });
-    }
-  });
-
-  // Use invitation (increment usage count)
-  app.post("/api/invitations/use/:code", async (req, res) => {
-    try {
-      const { code } = req.params;
-      const invitation = await storage.getInvitationByCode(code);
-      
-      if (!invitation) {
-        return res.status(404).json({ message: "Invitation not found" });
-      }
-
-      // Validate invitation (same checks as above)
-      if (!invitation.isActive) {
-        return res.status(400).json({ message: "Invitation is not active" });
-      }
-
-      if (invitation.expiresAt && new Date() > new Date(invitation.expiresAt)) {
-        return res.status(400).json({ message: "Invitation has expired" });
-      }
-
-      if (invitation.maxUses && invitation.currentUses >= invitation.maxUses) {
-        return res.status(400).json({ message: "Invitation has reached maximum uses" });
-      }
-
-      // Increment usage count
-      const updatedInvitation = await storage.incrementInvitationUsage(invitation.id);
-      
-      res.json({ 
-        success: true, 
-        message: "Invitation used successfully",
-        invitation: updatedInvitation
-      });
-    } catch (error) {
-      res.status(500).json({ message: "Failed to use invitation" });
-    }
-  });
-
-  // Get all invitations (admin only)
-  app.get("/api/invitations", async (req, res) => {
-    try {
-      const invitations = await storage.getAllInvitations();
-      res.json(invitations);
-    } catch (error) {
-      res.status(500).json({ message: "Failed to fetch invitations" });
-    }
-  });
-
-  // Create new invitation (admin only)
-  app.post("/api/invitations", async (req, res) => {
-    try {
-      const invitationData = insertInvitationSchema.parse(req.body);
-      const invitation = await storage.createInvitation(invitationData);
-      res.status(201).json(invitation);
-    } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ message: "Invalid invitation data", errors: error.errors });
-      }
-      res.status(500).json({ message: "Failed to create invitation" });
     }
   });
 

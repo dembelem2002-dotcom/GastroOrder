@@ -7,8 +7,6 @@ import {
   type InsertOrder,
   type Notification,
   type InsertNotification,
-  type Invitation,
-  type InsertInvitation,
   type OrderItem
 } from "@shared/schema";
 import { randomUUID } from "crypto";
@@ -38,13 +36,7 @@ export interface IStorage {
   createNotification(notification: InsertNotification): Promise<Notification>;
   markNotificationAsRead(id: string): Promise<Notification | undefined>;
   
-  // Invitation methods
-  getAllInvitations(): Promise<Invitation[]>;
-  getInvitation(id: string): Promise<Invitation | undefined>;
-  getInvitationByCode(code: string): Promise<Invitation | undefined>;
-  createInvitation(invitation: InsertInvitation): Promise<Invitation>;
-  updateInvitation(id: string, invitation: Partial<Invitation>): Promise<Invitation | undefined>;
-  incrementInvitationUsage(id: string): Promise<Invitation | undefined>;
+
 }
 
 export class MemStorage implements IStorage {
@@ -52,18 +44,17 @@ export class MemStorage implements IStorage {
   private menuItems: Map<string, MenuItem>;
   private orders: Map<string, Order>;
   private notifications: Map<string, Notification>;
-  private invitations: Map<string, Invitation>;
+
 
   constructor() {
     this.users = new Map();
     this.menuItems = new Map();
     this.orders = new Map();
     this.notifications = new Map();
-    this.invitations = new Map();
+
     
-    // Initialize with default menu items and invitations
+    // Initialize with default menu items
     this.initializeDefaultMenu();
-    this.initializeDefaultInvitations().catch(console.error);
   }
 
   private initializeDefaultMenu() {
@@ -365,89 +356,7 @@ export class MemStorage implements IStorage {
     return updated;
   }
 
-  // Invitation methods
-  async getAllInvitations(): Promise<Invitation[]> {
-    return Array.from(this.invitations.values()).sort((a, b) => 
-      new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
-    );
-  }
 
-  async getInvitation(id: string): Promise<Invitation | undefined> {
-    return this.invitations.get(id);
-  }
-
-  async getInvitationByCode(code: string): Promise<Invitation | undefined> {
-    return Array.from(this.invitations.values()).find(invitation => invitation.code === code);
-  }
-
-  async createInvitation(insertInvitation: InsertInvitation): Promise<Invitation> {
-    const id = randomUUID();
-    const invitation: Invitation = { 
-      ...insertInvitation, 
-      id,
-      currentUses: 0,
-      isActive: insertInvitation.isActive ?? true,
-      maxUses: insertInvitation.maxUses || null,
-      expiresAt: insertInvitation.expiresAt || null,
-      createdBy: insertInvitation.createdBy || null,
-      createdAt: new Date() 
-    };
-    this.invitations.set(id, invitation);
-    return invitation;
-  }
-
-  async updateInvitation(id: string, updates: Partial<Invitation>): Promise<Invitation | undefined> {
-    const existing = this.invitations.get(id);
-    if (!existing) return undefined;
-    
-    const updated: Invitation = { ...existing, ...updates };
-    this.invitations.set(id, updated);
-    return updated;
-  }
-
-  async incrementInvitationUsage(id: string): Promise<Invitation | undefined> {
-    const existing = this.invitations.get(id);
-    if (!existing) return undefined;
-    
-    const updated: Invitation = { 
-      ...existing, 
-      currentUses: (existing.currentUses || 0) + 1 
-    };
-    this.invitations.set(id, updated);
-    return updated;
-  }
-
-  private async initializeDefaultInvitations() {
-    const defaultInvitations: InsertInvitation[] = [
-      {
-        code: "STG2025",
-        name: "STG Afro Lounge 2025",
-        description: "Official invitation link for STG Afro Lounge restaurant access",
-        isActive: true,
-        maxUses: null,
-        expiresAt: null,
-        createdBy: null
-      },
-      {
-        code: "WELCOME",
-        name: "Welcome Code",
-        description: "General welcome invitation for new customers",
-        isActive: true,
-        maxUses: 100,
-        expiresAt: null,
-        createdBy: null
-      }
-    ];
-
-    for (const invitation of defaultInvitations) {
-      // Check if invitation already exists
-      const existing = await this.getInvitationByCode(invitation.code);
-      if (!existing) {
-        await this.createInvitation(invitation);
-        console.log(`Created default invitation: ${invitation.code}`);
-      }
-    }
-  }
 }
 
 export const storage = new MemStorage();
