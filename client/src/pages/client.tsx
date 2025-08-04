@@ -215,16 +215,16 @@ export default function ClientPage() {
         </div>
       </div>
 
-      {/* Enhanced Mobile Floating Cart Button - Repositioned to middle-right */}
-      <div className="fixed top-1/2 right-4 transform -translate-y-1/2 lg:hidden z-50">
+      {/* Enhanced Mobile Floating Cart Button - Fixed top-right position */}
+      <div className="fixed top-20 right-4 lg:hidden z-50">
         <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
           <SheetTrigger asChild>
             <Button
               size="lg"
-              className={`relative shadow-2xl transition-all duration-300 hover:scale-105 ${
+              className={`relative shadow-2xl transition-all duration-300 ${
                 totalOrderCount > 0 
-                  ? 'w-20 h-20 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border-4 border-white' 
-                  : 'w-16 h-16 bg-gray-400 opacity-50'
+                  ? 'w-18 h-18 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border-3 border-white' 
+                  : 'w-14 h-14 bg-gray-400 opacity-50'
               } rounded-full flex flex-col items-center justify-center`}
               disabled={totalOrderCount === 0}
             >
