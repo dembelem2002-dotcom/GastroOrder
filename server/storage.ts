@@ -63,7 +63,7 @@ export class MemStorage implements IStorage {
     
     // Initialize with default menu items and invitations
     this.initializeDefaultMenu();
-    this.initializeDefaultInvitations();
+    this.initializeDefaultInvitations().catch(console.error);
   }
 
   private initializeDefaultMenu() {
@@ -417,7 +417,7 @@ export class MemStorage implements IStorage {
     return updated;
   }
 
-  private initializeDefaultInvitations() {
+  private async initializeDefaultInvitations() {
     const defaultInvitations: InsertInvitation[] = [
       {
         code: "STG2025",
@@ -439,9 +439,14 @@ export class MemStorage implements IStorage {
       }
     ];
 
-    defaultInvitations.forEach(async (invitation) => {
-      await this.createInvitation(invitation);
-    });
+    for (const invitation of defaultInvitations) {
+      // Check if invitation already exists
+      const existing = await this.getInvitationByCode(invitation.code);
+      if (!existing) {
+        await this.createInvitation(invitation);
+        console.log(`Created default invitation: ${invitation.code}`);
+      }
+    }
   }
 }
 

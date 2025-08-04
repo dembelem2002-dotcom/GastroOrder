@@ -18,24 +18,35 @@ export default function InvitationValidator({ initialCode = '', onValidAccess }:
   const [invitationCode, setInvitationCode] = useState(initialCode);
   const [isValidated, setIsValidated] = useState(false);
   const { toast } = useToast();
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
 
   // Check if we already have a valid session
   useEffect(() => {
+    console.log('Checking for existing validation...');
     const validatedCode = localStorage.getItem('validated_invitation');
+    console.log('Stored validation code:', validatedCode);
     if (validatedCode) {
+      console.log('Found existing validation, granting access');
       setIsValidated(true);
       onValidAccess();
     }
-  }, [onValidAccess]);
+    
+    // If initial code is provided, auto-fill it
+    if (initialCode && !invitationCode) {
+      console.log('Setting initial code:', initialCode);
+      setInvitationCode(initialCode);
+    }
+  }, [onValidAccess, initialCode, invitationCode]);
 
   // Validate invitation code
   const validateMutation = useMutation({
     mutationFn: async (code: string) => {
+      console.log('Validating invitation code:', code);
       const response = await apiRequest(`/api/invitations/validate/${code}`);
+      console.log('Validation response:', response);
       return response;
     },
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       setIsValidated(true);
       localStorage.setItem('validated_invitation', invitationCode);
       
@@ -46,13 +57,14 @@ export default function InvitationValidator({ initialCode = '', onValidAccess }:
       });
       
       // Use the invitation (increment usage count)
-      useMutation({
-        mutationFn: async () => {
-          return await apiRequest(`/api/invitations/use/${invitationCode}`, {
-            method: 'POST'
-          });
-        }
-      }).mutate();
+      try {
+        await apiRequest(`/api/invitations/use/${invitationCode}`, {
+          method: 'POST'
+        });
+        console.log('Invitation usage incremented');
+      } catch (error) {
+        console.warn('Failed to increment invitation usage:', error);
+      }
       
       onValidAccess();
     },
@@ -80,8 +92,11 @@ export default function InvitationValidator({ initialCode = '', onValidAccess }:
   };
 
   if (isValidated) {
+    console.log('InvitationValidator: Already validated, hiding component');
     return null;
   }
+
+  console.log('InvitationValidator: Rendering validation form');
 
   return (
     <div className="min-h-screen bg-restaurant-bg flex items-center justify-center p-4">
