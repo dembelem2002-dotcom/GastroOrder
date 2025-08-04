@@ -129,11 +129,11 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-restaurant-bg">
       {/* Header */}
-      <header className="bg-restaurant-primary text-white shadow-lg">
+      <header className="bg-gradient-african text-white shadow-african">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center hover-glow">
                 <Settings className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -149,7 +149,7 @@ export default function AdminPage() {
               </div>
               
               {notifications.length > 0 && (
-                <Badge variant="secondary" className="bg-restaurant-warning text-restaurant-dark">
+                <Badge variant="secondary" className="bg-gradient-gold text-white shadow-african hover-glow">
                   {notifications.length} neue
                 </Badge>
               )}

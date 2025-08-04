@@ -148,7 +148,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                                 {item.name}
                               </h5>
                               <div className="flex items-center gap-2">
-                                <span className="text-lg font-bold text-restaurant-primary">
+                                <span className="text-lg font-bold text-restaurant-accent">
                                   {item.price}€
                                 </span>
                               </div>
@@ -184,7 +184,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                       <Button
                         onClick={() => onAddToOrder(item)}
                         size="sm"
-                        className="ml-4 bg-restaurant-primary hover:bg-restaurant-primary/90 text-white shrink-0"
+                        className="ml-4 bg-gradient-gold hover:bg-gradient-sunset text-white shrink-0 hover-glow shadow-african"
                       >
                         <Plus className="w-4 h-4 mr-1" />
                         Hinzufügen
@@ -210,8 +210,8 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
       {/* Header */}
       <div className="bg-white rounded-xl shadow-lg p-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold text-restaurant-dark flex items-center">
-            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
+          <h2 className="text-3xl font-bold bg-gradient-african bg-clip-text text-transparent flex items-center">
+            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-accent" />
             STG Afro Lounge Menü
           </h2>
           <div className="text-sm text-gray-500 flex items-center">
@@ -219,7 +219,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
             Küche bis 22:00 Uhr
           </div>
         </div>
-        <p className="text-gray-600 mt-2">
+        <p className="text-restaurant-dark mt-2 font-medium">
           Welcome in Afro Lounge Mannheim • Entdecken Sie die Wärme und Vielfalt Afrikas • Traditionelle Aromen
         </p>
       </div>
@@ -241,7 +241,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                   key={category}
                   onClick={() => setSelectedCategory(category)}
                   variant="outline"
-                  className="h-auto p-0 overflow-hidden flex flex-col hover:bg-restaurant-primary hover:text-white hover:border-restaurant-primary transition-all group relative"
+                  className="h-auto p-0 overflow-hidden flex flex-col hover:bg-gradient-sunset hover:text-white hover:border-restaurant-primary transition-all group relative hover-glow"
                 >
                   {/* Category Image or Icon */}
                   <div className="w-full h-32 bg-gray-100 flex items-center justify-center relative overflow-hidden">
