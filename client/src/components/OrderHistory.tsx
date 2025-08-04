@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, CheckCircle, Loader, ChefHat } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { Order, OrderItem } from "@shared/schema";
 
 interface OrderHistoryProps {
@@ -12,6 +13,7 @@ export default function OrderHistory({ tableNumber }: OrderHistoryProps) {
     queryKey: ["/api/orders"],
     select: (data) => data.filter(order => order.tableNumber === tableNumber),
   });
+  const { t, language } = useLanguage();
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -31,13 +33,13 @@ export default function OrderHistory({ tableNumber }: OrderHistoryProps) {
   const getStatusText = (status: string) => {
     switch (status) {
       case 'pending':
-        return 'Wartet auf Zubereitung';
+        return t('pending');
       case 'preparing':
-        return 'Wird zubereitet';
+        return t('preparing');
       case 'ready':
-        return 'Bereit zur Abholung';
+        return t('ready');
       case 'completed':
-        return 'Abgeholt';
+        return t('completed');
       default:
         return status;
     }
@@ -60,7 +62,7 @@ export default function OrderHistory({ tableNumber }: OrderHistoryProps) {
 
   const formatTime = (date: Date | string | null) => {
     if (!date) return '';
-    return new Date(date).toLocaleTimeString('de-DE', { 
+    return new Date(date).toLocaleTimeString(language === 'de' ? 'de-DE' : 'en-US', { 
       hour: '2-digit', 
       minute: '2-digit' 
     });
@@ -89,11 +91,11 @@ export default function OrderHistory({ tableNumber }: OrderHistoryProps) {
       <Card className="bg-white shadow-lg">
         <CardContent className="p-6">
           <h3 className="text-lg font-bold text-restaurant-dark mb-4">
-            Ihre Bestellungen
+            {t('orderHistory')}
           </h3>
           <div className="text-center py-8 text-gray-500">
             <Clock className="w-12 h-12 mx-auto mb-3 opacity-50" />
-            <p>Noch keine Bestellungen aufgegeben</p>
+            <p>{t('noOrderHistory')}</p>
           </div>
         </CardContent>
       </Card>
@@ -104,7 +106,7 @@ export default function OrderHistory({ tableNumber }: OrderHistoryProps) {
     <Card className="bg-white shadow-lg">
       <CardContent className="p-6">
         <h3 className="text-lg font-bold text-restaurant-dark mb-4">
-          Ihre Bestellungen ({orders.length})
+          {t('orderHistory')} ({orders.length})
         </h3>
         
         <div className="space-y-4">

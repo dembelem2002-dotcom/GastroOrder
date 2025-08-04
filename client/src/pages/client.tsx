@@ -13,6 +13,7 @@ import OrderConfirmation from "@/components/OrderConfirmation";
 import Header from "@/components/Header";
 import TableSelector from "@/components/TableSelector";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/hooks/useLanguage";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { MenuItem, OrderItem } from "@shared/schema";
 
@@ -25,6 +26,7 @@ export default function ClientPage() {
   const [lastOrderItems, setLastOrderItems] = useState<OrderItem[]>([]);
   const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   console.log('Client state debug:', { 
     showOrderConfirmation, 
@@ -50,10 +52,10 @@ export default function ClientPage() {
   const submitOrderMutation = useMutation({
     mutationFn: async () => {
       if (orderItems.length === 0) {
-        throw new Error("Keine Artikel in der Bestellung");
+        throw new Error(t('noItemsError'));
       }
       if (!tableNumber) {
-        throw new Error("Tischnummer fehlt");
+        throw new Error(t('tableNumberMissing'));
       }
 
       const totalAmount = orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -81,8 +83,8 @@ export default function ClientPage() {
     },
     onError: (error) => {
       toast({
-        title: "Fehler bei der Bestellung",
-        description: error.message || "Bitte versuchen Sie es erneut.",
+        title: t('orderError'),
+        description: error.message || (t('language') === 'de' ? "Bitte versuchen Sie es erneut." : "Please try again."),
         variant: "destructive",
       });
     },
@@ -110,8 +112,10 @@ export default function ClientPage() {
     });
 
     toast({
-      title: "Artikel hinzugefügt",
-      description: `${menuItem.name} wurde zur Bestellung hinzugefügt.`,
+      title: t('language') === 'de' ? "Artikel hinzugefügt" : "Item added",
+      description: t('language') === 'de' 
+        ? `${menuItem.name} wurde zur Bestellung hinzugefügt.`
+        : `${menuItem.name} was added to your order.`,
     });
   };
 
@@ -164,11 +168,11 @@ export default function ClientPage() {
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="menu" className="flex items-center space-x-2">
                 <MenuIcon className="w-4 h-4" />
-                <span>Menü</span>
+                <span>{t('language') === 'de' ? 'Menü' : 'Menu'}</span>
               </TabsTrigger>
               <TabsTrigger value="orders" className="flex items-center space-x-2">
                 <History className="w-4 h-4" />
-                <span>Bestellungen</span>
+                <span>{t('orderHistory')}</span>
               </TabsTrigger>
             </TabsList>
             

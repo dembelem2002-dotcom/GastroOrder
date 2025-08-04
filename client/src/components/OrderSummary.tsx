@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Plus, Minus, Check } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { OrderItem } from "@shared/schema";
 
 interface OrderSummaryProps {
@@ -19,6 +20,7 @@ export default function OrderSummary({
   className = ""
 }: OrderSummaryProps) {
   const totalAmount = orderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const { t } = useLanguage();
 
   const handleQuantityChange = (itemId: string, delta: number) => {
     const item = orderItems.find(i => i.id === itemId);
@@ -33,13 +35,13 @@ export default function OrderSummary({
       <CardContent className="p-6">
         <h3 className="text-lg font-bold text-restaurant-dark mb-4 flex items-center">
           <ShoppingCart className="w-5 h-5 mr-2 text-restaurant-primary" />
-          Ihre Bestellung
+          {t('cart')}
         </h3>
         
         {orderItems.length === 0 ? (
           <div className="text-center py-8 text-gray-500">
             <ShoppingCart className="w-12 h-12 mx-auto mb-3 opacity-50" />
-            <p>Noch keine Artikel in der Bestellung</p>
+            <p>{t('emptyCart')}</p>
           </div>
         ) : (
           <>
@@ -79,7 +81,7 @@ export default function OrderSummary({
 
             <div className="border-t border-gray-200 pt-4">
               <div className="flex justify-between items-center mb-4">
-                <span className="text-lg font-bold">Gesamtsumme:</span>
+                <span className="text-lg font-bold">{t('total')}:</span>
                 <span className="text-xl font-bold text-restaurant-primary">
                   {totalAmount.toFixed(2)}€
                 </span>
@@ -91,7 +93,10 @@ export default function OrderSummary({
                 className="w-full bg-restaurant-success hover:bg-restaurant-success/90 text-white py-3 font-semibold"
               >
                 <Check className="w-4 h-4 mr-2" />
-                {isSubmitting ? "Wird gesendet..." : "Bestellung abschicken"}
+{isSubmitting 
+                  ? (t('language') === 'de' ? "Wird gesendet..." : "Submitting...")
+                  : t('placeOrder')
+                }
               </Button>
             </div>
           </>

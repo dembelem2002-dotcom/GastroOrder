@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { QrCode, Hash, ArrowRight } from "lucide-react";
+import { QrCode, Hash, ArrowRight, Languages } from "lucide-react";
+import { useLanguage } from "@/hooks/useLanguage";
 
 interface TableSelectorProps {
   onTableSelect: (tableNumber: number) => void;
@@ -10,6 +11,7 @@ interface TableSelectorProps {
 
 export default function TableSelector({ onTableSelect }: TableSelectorProps) {
   const [tableNumber, setTableNumber] = useState("");
+  const { t, language, toggleLanguage } = useLanguage();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,15 +27,28 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
     <div className="min-h-screen bg-restaurant-bg flex items-center justify-center p-4">
       <Card className="w-full max-w-md bg-white shadow-xl">
         <CardContent className="p-8">
+          {/* Language Toggle */}
+          <div className="flex justify-end mb-4">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="text-gray-600 hover:bg-gray-100"
+            >
+              <Languages className="w-4 h-4 mr-2" />
+              {language.toUpperCase()}
+            </Button>
+          </div>
+
           <div className="text-center mb-8">
             <div className="w-16 h-16 bg-restaurant-primary rounded-full flex items-center justify-center mx-auto mb-4">
               <QrCode className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-restaurant-dark mb-2">
-              D-Gastro24
+              STG Afro Lounge
             </h1>
             <p className="text-gray-600">
-              Willkommen! Bitte wählen Sie Ihre Tischnummer.
+              {t('welcome')}
             </p>
           </div>
 
@@ -42,7 +57,7 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
               <Hash className="w-5 h-5 text-gray-400" />
               <Input
                 type="number"
-                placeholder="Tischnummer eingeben"
+                placeholder={t('enterTableNumber')}
                 value={tableNumber}
                 onChange={(e) => setTableNumber(e.target.value)}
                 min="1"
@@ -60,7 +75,7 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
           </form>
 
           <div className="text-center text-sm text-gray-500 mb-4">
-            oder wählen Sie schnell:
+            {language === 'de' ? 'oder wählen Sie schnell:' : 'or select quickly:'}
           </div>
 
           <div className="grid grid-cols-4 gap-2">

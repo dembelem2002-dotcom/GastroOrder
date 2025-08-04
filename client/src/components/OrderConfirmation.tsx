@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { OrderItem } from "@shared/schema";
 
 interface OrderConfirmationProps {
@@ -14,10 +15,12 @@ export default function OrderConfirmation({
   totalAmount,
   onClose 
 }: OrderConfirmationProps) {
+  const { t, language } = useLanguage();
+  
   useEffect(() => {
     const timer = setTimeout(() => {
       onClose();
-    }, 10000); // Fermeture automatique après 10 secondes
+    }, 10000); // Auto close after 10 seconds
     return () => clearTimeout(timer);
   }, [onClose]);
   
@@ -36,10 +39,10 @@ export default function OrderConfirmation({
       boxShadow: "0 2px 10px rgba(0,0,0,0.1)"
     }}>
       <h3 style={{ marginBottom: "8px", fontWeight: "bold", fontSize: "16px" }}>
-        ✅ Bestellung erhalten!
+        ✅ {t('orderPlaced')}
       </h3>
       <p style={{ fontSize: "14px" }}>
-        Danke! Ihre Bestellung für <strong>Tisch {tableNumber}</strong> wurde erfolgreich gesendet.
+        {t('thankYou')} {t('tableNumber')} <strong>{tableNumber}</strong>.
       </p>
       <ul style={{ paddingLeft: "20px", fontSize: "13px", marginTop: "8px" }}>
         {orderItems.map((item, i) => (
@@ -47,10 +50,13 @@ export default function OrderConfirmation({
         ))}
       </ul>
       <div style={{ fontSize: "14px", fontWeight: "bold", marginTop: "10px", color: "#059669" }}>
-        💰 Gesamt: {totalAmount.toFixed(2)}€
+        💰 {t('total')}: {totalAmount.toFixed(2)}€
       </div>
       <p style={{ fontSize: "12px", marginTop: "10px", color: "#4b5563" }}>
-        Das Essen wird in der Küche zubereitet und an Ihren Tisch gebracht.
+        {language === 'de' 
+          ? 'Das Essen wird in der Küche zubereitet und an Ihren Tisch gebracht.'
+          : 'Your food is being prepared in the kitchen and will be brought to your table.'
+        }
       </p>
       <button
         onClick={onClose}
@@ -66,7 +72,7 @@ export default function OrderConfirmation({
           width: "100%"
         }}
       >
-        Zurück zum Menü
+{t('backToMenu')}
       </button>
     </div>
   );

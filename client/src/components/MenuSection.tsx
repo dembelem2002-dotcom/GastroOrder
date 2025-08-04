@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft, GlassWater } from "lucide-react";
 import { useState } from "react";
+import { useLanguage } from "@/hooks/useLanguage";
 import type { MenuItem } from "@shared/schema";
 
 interface MenuSectionProps {
@@ -16,6 +17,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
   const { data: menuItems = [], isLoading } = useQuery<MenuItem[]>({
     queryKey: ["/api/menu"],
   });
+  const { t } = useLanguage();
 
   // Group items by category and subcategory
   const groupedMenu = menuItems
@@ -96,7 +98,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
             className="flex items-center gap-2 text-restaurant-primary border-restaurant-primary hover:bg-restaurant-primary hover:text-white"
           >
             <ArrowLeft className="w-4 h-4" />
-            Zurück zum Hauptmenü
+{t('backToMenu')}
           </Button>
         </div>
 
@@ -164,7 +166,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                             {!item.imageUrl && (
                               <div className="mt-2 flex items-center text-xs text-gray-400">
                                 <Camera className="w-3 h-3 mr-1" />
-                                Bild hinzufügen
+{t('language') === 'de' ? 'Bild hinzufügen' : 'Add image'}
                               </div>
                             )}
 
@@ -187,7 +189,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                         className="ml-4 bg-gradient-gold hover:bg-gradient-sunset text-white shrink-0 hover-glow shadow-african"
                       >
                         <Plus className="w-4 h-4 mr-1" />
-                        Hinzufügen
+{t('addToCart')}
                       </Button>
                     </div>
                   ))}
@@ -212,15 +214,15 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-bold bg-gradient-african bg-clip-text text-transparent flex items-center">
             <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-accent" />
-            STG Afro Lounge Menü
+STG Afro Lounge {t('language') === 'de' ? 'Menü' : 'Menu'}
           </h2>
           <div className="text-sm text-gray-500 flex items-center">
             <Clock className="w-4 h-4 mr-1" />
-            Küche bis 22:00 Uhr
+{t('language') === 'de' ? 'Küche bis 22:00 Uhr' : 'Kitchen until 10 PM'}
           </div>
         </div>
         <p className="text-restaurant-dark mt-2 font-medium">
-          Willkommen bei STG Afro Lounge – Der Geschmack Afrikas in jedem Bissen! Entdecken Sie authentische afrikanische Küche, zubereitet mit Leidenschaft, Tradition und einem Hauch von Heimat.
+{t('welcome')}
         </p>
       </div>
 
@@ -228,7 +230,7 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
       <Card className="bg-white shadow-lg">
         <CardContent className="p-6">
           <h3 className="text-2xl font-bold text-restaurant-dark mb-6 text-center">
-            Wählen Sie eine Kategorie
+{t('language') === 'de' ? 'Wählen Sie eine Kategorie' : 'Choose a Category'}
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

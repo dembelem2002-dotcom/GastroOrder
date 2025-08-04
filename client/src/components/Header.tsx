@@ -1,5 +1,7 @@
-import { Utensils, Wifi, Clock } from "lucide-react";
+import { Utensils, Wifi, Clock, Languages } from "lucide-react";
 import { useWebSocket } from "@/hooks/useWebSocket";
+import { useLanguage } from "@/hooks/useLanguage";
+import { Button } from "@/components/ui/button";
 
 interface HeaderProps {
   tableNumber: number;
@@ -8,6 +10,7 @@ interface HeaderProps {
 
 export default function Header({ tableNumber, totalOrderCount = 0 }: HeaderProps) {
   const { isConnected } = useWebSocket();
+  const { language, toggleLanguage, t } = useLanguage();
 
   return (
     <header className="bg-gradient-african text-white shadow-african sticky top-0 z-50">
@@ -20,7 +23,7 @@ export default function Header({ tableNumber, totalOrderCount = 0 }: HeaderProps
             <div>
               <h1 className="text-xl font-bold">STG Afro Lounge</h1>
               <p className="text-sm opacity-90">
-                Tisch <span className="font-semibold bg-white/20 px-2 py-0.5 rounded">{tableNumber}</span>
+                {t('tableNumber')} <span className="font-semibold bg-white/20 px-2 py-0.5 rounded">{tableNumber}</span>
               </p>
             </div>
           </div>
@@ -32,16 +35,28 @@ export default function Header({ tableNumber, totalOrderCount = 0 }: HeaderProps
               <Wifi className="w-4 h-4" />
             </div>
             
+            {/* Language Toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="text-white hover:bg-white/10 p-2"
+              title={t('language')}
+            >
+              <Languages className="w-4 h-4 mr-1" />
+              <span className="text-xs font-semibold">{language.toUpperCase()}</span>
+            </Button>
+            
             {/* Kitchen Hours */}
             <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2 py-1 rounded">
               <Clock className="w-3 h-3" />
-              <span>Küche bis 22:00</span>
+              <span>{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
             </div>
             
             {/* Order Count Badge */}
             {totalOrderCount > 0 && (
               <div className="bg-restaurant-warning px-2 py-1 rounded-full text-xs font-semibold text-restaurant-dark">
-                {totalOrderCount} {totalOrderCount === 1 ? 'Artikel' : 'Artikel'}
+                {totalOrderCount} {language === 'de' ? 'Artikel' : (totalOrderCount === 1 ? 'item' : 'items')}
               </div>
             )}
           </div>
