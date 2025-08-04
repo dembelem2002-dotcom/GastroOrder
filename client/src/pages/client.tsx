@@ -215,26 +215,26 @@ export default function ClientPage() {
         </div>
       </div>
 
-      {/* Enhanced Mobile Floating Cart Button */}
-      <div className="fixed bottom-4 right-4 lg:hidden z-50">
+      {/* Enhanced Mobile Floating Cart Button - Repositioned to middle-right */}
+      <div className="fixed top-1/2 right-4 transform -translate-y-1/2 lg:hidden z-50">
         <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
           <SheetTrigger asChild>
             <Button
               size="lg"
-              className={`relative shadow-2xl transition-all duration-300 ${
+              className={`relative shadow-2xl transition-all duration-300 hover:scale-105 ${
                 totalOrderCount > 0 
-                  ? 'w-20 h-16 bg-gradient-to-r from-restaurant-primary to-restaurant-warning hover:from-restaurant-warning hover:to-restaurant-primary animate-pulse-warm' 
+                  ? 'w-20 h-20 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border-4 border-white' 
                   : 'w-16 h-16 bg-gray-400 opacity-50'
-              } rounded-2xl flex flex-col items-center justify-center`}
+              } rounded-full flex flex-col items-center justify-center`}
               disabled={totalOrderCount === 0}
             >
-              <ShoppingCart className={`${totalOrderCount > 0 ? 'w-6 h-6' : 'w-5 h-5'} text-white mb-1`} />
+              <ShoppingCart className={`${totalOrderCount > 0 ? 'w-7 h-7' : 'w-5 h-5'} text-white mb-1`} />
               {totalOrderCount > 0 && (
                 <>
-                  <span className="text-white text-xs font-bold">
+                  <span className="text-white text-sm font-bold">
                     {totalOrderCount}
                   </span>
-                  <div className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold animate-bounce">
+                  <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-7 h-7 flex items-center justify-center font-bold animate-bounce shadow-lg border-2 border-white">
                     {totalOrderCount}
                   </div>
                 </>
