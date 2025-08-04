@@ -2,23 +2,28 @@ import { useState, useEffect } from 'react';
 import { X, Phone, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/hooks/useLanguage';
+import { useLocation } from 'wouter';
 
 export default function RivStudioPopup() {
   const [isVisible, setIsVisible] = useState(false);
   const [hasShown, setHasShown] = useState(false);
   const { language } = useLanguage();
+  const [location] = useLocation();
+
+  // Ne pas afficher le popup sur les pages admin
+  const isAdminPage = location.startsWith('/admin') || location.startsWith('/restaurant');
 
   useEffect(() => {
-    // Show popup after 3 seconds, only once per session
+    // Show popup after 3 seconds, only once per session, and not on admin pages
     const timer = setTimeout(() => {
-      if (!hasShown) {
+      if (!hasShown && !isAdminPage) {
         setIsVisible(true);
         setHasShown(true);
       }
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [hasShown]);
+  }, [hasShown, isAdminPage]);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -30,7 +35,8 @@ export default function RivStudioPopup() {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  // Ne pas afficher le popup sur les pages admin ou si pas visible
+  if (!isVisible || isAdminPage) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 animate-fade-in">
