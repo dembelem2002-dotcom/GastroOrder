@@ -13,6 +13,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Invitation System Removed (August 4, 2025)**: Completely removed invitation link system per user request - restaurant now has open access without invitation codes
 - **Fixed Header Implementation (August 5, 2025)**: Implemented fully fixed header on client ordering page that remains stable during scrolling, with proper content spacing and mobile cart repositioning
 - **Mobile Cart Repositioning (August 5, 2025)**: Moved mobile cart button from floating center-right position to integrate directly next to navigation tabs for better UX and accessibility
+- **Header Cart Integration (August 5, 2025)**: Positioned cart button in header with visible article count badge, removing redundant article count text for cleaner design
 
 # User Preferences
 

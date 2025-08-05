@@ -78,6 +78,11 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
                 disabled={totalOrderCount === 0}
               >
                 <ShoppingCart className={`${totalOrderCount > 0 ? 'w-5 h-5' : 'w-4 h-4'} text-white`} />
+                {totalOrderCount > 0 && (
+                  <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-bounce border-2 border-white shadow-lg">
+                    {totalOrderCount}
+                  </div>
+                )}
               </Button>
             )}
             
