@@ -2,6 +2,7 @@ import { Utensils, Wifi, Clock, Languages, ShoppingCart } from "lucide-react";
 import { useWebSocket } from "@/hooks/useWebSocket";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/ui/button";
+import stgLogo from "@assets/logo stg_1754425060633.jpeg";
 
 interface HeaderProps {
   tableNumber: number;
@@ -19,8 +20,8 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center hover-glow">
-              <Utensils className="w-5 h-5 text-white" />
+            <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center hover-glow overflow-hidden">
+              <img src={stgLogo} alt="STG Afro Lounge Logo" className="w-10 h-10 object-contain rounded" />
             </div>
             <div>
               <h1 className="text-xl font-bold">STG Afro Lounge</h1>
