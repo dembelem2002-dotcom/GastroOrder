@@ -30,13 +30,15 @@ export default function Footer() {
               <div className="flex items-center space-x-3">
                 <MapPin className="w-4 h-4 text-restaurant-secondary flex-shrink-0" />
                 <span className="text-gray-300">
-                  Musterstraße 123<br />
-                  12345 Berlin, Deutschland
+                  T2 6<br />
+                  68161 Mannheim, Deutschland
                 </span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-restaurant-secondary flex-shrink-0" />
-                <span className="text-gray-300">+49 30 123 456 789</span>
+                <a href="tel:017779975699" className="text-gray-300 hover:text-restaurant-secondary transition-colors">
+                  0177 7997569
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-4 h-4 text-restaurant-secondary flex-shrink-0" />
