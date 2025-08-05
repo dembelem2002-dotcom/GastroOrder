@@ -328,8 +328,6 @@ export default function ProfessionalTableFlyers() {
                       
                       <div class="scan-instructions">
                         <div class="scan-icon">📱</div>
-                        <strong>SCAN POUR COMMANDER</strong><br>
-                        Dirigez la caméra de votre téléphone vers le QR code<br><br>
                         <strong>SCAN TO ORDER</strong><br>
                         Point your phone camera at the QR code
                       </div>
@@ -652,8 +650,6 @@ export default function ProfessionalTableFlyers() {
             
             <div class="scan-instructions">
               <div class="scan-icon">📱</div>
-              <strong>SCAN POUR COMMANDER</strong><br>
-              Dirigez la caméra de votre téléphone vers le QR code<br><br>
               <strong>SCAN TO ORDER</strong><br>
               Point your phone camera at the QR code
             </div>
