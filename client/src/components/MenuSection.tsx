@@ -9,6 +9,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import OptimizedImage from "@/components/OptimizedImage";
 import type { MenuItem } from "@shared/schema";
 import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
+import cocktailsImg from "@assets/cocktails_image.jpg";
 
 interface MenuSectionProps {
   onAddToOrder: (item: MenuItem) => void;
@@ -58,6 +59,11 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
 
   const getCategoryImage = (category: string) => {
     const cat = category.toLowerCase();
+    // Image for drinks category (Getränke)
+    if (cat === 'getränke' || cat.includes('drink') || cat.includes('coctail') || cat.includes('cocktail')) {
+      return cocktailsImg;
+    }
+    // Image for main dishes
     if (cat.includes('main dishes') || cat.includes('main_dishes')) {
       return '/attached_assets/egusi_1754263628408.avif';
     }
