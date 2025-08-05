@@ -3,6 +3,7 @@ import { useWebSocket } from "@/hooks/useWebSocket";
 import { useLanguage } from "@/hooks/useLanguage";
 import { Button } from "@/components/ui/button";
 import stgLogo from "@assets/logo stg_1754425060633.jpeg";
+import kitchenBg from "@assets/phöto 2 stg_1754426405970.jpeg";
 
 interface HeaderProps {
   tableNumber: number;
@@ -69,10 +70,19 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               </Button>
             )}
             
-            {/* Kitchen Hours */}
-            <div className="hidden sm:flex items-center space-x-2 text-sm bg-white/20 px-4 py-2 rounded-full backdrop-blur border border-white/30">
-              <Clock className="w-4 h-4 text-restaurant-accent" />
-              <span className="font-medium">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
+            {/* Kitchen Hours with Background Image */}
+            <div 
+              className="hidden sm:flex items-center space-x-2 text-sm px-4 py-2 rounded-full backdrop-blur border border-white/30 relative overflow-hidden"
+              style={{
+                backgroundImage: `url(${kitchenBg})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center'
+              }}
+            >
+              {/* Overlay for text readability */}
+              <div className="absolute inset-0 bg-black/50 rounded-full"></div>
+              <Clock className="w-4 h-4 text-yellow-300 relative z-10" />
+              <span className="font-medium text-white relative z-10">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
             </div>
             
             {/* Language Toggle - moved to the end */}
