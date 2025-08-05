@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { MenuItem, OrderItem } from "@shared/schema";
+import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
 
 export default function ClientPage() {
   const params = useParams();

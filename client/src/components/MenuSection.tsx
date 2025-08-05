@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
 import OptimizedImage from "@/components/OptimizedImage";
 import type { MenuItem } from "@shared/schema";
+import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
 
 interface MenuSectionProps {
   onAddToOrder: (item: MenuItem) => void;
@@ -230,10 +231,18 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
         </p>
       </div>
 
-      {/* Category Selection */}
-      <Card className="bg-white shadow-lg">
-        <CardContent className="p-6">
-          <h3 className="text-2xl font-bold text-restaurant-dark mb-6 text-center">
+      {/* Category Selection with Background Image */}
+      <Card className="bg-white shadow-lg relative overflow-hidden">
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${backgroundImage})` }}
+        >
+          <div className="absolute inset-0 bg-black/50"></div>
+        </div>
+        
+        <CardContent className="p-6 relative z-10">
+          <h3 className="text-2xl font-bold text-white mb-6 text-center drop-shadow-lg">
             {t('chooseCategory')}
           </h3>
           
