@@ -59,13 +59,7 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               <span className="text-xs font-semibold">{language.toUpperCase()}</span>
             </Button>
             
-            {/* Kitchen Hours */}
-            <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2 py-1 rounded">
-              <Clock className="w-3 h-3" />
-              <span>{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
-            </div>
-            
-            {/* Mobile Cart Button in Header */}
+            {/* Mobile Cart Button in Header - positioned after language */}
             {onCartClick && (
               <Button
                 onClick={onCartClick}
@@ -85,6 +79,12 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
                 )}
               </Button>
             )}
+            
+            {/* Kitchen Hours */}
+            <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2 py-1 rounded">
+              <Clock className="w-3 h-3" />
+              <span>{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
+            </div>
             
 
           </div>
