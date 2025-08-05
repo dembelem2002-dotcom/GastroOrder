@@ -168,9 +168,20 @@ export default function ClientPage() {
   };
 
   return (
-    <div className="min-h-screen bg-restaurant-bg">
+    <div 
+      className="min-h-screen relative"
+      style={{ 
+        backgroundImage: `url(${backgroundImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      {/* Background Overlay for better readability */}
+      <div className="absolute inset-0 bg-black/40 z-0"></div>
+      
       {/* Fixed Header - Always stays at top */}
-      <div className="client-header-container bg-gradient-african shadow-lg">
+      <div className="client-header-container bg-gradient-african shadow-lg relative z-50">
         <Header 
           tableNumber={tableNumber} 
           totalOrderCount={totalOrderCount} 
@@ -202,7 +213,7 @@ export default function ClientPage() {
       </Sheet>
 
       {/* Main Content with proper spacing from fixed header */}
-      <div className="pt-24 px-4 pb-20 lg:pb-6 max-w-7xl mx-auto">
+      <div className="pt-24 px-4 pb-20 lg:pb-6 max-w-7xl mx-auto relative z-10">
         {/* Mobile Navigation Tabs */}
         <div className="lg:hidden mb-6">
           <Tabs defaultValue="menu" className="w-full">
