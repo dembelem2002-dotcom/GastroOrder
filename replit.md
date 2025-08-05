@@ -20,6 +20,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **STG Logo Integration (August 5, 2025)**: Added authentic STG Afro Lounge logo in header replacing generic icon
 - **Category Background Enhancement (August 5, 2025)**: Applied restaurant photo as background image for main menu categories section with overlay for better readability
 - **STG Color Palette Update (August 5, 2025)**: Implemented logo-inspired color scheme with premium gold/orange gradients, enhanced mobile-friendly touch targets (44px minimum), and premium card styling with backdrop blur effects
+- **Header Background Enhancement (August 5, 2025)**: Applied STG restaurant photo as full header background with gradient overlay for optimal text readability and premium visual impact
 
 # User Preferences
 

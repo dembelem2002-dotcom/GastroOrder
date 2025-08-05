@@ -17,8 +17,17 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <header className="text-white w-full backdrop-blur-md bg-gradient-premium sticky top-0 z-50 shadow-lg">
-      <div className="container mx-auto px-4 py-4">
+    <header 
+      className="text-white w-full sticky top-0 z-50 shadow-lg relative overflow-hidden"
+      style={{
+        backgroundImage: `url(${kitchenBg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
+      }}
+    >
+      {/* Background overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-premium/80 backdrop-blur-sm"></div>
+      <div className="container mx-auto px-4 py-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center hover-glow overflow-hidden border border-white/30">
@@ -70,19 +79,10 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               </Button>
             )}
             
-            {/* Kitchen Hours with Background Image */}
-            <div 
-              className="hidden sm:flex items-center space-x-2 text-sm px-4 py-2 rounded-full backdrop-blur border border-white/30 relative overflow-hidden"
-              style={{
-                backgroundImage: `url(${kitchenBg})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center'
-              }}
-            >
-              {/* Overlay for text readability */}
-              <div className="absolute inset-0 bg-black/50 rounded-full"></div>
-              <Clock className="w-4 h-4 text-yellow-300 relative z-10" />
-              <span className="font-medium text-white relative z-10">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
+            {/* Kitchen Hours */}
+            <div className="hidden sm:flex items-center space-x-2 text-sm bg-white/20 px-4 py-2 rounded-full backdrop-blur border border-white/30">
+              <Clock className="w-4 h-4 text-yellow-300" />
+              <span className="font-medium text-white">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
             </div>
             
             {/* Language Toggle - moved to the end */}
