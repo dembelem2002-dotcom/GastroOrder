@@ -16,6 +16,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Header Cart Integration (August 5, 2025)**: Positioned cart button in header with visible article count badge, removing redundant article count text for cleaner design
 - **Language Selector Repositioning (August 5, 2025)**: Moved language selector to end of header and positioned cart button in its original location for optimal visibility
 - **Header Sticky Enhancement (August 5, 2025)**: Enhanced header with sticky positioning and hardware acceleration for ultra-stable scrolling behavior on all devices
+- **Business Day Revenue Tracking (August 5, 2025)**: Modified daily revenue calculation to reset at closing time (22:00) instead of midnight, aligning with restaurant business hours
 
 # User Preferences
 
