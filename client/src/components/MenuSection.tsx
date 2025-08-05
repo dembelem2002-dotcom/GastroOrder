@@ -214,21 +214,47 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
   // Main menu with category buttons
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="card-premium rounded-xl p-6 mb-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold bg-gradient-premium bg-clip-text text-transparent flex items-center">
-            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
-            STG Afro Lounge {t('menuTitle')}
-          </h2>
-          <div className="text-sm text-restaurant-dark flex items-center bg-restaurant-light px-3 py-2 rounded-full">
-            <Clock className="w-4 h-4 mr-1 text-restaurant-accent" />
-            {t('kitchenHours')}
+      {/* Enhanced Welcome Header */}
+      <div className="card-premium rounded-xl overflow-hidden mb-8 relative welcome-section">
+        {/* Background pattern overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="w-full h-full bg-gradient-premium"></div>
+        </div>
+        
+        <div className="relative z-10 p-6 sm:p-8">
+          {/* Mobile-first layout */}
+          <div className="text-center space-y-4">
+            {/* Main title with enhanced styling */}
+            <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4">
+              <div className="w-16 h-16 sm:w-12 sm:h-12 bg-gradient-premium rounded-full flex items-center justify-center shadow-lg">
+                <UtensilsCrossed className="w-8 h-8 sm:w-6 sm:h-6 text-white" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-premium bg-clip-text text-transparent text-center sm:text-left">
+                STG Afro Lounge
+              </h2>
+            </div>
+            
+            {/* Subtitle */}
+            <h3 className="text-xl sm:text-2xl font-semibold text-restaurant-dark">
+              {t('menuTitle')}
+            </h3>
+            
+            {/* Welcome message with better typography */}
+            <div className="bg-restaurant-light/50 rounded-lg p-4 sm:p-6 mt-6">
+              <p className="text-restaurant-dark font-medium text-base sm:text-lg leading-relaxed">
+                {t('welcome')}
+              </p>
+            </div>
+            
+            {/* Kitchen hours with mobile-friendly design */}
+            <div className="flex justify-center">
+              <div className="flex items-center space-x-2 text-sm sm:text-base bg-gradient-premium text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full shadow-lg mobile-touch">
+                <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span className="font-medium">{t('kitchenHours')}</span>
+              </div>
+            </div>
           </div>
         </div>
-        <p className="text-restaurant-dark mt-3 font-medium text-lg">
-{t('welcome')}
-        </p>
       </div>
 
       {/* Category Selection */}
