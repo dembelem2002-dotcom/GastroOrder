@@ -47,46 +47,44 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               <Wifi className="w-4 h-4" />
             </div>
             
-            {/* Language Toggle and Cart grouped together with minimal spacing */}
-            <div className="flex items-center space-x-1">
+            {/* Mobile Cart Button in Header - positioned where language was */}
+            {onCartClick && (
               <Button
-                variant="ghost"
+                onClick={onCartClick}
                 size="sm"
-                onClick={toggleLanguage}
-                className="text-white hover:bg-white/10 p-2"
-                title={t('language')}
+                className={`relative transition-all duration-300 ${
+                  totalOrderCount > 0 
+                    ? 'w-10 h-10 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border border-white' 
+                    : 'w-8 h-8 bg-gray-500 opacity-70'
+                } rounded-full flex items-center justify-center lg:hidden`}
+                disabled={totalOrderCount === 0}
               >
-                <Languages className="w-4 h-4 mr-1" />
-                <span className="text-xs font-semibold">{language.toUpperCase()}</span>
+                <ShoppingCart className={`${totalOrderCount > 0 ? 'w-5 h-5' : 'w-4 h-4'} text-white`} />
+                {totalOrderCount > 0 && (
+                  <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-bounce border-2 border-white shadow-lg">
+                    {totalOrderCount}
+                  </div>
+                )}
               </Button>
-              
-              {/* Mobile Cart Button in Header - very close to language */}
-              {onCartClick && (
-                <Button
-                  onClick={onCartClick}
-                  size="sm"
-                  className={`relative transition-all duration-300 ${
-                    totalOrderCount > 0 
-                      ? 'w-10 h-10 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border border-white' 
-                      : 'w-8 h-8 bg-gray-500 opacity-70'
-                  } rounded-full flex items-center justify-center lg:hidden`}
-                  disabled={totalOrderCount === 0}
-                >
-                  <ShoppingCart className={`${totalOrderCount > 0 ? 'w-5 h-5' : 'w-4 h-4'} text-white`} />
-                  {totalOrderCount > 0 && (
-                    <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-bounce border-2 border-white shadow-lg">
-                      {totalOrderCount}
-                    </div>
-                  )}
-                </Button>
-              )}
-            </div>
+            )}
             
             {/* Kitchen Hours */}
             <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2 py-1 rounded">
               <Clock className="w-3 h-3" />
               <span>{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
             </div>
+            
+            {/* Language Toggle - moved to the end */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="text-white hover:bg-white/10 p-2"
+              title={t('language')}
+            >
+              <Languages className="w-4 h-4 mr-1" />
+              <span className="text-xs font-semibold">{language.toUpperCase()}</span>
+            </Button>
           </div>
         </div>
       </div>
