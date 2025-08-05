@@ -214,7 +214,7 @@ export default function TableFlyerGenerator() {
                       <div class="scissors-icon">✂</div>
                       
                       <div class="logo">STG Afro Lounge</div>
-                      <div class="subtitle">Mannheim • African Cuisine</div>
+                      <div class="subtitle">Mannheim • Authentic African Cuisine</div>
                       
                       ${isVIP ? '<div class="vip-badge">★ VIP TABLE ★</div>' : ''}
                       
@@ -432,7 +432,7 @@ export default function TableFlyerGenerator() {
             <div class="scissors-icon">✂</div>
             
             <div class="logo">STG Afro Lounge</div>
-            <div class="subtitle">Mannheim • African Cuisine</div>
+            <div class="subtitle">Mannheim • Authentic African Cuisine</div>
             
             ${isVIP ? '<div class="vip-badge">★ VIP TABLE ★</div>' : ''}
             

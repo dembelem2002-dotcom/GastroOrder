@@ -286,7 +286,7 @@ export default function BulkQRDownloader() {
                         
                         <div class="flyer-header">
                           <div class="brand-name">STG Afro Lounge</div>
-                          <div class="tagline">Mannheim • Cuisine Africaine Authentique</div>
+                          <div class="tagline">Mannheim • Authentic African Cuisine</div>
                           
                           ${isVIP ? '<div class="vip-badge">⭐ VIP TABLE ⭐</div>' : ''}
                           

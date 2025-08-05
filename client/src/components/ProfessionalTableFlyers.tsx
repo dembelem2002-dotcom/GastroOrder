@@ -314,7 +314,7 @@ export default function ProfessionalTableFlyers() {
                         <div class="logo-container">
                           <img src="${logoStg}" alt="STG Logo" class="logo-image" />
                           <div class="brand-name">STG Afro Lounge</div>
-                          <div class="tagline">Mannheim • Cuisine Africaine Authentique</div>
+                          <div class="tagline">Mannheim • Authentic African Cuisine</div>
                         </div>
                         
                         ${isVIP ? '<div class="vip-badge">⭐ TABLE VIP ⭐</div>' : ''}
@@ -636,7 +636,7 @@ export default function ProfessionalTableFlyers() {
               <div class="logo-container">
                 <img src="${logoStg}" alt="STG Logo" class="logo-image" />
                 <div class="brand-name">STG Afro Lounge</div>
-                <div class="tagline">Mannheim • Cuisine Africaine Authentique</div>
+                <div class="tagline">Mannheim • Authentic African Cuisine</div>
               </div>
               
               ${isVIP ? '<div class="vip-badge">⭐ TABLE VIP ⭐</div>' : ''}
