@@ -59,40 +59,35 @@ export class MemStorage implements IStorage {
 
   private initializeDefaultMenu() {
     const defaultItems: InsertMenuItem[] = [
-      // GETRÄNKE - Alkoholfrei
-      { itemNumber: "200", name: "Coca Cola", description: "", price: "5.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 1 },
-      { itemNumber: "201", name: "Big Cola", description: "", price: "10.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 2 },
-      { itemNumber: "202", name: "Mezzo-Mix", description: "", price: "5.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 3 },
-      { itemNumber: "203", name: "Sprite", description: "", price: "4.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 4 },
-      { itemNumber: "204", name: "Fanta", description: "", price: "5.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 5 },
-      { itemNumber: "205", name: "Cola Light", description: "", price: "5.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 6 },
-      { itemNumber: "206", name: "Cola Zero", description: "", price: "5.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 7 },
-      { itemNumber: "207", name: "Wasser Still", description: "", price: "3.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 8 },
-      { itemNumber: "208", name: "Wasser Spritzig", description: "", price: "3.00", category: "Getränke", subcategory: "Alkoholfrei", sortOrder: 9 },
+      // GETRÄNKE - Boissons sans alcool (Softs)
+      { itemNumber: "200", name: "Coca Cola", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 1 },
+      { itemNumber: "201", name: "Big Cola", description: "", price: "6.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 2 },
+      { itemNumber: "202", name: "Mezzo-Mix", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 3 },
+      { itemNumber: "203", name: "Sprite", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 4 },
+      { itemNumber: "204", name: "Fanta", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 5 },
+      { itemNumber: "205", name: "Cola Light", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 6 },
+      { itemNumber: "206", name: "Cola Zero", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 7 },
+      { itemNumber: "207", name: "Eau plate", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 8 },
+      { itemNumber: "208", name: "Eau gazeuse", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 9 },
       
-      // GETRÄNKE - Energy
-      { itemNumber: "210", name: "Red Bull", description: "", price: "5.00", category: "Getränke", subcategory: "Energy", sortOrder: 10 },
-      { itemNumber: "211", name: "Smirnoff ice", description: "", price: "5.00", category: "Getränke", subcategory: "Energy", sortOrder: 11 },
-      { itemNumber: "212", name: "Oragin", description: "", price: "4.00", category: "Getränke", subcategory: "Energy", sortOrder: 12 },
+      // GETRÄNKE - Boissons Énergisantes
+      { itemNumber: "210", name: "Red Bull", description: "", price: "5.00", category: "Getränke", subcategory: "Boissons Énergisantes", sortOrder: 10 },
+      { itemNumber: "211", name: "Smirnoff Ice", description: "", price: "5.00", category: "Getränke", subcategory: "Boissons Énergisantes", sortOrder: 11 },
+      { itemNumber: "212", name: "Oragin", description: "", price: "4.00", category: "Getränke", subcategory: "Boissons Énergisantes", sortOrder: 12 },
 
-      // GETRÄNKE - Fresh Juice
-      { itemNumber: "220", name: "Orange", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 20 },
-      { itemNumber: "221", name: "Orangen Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 21 },
-      { itemNumber: "222", name: "Pineapple", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 22 },
-      { itemNumber: "223", name: "Ananas Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 23 },
-      { itemNumber: "224", name: "Watermelon", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 24 },
-      { itemNumber: "225", name: "Wassermelonen Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 25 },
-      { itemNumber: "226", name: "Mix Juice", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 26 },
-      { itemNumber: "227", name: "Gemischten Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 27 },
+      // GETRÄNKE - Jus Frais (Fresh Juice)
+      { itemNumber: "220", name: "Orange / Orangen Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 20 },
+      { itemNumber: "221", name: "Ananas / Pineapple Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 21 },
+      { itemNumber: "222", name: "Pastèque / Watermelon Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 22 },
+      { itemNumber: "223", name: "Jus Mixé / Mix Juice", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 23 },
 
       // GETRÄNKE - Wein
-      { itemNumber: "230", name: "Dry wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 30 },
-      { itemNumber: "231", name: "Red wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 31 },
+      { itemNumber: "230", name: "Dry Wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 30 },
+      { itemNumber: "231", name: "Red Wine", description: "", price: "25.00", category: "Getränke", subcategory: "Wein", sortOrder: 31 },
       { itemNumber: "232", name: "White Wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 32 },
-      { itemNumber: "233", name: "White sweet wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 33 },
-      { itemNumber: "234", name: "Red sweet wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 34 },
-      { itemNumber: "235", name: "Rose Wein", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 35 },
-      { itemNumber: "236", name: "Prosecco", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 36 },
+      { itemNumber: "233", name: "White / Red Sweet Wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 33 },
+      { itemNumber: "234", name: "Rosé Wein", description: "", price: "25.00", category: "Getränke", subcategory: "Wein", sortOrder: 34 },
+      { itemNumber: "235", name: "Prosecco", description: "", price: "25.00", category: "Getränke", subcategory: "Wein", sortOrder: 35 },
 
       // GETRÄNKE - Bier
       { itemNumber: "240", name: "Heineken", description: "", price: "5.00", category: "Getränke", subcategory: "Bier", sortOrder: 40 },
@@ -101,73 +96,67 @@ export class MemStorage implements IStorage {
       { itemNumber: "243", name: "Becks", description: "", price: "5.00", category: "Getränke", subcategory: "Bier", sortOrder: 43 },
       { itemNumber: "244", name: "Warsteiner", description: "", price: "5.00", category: "Getränke", subcategory: "Bier", sortOrder: 44 },
       { itemNumber: "245", name: "Krombacher Radler", description: "", price: "5.00", category: "Getränke", subcategory: "Bier", sortOrder: 45 },
-      { itemNumber: "246", name: "Pils", description: "", price: "5.00", category: "Getränke", subcategory: "Bier", sortOrder: 46 },
+      { itemNumber: "246", name: "Pils", description: "", price: "3.00", category: "Getränke", subcategory: "Bier", sortOrder: 46 },
 
-      // GETRÄNKE - Shot
-      { itemNumber: "250", name: "Jack Daniel Cola", description: "", price: "10.00", category: "Getränke", subcategory: "Shot", sortOrder: 50 },
-      { itemNumber: "251", name: "Redbull", description: "", price: "10.00", category: "Getränke", subcategory: "Shot", sortOrder: 51 },
-      { itemNumber: "252", name: "Havanna rum shot", description: "", price: "4.00", category: "Getränke", subcategory: "Shot", sortOrder: 52 },
-      { itemNumber: "253", name: "Gin tonic", description: "", price: "10.00", category: "Getränke", subcategory: "Shot", sortOrder: 53 },
-      { itemNumber: "254", name: "Jägermeister shot", description: "", price: "4.00", category: "Getränke", subcategory: "Shot", sortOrder: 54 },
-      { itemNumber: "255", name: "Hennessy", description: "", price: "10.00", category: "Getränke", subcategory: "Shot", sortOrder: 55 },
-      { itemNumber: "256", name: "Wodka Tonic", description: "", price: "10.00", category: "Getränke", subcategory: "Shot", sortOrder: 56 },
-      { itemNumber: "257", name: "Remy Martin", description: "", price: "5.00", category: "Getränke", subcategory: "Shot", sortOrder: 57 },
-      { itemNumber: "258", name: "Ciroc", description: "", price: "5.00", category: "Getränke", subcategory: "Shot", sortOrder: 58 },
-      { itemNumber: "259", name: "Martell", description: "", price: "5.00", category: "Getränke", subcategory: "Shot", sortOrder: 59 },
+      // GETRÄNKE - Shots & Short Drinks
+      { itemNumber: "250", name: "Jack Daniel Cola / Redbull", description: "", price: "7.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 50 },
+      { itemNumber: "251", name: "Havanna Rum Shot", description: "", price: "4.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 51 },
+      { itemNumber: "252", name: "Hennessy Gin Tonic", description: "", price: "8.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 52 },
+      { itemNumber: "253", name: "Jägermeister Shot", description: "", price: "4.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 53 },
+      { itemNumber: "254", name: "Hennessy", description: "", price: "5.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 54 },
+      { itemNumber: "255", name: "Wodka Tonic", description: "", price: "8.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 55 },
+      { itemNumber: "256", name: "Rémy Martin", description: "", price: "5.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 56 },
+      { itemNumber: "257", name: "Ciroc", description: "", price: "5.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 57 },
+      { itemNumber: "258", name: "Martell", description: "", price: "5.00", category: "Getränke", subcategory: "Shots & Short Drinks", sortOrder: 58 },
 
       // GETRÄNKE - Cognac
-      { itemNumber: "270", name: "Hennessy", description: "", price: "100.00", category: "Getränke", subcategory: "Cognac", sortOrder: 70 },
+      { itemNumber: "270", name: "Hennessy", description: "", price: "90.00", category: "Getränke", subcategory: "Cognac", sortOrder: 70 },
       { itemNumber: "271", name: "Hennessy VSOP", description: "", price: "130.00", category: "Getränke", subcategory: "Cognac", sortOrder: 71 },
-      { itemNumber: "272", name: "Remy Martin", description: "", price: "100.00", category: "Getränke", subcategory: "Cognac", sortOrder: 72 },
-      { itemNumber: "273", name: "Remy Martin VSOP", description: "", price: "120.00", category: "Getränke", subcategory: "Cognac", sortOrder: 73 },
+      { itemNumber: "272", name: "Rémy Martin", description: "", price: "100.00", category: "Getränke", subcategory: "Cognac", sortOrder: 72 },
+      { itemNumber: "273", name: "Rémy Martin VSOP", description: "", price: "120.00", category: "Getränke", subcategory: "Cognac", sortOrder: 73 },
       { itemNumber: "274", name: "Martell", description: "", price: "90.00", category: "Getränke", subcategory: "Cognac", sortOrder: 74 },
 
-      // GETRÄNKE - Wodka
-      { itemNumber: "275", name: "Absolut", description: "", price: "60.00", category: "Getränke", subcategory: "Wodka", sortOrder: 75 },
-      { itemNumber: "276", name: "Ciroc", description: "", price: "90.00", category: "Getränke", subcategory: "Wodka", sortOrder: 76 },
-      { itemNumber: "277", name: "Grey Goose", description: "", price: "120.00", category: "Getränke", subcategory: "Wodka", sortOrder: 77 },
+      // GETRÄNKE - Vodka
+      { itemNumber: "275", name: "Absolut", description: "", price: "60.00", category: "Getränke", subcategory: "Vodka", sortOrder: 75 },
+      { itemNumber: "276", name: "Ciroc", description: "", price: "90.00", category: "Getränke", subcategory: "Vodka", sortOrder: 76 },
+      { itemNumber: "277", name: "Grey Goose", description: "", price: "120.00", category: "Getränke", subcategory: "Vodka", sortOrder: 77 },
 
-      // GETRÄNKE - Whiskey
-      { itemNumber: "280", name: "Johnnie Walker Red Label", description: "", price: "60.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 80 },
-      { itemNumber: "281", name: "Johnnie walker Black label", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 81 },
-      { itemNumber: "282", name: "Johnnie gold label", description: "", price: "100.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 82 },
-      { itemNumber: "283", name: "Johnnie Blue Label", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 83 },
-      { itemNumber: "284", name: "CHIVAS", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 84 },
-      { itemNumber: "285", name: "Baileys", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 85 },
-      { itemNumber: "286", name: "Baileys Strawberry", description: "", price: "80.00", category: "Getränke", subcategory: "Whiskey", sortOrder: 86 },
+      // GETRÄNKE - Whiskey Bottle
+      { itemNumber: "280", name: "Johnnie Walker Red Label", description: "", price: "60.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 80 },
+      { itemNumber: "281", name: "Johnnie Walker Black Label", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 81 },
+      { itemNumber: "282", name: "Johnnie Gold Label", description: "", price: "100.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 82 },
+      { itemNumber: "283", name: "Johnnie Blue Label", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 83 },
+      { itemNumber: "284", name: "Chivas", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 84 },
+      { itemNumber: "285", name: "Baileys", description: "", price: "70.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 85 },
+      { itemNumber: "286", name: "Strawberry", description: "", price: "80.00", category: "Getränke", subcategory: "Whiskey Bottle", sortOrder: 86 },
 
       // GETRÄNKE - Champagne
       { itemNumber: "290", name: "Moet Chandon Brut", description: "", price: "120.00", category: "Getränke", subcategory: "Champagne", sortOrder: 90 },
-      { itemNumber: "291", name: "Moet Chandon Rose", description: "", price: "140.00", category: "Getränke", subcategory: "Champagne", sortOrder: 91 },
+      { itemNumber: "291", name: "Moet Chandon Rosé", description: "", price: "140.00", category: "Getränke", subcategory: "Champagne", sortOrder: 91 },
       { itemNumber: "292", name: "Moet Chandon Ice", description: "", price: "140.00", category: "Getränke", subcategory: "Champagne", sortOrder: 92 },
-      { itemNumber: "293", name: "Dom Perignon", description: "", price: "340.00", category: "Getränke", subcategory: "Champagne", sortOrder: 93 },
-      { itemNumber: "294", name: "Luc Belaiere Rose Fantome", description: "", price: "80.00", category: "Getränke", subcategory: "Champagne", sortOrder: 94 },
+      { itemNumber: "293", name: "Dom Pérignon", description: "", price: "340.00", category: "Getränke", subcategory: "Champagne", sortOrder: 93 },
+      { itemNumber: "294", name: "Luc Belaire Rosé Fantôme", description: "", price: "80.00", category: "Getränke", subcategory: "Champagne", sortOrder: 94 },
 
       // GETRÄNKE - Sekt
-      { itemNumber: "300", name: "Hugo", description: "", price: "30.00", category: "Getränke", subcategory: "Sekt", sortOrder: 100 },
-      { itemNumber: "301", name: "Henkel Sekt", description: "", price: "30.00", category: "Getränke", subcategory: "Sekt", sortOrder: 101 },
-      { itemNumber: "302", name: "Mumm extra dry", description: "", price: "30.00", category: "Getränke", subcategory: "Sekt", sortOrder: 102 },
-      { itemNumber: "303", name: "Apero Spritz", description: "", price: "30.00", category: "Getränke", subcategory: "Sekt", sortOrder: 103 },
-      { itemNumber: "304", name: "Freixenst", description: "", price: "30.00", category: "Getränke", subcategory: "Sekt", sortOrder: 104 },
+      { itemNumber: "300", name: "Hugo", description: "", price: "15.00", category: "Getränke", subcategory: "Sekt", sortOrder: 100 },
+      { itemNumber: "301", name: "Henkel Sekt", description: "", price: "25.00", category: "Getränke", subcategory: "Sekt", sortOrder: 101 },
+      { itemNumber: "302", name: "Mumm Extra Dry", description: "", price: "25.00", category: "Getränke", subcategory: "Sekt", sortOrder: 102 },
+      { itemNumber: "303", name: "Apero Spritz", description: "", price: "25.00", category: "Getränke", subcategory: "Sekt", sortOrder: 103 },
+      { itemNumber: "304", name: "Freixenet", description: "", price: "25.00", category: "Getränke", subcategory: "Sekt", sortOrder: 104 },
 
       // GETRÄNKE - Cocktails
-      { itemNumber: "320", name: "Mojito", description: "Rum, lime juice,simple syrup and fresh mint.", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 120 },
-      { itemNumber: "321", name: "Classic Margarita", description: "Tequila mixed with sugar and lime", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 121 },
-      { itemNumber: "322", name: "Royal Martini", description: "Freshly brewed expresso mixed with rum & lime", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 122 },
-      { itemNumber: "323", name: "Raspberry Mojito", description: "Rum stirred with raspberry, fresh mint, lime & sugar", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 123 },
-      { itemNumber: "324", name: "Old Fashion", description: "Whiskey,bitter,sugar and garnish.", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 124 },
-      { itemNumber: "325", name: "Tequila Sunrise", description: "Tequila, orange Juice and Grenadine syrup.", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 125 },
-      { itemNumber: "326", name: "Comospolitan", description: "Vodka, ginger beer, ice and lime", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 126 },
-      { itemNumber: "327", name: "Mai Tai", description: "Rum, fresh lime juice, orange ligueur and syrup.", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 127 },
-      { itemNumber: "328", name: "Sex On The Beach", description: "Vodka, peach tree, lemon juice, Grenadine, orange juice & pineaple.", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 128 },
-      { itemNumber: "329", name: "Pinacolada", description: "Cocomilk, pineaple juice, white rum", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 129 },
-      { itemNumber: "330", name: "Long Island", description: "Tequila, vodka, rum, gin, triple sec & lemon juice", price: "10.00", category: "Getränke", subcategory: "Coctails", sortOrder: 130 },
-      { itemNumber: "331", name: "STG Special", description: "", price: "8.00", category: "Getränke", subcategory: "Coctails", sortOrder: 131 },
-
-      // GETRÄNKE - Hot Drinks
-      { itemNumber: "340", name: "Coffee", description: "", price: "4.00", category: "Getränke", subcategory: "Hot Drinks", sortOrder: 140 },
-      { itemNumber: "341", name: "Cappuccino", description: "", price: "4.00", category: "Getränke", subcategory: "Hot Drinks", sortOrder: 141 },
-      { itemNumber: "342", name: "Tea", description: "", price: "2.00", category: "Getränke", subcategory: "Hot Drinks", sortOrder: 142 },
+      { itemNumber: "320", name: "Mojito", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 120 },
+      { itemNumber: "321", name: "Classic Margarita", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 121 },
+      { itemNumber: "322", name: "Royal Martini", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 122 },
+      { itemNumber: "323", name: "Raspberry Mojito", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 123 },
+      { itemNumber: "324", name: "Old Fashion", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 124 },
+      { itemNumber: "325", name: "Tequila Sunrise", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 125 },
+      { itemNumber: "326", name: "Cosmopolitan", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 126 },
+      { itemNumber: "327", name: "Mai Tai", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 127 },
+      { itemNumber: "328", name: "Sex on the Beach", description: "", price: "7.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 128 },
+      { itemNumber: "329", name: "Pina Colada", description: "", price: "10.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 129 },
+      { itemNumber: "330", name: "Long Island", description: "", price: "10.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 130 },
+      { itemNumber: "331", name: "STG Special", description: "", price: "8.00", category: "Getränke", subcategory: "Cocktails", sortOrder: 131 },
 
       // GERICHTE - Fingerfood
       { itemNumber: "F1", name: "Snacks", description: "(puff puff/meatpie/fishroll/moi moi/akara)", price: "3.00", category: "Gerichte", subcategory: "Fingerfood", sortOrder: 200 },

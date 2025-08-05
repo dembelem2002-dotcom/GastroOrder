@@ -23,6 +23,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Header Background Enhancement (August 5, 2025)**: Applied STG restaurant photo as full header background with gradient overlay for optimal text readability and premium visual impact
 - **Contact Information Integration (August 5, 2025)**: Added STG contact details (T2 6, 68161 Mannheim, 0177 7997569) to welcome section with clickable phone number and location icons
 - **Authentic Business Information Update (August 5, 2025)**: Updated footer with real STG operating hours (16h-2h, closed Mondays), removed email, added authentic Instagram link (@stg_afro_lounge)
+- **Complete Drink Menu Update (August 5, 2025)**: Implemented comprehensive drinks price list with 9 categories including Bier, Wein, Shots & Short Drinks, Champagne, Cognac, Vodka, Whiskey Bottle, Sekt, and Cocktails with authentic STG pricing
 
 # User Preferences
 
