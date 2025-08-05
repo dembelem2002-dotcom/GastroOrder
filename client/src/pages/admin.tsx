@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import QRCodeGenerator from "@/components/QRCodeGenerator";
+import AllTablesQRGenerator from "@/components/AllTablesQRGenerator";
 import { 
   Settings, 
   Bell, 
@@ -577,6 +578,11 @@ export default function AdminPage() {
                 </CardContent>
               </Card>
             </div>
+          </TabsContent>
+
+          {/* QR Codes */}
+          <TabsContent value="qrcodes" className="mt-6">
+            <AllTablesQRGenerator />
           </TabsContent>
         </Tabs>
       </div>
