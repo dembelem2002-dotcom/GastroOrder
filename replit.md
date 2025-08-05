@@ -21,6 +21,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Category Background Enhancement (August 5, 2025)**: Applied restaurant photo as background image for main menu categories section with overlay for better readability
 - **STG Color Palette Update (August 5, 2025)**: Implemented logo-inspired color scheme with premium gold/orange gradients, enhanced mobile-friendly touch targets (44px minimum), and premium card styling with backdrop blur effects
 - **Header Background Enhancement (August 5, 2025)**: Applied STG restaurant photo as full header background with gradient overlay for optimal text readability and premium visual impact
+- **Contact Information Integration (August 5, 2025)**: Added STG contact details (T2 6, 68161 Mannheim, 0177 7997569) to welcome section with clickable phone number and location icons
 
 # User Preferences
 

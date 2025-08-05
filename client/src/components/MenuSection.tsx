@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft, GlassWater } from "lucide-react";
+import { Clock, Plus, Wine, Coffee, UtensilsCrossed, Camera, ArrowLeft, GlassWater, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "@/hooks/useLanguage";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -255,6 +255,23 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
               <p className="text-restaurant-dark font-medium text-base sm:text-lg leading-relaxed">
                 {t('welcome')}
               </p>
+            </div>
+            
+            {/* Contact Information */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-4">
+              {/* Address */}
+              <div className="flex items-center space-x-2 text-sm bg-white/80 px-3 py-2 rounded-full border border-restaurant-light">
+                <MapPin className="w-4 h-4 text-restaurant-primary" />
+                <span className="font-medium text-restaurant-dark">T2 6, 68161 Mannheim</span>
+              </div>
+              
+              {/* Phone */}
+              <div className="flex items-center space-x-2 text-sm bg-white/80 px-3 py-2 rounded-full border border-restaurant-light">
+                <Phone className="w-4 h-4 text-restaurant-primary" />
+                <a href="tel:017779975699" className="font-medium text-restaurant-dark hover:text-restaurant-primary transition-colors">
+                  0177 7997569
+                </a>
+              </div>
             </div>
             
             {/* Kitchen hours with mobile-friendly design */}
