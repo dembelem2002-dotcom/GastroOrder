@@ -29,12 +29,14 @@ export interface IStorage {
   getOrdersByTable(tableNumber: number): Promise<Order[]>;
   createOrder(order: InsertOrder): Promise<Order>;
   updateOrderStatus(id: string, status: string): Promise<Order | undefined>;
+  cleanupOldOrders(): Promise<void>;
   
   // Notification methods
   getAllNotifications(): Promise<Notification[]>;
   getUnreadNotifications(): Promise<Notification[]>;
   createNotification(notification: InsertNotification): Promise<Notification>;
   markNotificationAsRead(id: string): Promise<Notification | undefined>;
+  cleanupOldNotifications(): Promise<void>;
   
 
 }
@@ -347,7 +349,31 @@ export class MemStorage implements IStorage {
     return updated;
   }
 
+  async cleanupOldOrders(): Promise<void> {
+    const twentyFourHoursAgo = new Date();
+    twentyFourHoursAgo.setHours(twentyFourHoursAgo.getHours() - 24);
 
+    // Remove orders older than 24 hours
+    for (const [id, order] of this.orders.entries()) {
+      if (new Date(order.createdAt) < twentyFourHoursAgo) {
+        this.orders.delete(id);
+        console.log(`Deleted old order: ${id} from ${order.createdAt}`);
+      }
+    }
+  }
+
+  async cleanupOldNotifications(): Promise<void> {
+    const twentyFourHoursAgo = new Date();
+    twentyFourHoursAgo.setHours(twentyFourHoursAgo.getHours() - 24);
+
+    // Remove notifications older than 24 hours
+    for (const [id, notification] of this.notifications.entries()) {
+      if (new Date(notification.createdAt) < twentyFourHoursAgo) {
+        this.notifications.delete(id);
+        console.log(`Deleted old notification: ${id} from ${notification.createdAt}`);
+      }
+    }
+  }
 }
 
 export const storage = new MemStorage();

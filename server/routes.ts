@@ -11,6 +11,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // WebSocket server for real-time notifications
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
 
+  // Schedule cleanup of old orders and notifications every hour
+  const CLEANUP_INTERVAL = 60 * 60 * 1000; // 1 hour in milliseconds
+  
+  const performCleanup = async () => {
+    try {
+      await storage.cleanupOldOrders();
+      await storage.cleanupOldNotifications();
+      console.log('Cleanup completed - removed orders and notifications older than 24 hours');
+    } catch (error) {
+      console.error('Error during cleanup:', error);
+    }
+  };
+
+  // Run cleanup immediately on startup and then every hour
+  performCleanup();
+  setInterval(performCleanup, CLEANUP_INTERVAL);
+
   // Broadcast to all connected admin clients
   const broadcastToAdmins = (data: any) => {
     wss.clients.forEach((client) => {

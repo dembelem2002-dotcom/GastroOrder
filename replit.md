@@ -27,6 +27,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Complete Food Menu Update (August 5, 2025)**: Updated all dish categories with authentic STG pricing - Main Dishes reduced to 10€ with plantain salad and protein choice, added new Cameroon dishes section (Eru, Ndolé, Poisson braisé), restructured Snacks & Fingerfood with correct pricing
 - **Complete Table System Implementation (August 5, 2025)**: Implemented full table numbering system 1-22 plus VIP 1 and VIP 2 with specialized QR code generation, VIP table styling, and comprehensive QR code management in admin panel
 - **Bulk QR Download System (August 5, 2025)**: Added comprehensive bulk download functionality for all 24 table QR codes with progress tracking, professional flyer generation with authentic STG logo, and organized file management system
+- **Automatic Order History Cleanup (August 5, 2025)**: Implemented 24-hour automatic deletion system for orders and notifications, running cleanup every hour to maintain database performance and privacy compliance
 
 # User Preferences
 
