@@ -50,16 +50,20 @@ export default function Footer() {
             </h4>
             <div className="space-y-2 text-sm text-gray-300">
               <div className="flex justify-between">
-                <span>{language === 'de' ? 'Mo - Do' : 'Mon - Thu'}</span>
-                <span>11:00 - 22:00</span>
+                <span>{language === 'de' ? 'Montag' : 'Monday'}</span>
+                <span className="text-red-400">{language === 'de' ? 'Geschlossen' : 'Closed'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>{language === 'de' ? 'Di - Do' : 'Tue - Thu'}</span>
+                <span>16:00 - 02:00</span>
               </div>
               <div className="flex justify-between">
                 <span>{language === 'de' ? 'Fr - Sa' : 'Fri - Sat'}</span>
-                <span>11:00 - 23:00</span>
+                <span>16:00 - 02:00</span>
               </div>
               <div className="flex justify-between">
                 <span>{language === 'de' ? 'Sonntag' : 'Sunday'}</span>
-                <span>12:00 - 21:00</span>
+                <span>16:00 - 02:00</span>
               </div>
               <div className="flex items-center space-x-2 mt-3">
                 <Clock className="w-4 h-4 text-restaurant-secondary" />
