@@ -219,8 +219,8 @@ export default function ClientPage() {
         </div>
       </div>
 
-      {/* Enhanced Mobile Floating Cart Button - Fixed top-right position */}
-      <div className="fixed top-20 right-4 lg:hidden z-[9998]">
+      {/* Enhanced Mobile Floating Cart Button - Fixed middle-right position */}
+      <div className="fixed top-1/2 right-4 transform -translate-y-1/2 lg:hidden z-[9998]">
         <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
           <SheetTrigger asChild>
             <Button

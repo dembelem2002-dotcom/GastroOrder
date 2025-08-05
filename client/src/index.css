@@ -161,6 +161,15 @@
     position: relative !important;
   }
   
+  /* Mobile cart positioning - center right */
+  .mobile-cart-center {
+    position: fixed !important;
+    top: 50% !important;
+    right: 1rem !important;
+    transform: translateY(-50%) !important;
+    z-index: 9998 !important;
+  }
+  
   /* Gradient background for header */
   .bg-gradient-african {
     background: linear-gradient(135deg, 
