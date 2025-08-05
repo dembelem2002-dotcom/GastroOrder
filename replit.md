@@ -15,6 +15,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Mobile Cart Repositioning (August 5, 2025)**: Moved mobile cart button from floating center-right position to integrate directly next to navigation tabs for better UX and accessibility
 - **Header Cart Integration (August 5, 2025)**: Positioned cart button in header with visible article count badge, removing redundant article count text for cleaner design
 - **Language Selector Repositioning (August 5, 2025)**: Moved language selector to end of header and positioned cart button in its original location for optimal visibility
+- **Header Sticky Enhancement (August 5, 2025)**: Enhanced header with sticky positioning and hardware acceleration for ultra-stable scrolling behavior on all devices
 
 # User Preferences
 

@@ -15,7 +15,7 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <header className="text-white w-full backdrop-blur-md bg-gradient-african/95">
+    <header className="text-white w-full backdrop-blur-md bg-gradient-african/95 sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
