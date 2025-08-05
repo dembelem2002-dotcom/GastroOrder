@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import QRCodeGenerator from "@/components/QRCodeGenerator";
 import AllTablesQRGenerator from "@/components/AllTablesQRGenerator";
+import TableFlyerGenerator from "@/components/TableFlyerGenerator";
 import { 
   Settings, 
   Bell, 
@@ -582,7 +583,10 @@ export default function AdminPage() {
 
           {/* QR Codes */}
           <TabsContent value="qrcodes" className="mt-6">
-            <AllTablesQRGenerator />
+            <div className="space-y-8">
+              <AllTablesQRGenerator />
+              <TableFlyerGenerator />
+            </div>
           </TabsContent>
         </Tabs>
       </div>
