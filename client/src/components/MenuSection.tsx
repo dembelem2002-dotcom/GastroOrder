@@ -10,6 +10,7 @@ import OptimizedImage from "@/components/OptimizedImage";
 import type { MenuItem } from "@shared/schema";
 import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
 import cocktailsImg from "@assets/cocktails_image.jpg";
+import gerichteImg from "@assets/WhatsApp Image 2025-08-05 at 23.11.03_1754428331413.jpeg";
 
 interface MenuSectionProps {
   onAddToOrder: (item: MenuItem) => void;
@@ -63,7 +64,11 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
     if (cat === 'getränke' || cat.includes('drink') || cat.includes('coctail') || cat.includes('cocktail')) {
       return cocktailsImg;
     }
-    // Image for main dishes
+    // Image for food category (Gerichte)
+    if (cat === 'gerichte' || cat.includes('food') || cat.includes('plat') || cat.includes('dish')) {
+      return gerichteImg;
+    }
+    // Image for main dishes (legacy)
     if (cat.includes('main dishes') || cat.includes('main_dishes')) {
       return '/attached_assets/egusi_1754263628408.avif';
     }
