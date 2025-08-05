@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter } from 'lucide-react';
+import { MapPin, Phone, Clock, Facebook, Instagram, Twitter } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Footer() {
@@ -39,10 +39,6 @@ export default function Footer() {
                 <a href="tel:017779975699" className="text-gray-300 hover:text-restaurant-secondary transition-colors">
                   0177 7997569
                 </a>
-              </div>
-              <div className="flex items-center space-x-3">
-                <Mail className="w-4 h-4 text-restaurant-secondary flex-shrink-0" />
-                <span className="text-gray-300">info@stg-afro-lounge.de</span>
               </div>
             </div>
           </div>
