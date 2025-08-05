@@ -8,6 +8,7 @@ import QRCodeGenerator from "@/components/QRCodeGenerator";
 import AllTablesQRGenerator from "@/components/AllTablesQRGenerator";
 import TableFlyerGenerator from "@/components/TableFlyerGenerator";
 import ProfessionalTableFlyers from "@/components/ProfessionalTableFlyers";
+import BulkQRDownloader from "@/components/BulkQRDownloader";
 import { 
   Settings, 
   Bell, 
@@ -585,6 +586,7 @@ export default function AdminPage() {
           {/* QR Codes */}
           <TabsContent value="qrcodes" className="mt-6">
             <div className="space-y-8">
+              <BulkQRDownloader />
               <ProfessionalTableFlyers />
               <AllTablesQRGenerator />
             </div>
