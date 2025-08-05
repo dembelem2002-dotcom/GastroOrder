@@ -169,12 +169,12 @@ export default function ClientPage() {
   return (
     <div className="min-h-screen bg-restaurant-bg">
       {/* Fixed Header - Always stays at top */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-african shadow-lg">
+      <div className="client-header-container bg-gradient-african shadow-lg">
         <Header tableNumber={tableNumber} totalOrderCount={totalOrderCount} orderType={orderType} />
       </div>
 
       {/* Main Content with proper spacing from fixed header */}
-      <div className="container mx-auto pt-20 p-4 pb-20 lg:pb-6">
+      <div className="pt-24 px-4 pb-20 lg:pb-6 max-w-7xl mx-auto">
         {/* Mobile Navigation Tabs */}
         <div className="lg:hidden mb-6">
           <Tabs defaultValue="menu" className="w-full">
@@ -220,7 +220,7 @@ export default function ClientPage() {
       </div>
 
       {/* Enhanced Mobile Floating Cart Button - Fixed top-right position */}
-      <div className="fixed top-20 right-4 lg:hidden z-40">
+      <div className="fixed top-20 right-4 lg:hidden z-[9998]">
         <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
           <SheetTrigger asChild>
             <Button
