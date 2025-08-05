@@ -173,14 +173,14 @@ export class MemStorage implements IStorage {
       { itemNumber: "F12", name: "Chicken Wings Barbecue", description: "", price: "10.00", category: "Gerichte", subcategory: "Snacks & Fingerfood", sortOrder: 211 },
 
       // GERICHTE - Main Dishes
-      { itemNumber: "M1", name: "Jollof Rice", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 300, imageUrl: "/images/jollof-rice_1754263927653_400.avif" },
+      { itemNumber: "M1", name: "Jollof Rice", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 300 },
       { itemNumber: "M2", name: "Fred Rice", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 301 },
       { itemNumber: "M3", name: "White Rice", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 302 },
       { itemNumber: "M4", name: "Stew", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 303 },
       { itemNumber: "M5", name: "Ayemense", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 304 },
       { itemNumber: "M6", name: "Okro Soup & Fufu", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 305 },
       { itemNumber: "M7", name: "Ogbono Soup", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 306 },
-      { itemNumber: "M8", name: "Egusi Soup & Poundo", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 307, imageUrl: "/images/egusi_1754263628408_400.avif" },
+      { itemNumber: "M8", name: "Egusi Soup & Poundo", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 307 },
       { itemNumber: "M9", name: "Pepper Soup (Goat)", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 308 },
       { itemNumber: "M10", name: "Pepper Soup (Chicken)", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 309 },
       { itemNumber: "M11", name: "Pepper Soup (Assorted Meat)", description: "Servi avec salade de plantain et protéine au choix", price: "10.00", category: "Gerichte", subcategory: "Main Dishes", sortOrder: 310 },
