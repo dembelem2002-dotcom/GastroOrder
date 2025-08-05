@@ -14,6 +14,7 @@ import Header from "@/components/Header";
 import TableSelector from "@/components/TableSelector";
 import OrderTypeSelector from "@/components/OrderTypeSelector";
 import Footer from "@/components/Footer";
+import AddToCartNotification from "@/components/AddToCartNotification";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/hooks/useLanguage";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -29,6 +30,8 @@ export default function ClientPage() {
   const [lastOrder, setLastOrder] = useState<any>(null);
   const [lastOrderItems, setLastOrderItems] = useState<OrderItem[]>([]);
   const [showOrderConfirmation, setShowOrderConfirmation] = useState(false);
+  const [showAddToCartNotification, setShowAddToCartNotification] = useState(false);
+  const [addedItemName, setAddedItemName] = useState('');
   const { toast } = useToast();
   const { t } = useLanguage();
 
@@ -116,12 +119,9 @@ export default function ClientPage() {
       }
     });
 
-    toast({
-      title: t('language') === 'de' ? "Artikel hinzugefügt" : "Item added",
-      description: t('language') === 'de' 
-        ? `${menuItem.name} wurde zur Bestellung hinzugefügt.`
-        : `${menuItem.name} was added to your order.`,
-    });
+    // Show visual notification
+    setAddedItemName(menuItem.name);
+    setShowAddToCartNotification(true);
   };
 
   const handleUpdateQuantity = (itemId: string, quantity: number) => {
@@ -314,6 +314,13 @@ export default function ClientPage() {
           onClose={handleCloseConfirmation}
         />
       )}
+
+      {/* Add to Cart Notification */}
+      <AddToCartNotification
+        isVisible={showAddToCartNotification}
+        itemName={addedItemName}
+        onHide={() => setShowAddToCartNotification(false)}
+      />
       
       <Footer />
     </div>
