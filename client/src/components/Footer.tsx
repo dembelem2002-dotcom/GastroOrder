@@ -83,7 +83,7 @@ export default function Footer() {
               <a href="#" className="w-8 h-8 bg-restaurant-primary hover:bg-restaurant-secondary rounded-full flex items-center justify-center transition-colors">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="https://www.instagram.com/stg_afro_lounge?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-restaurant-primary hover:bg-restaurant-secondary rounded-full flex items-center justify-center transition-colors">
+              <a href="https://www.instagram.com/stg_afro_lounge/" target="_blank" rel="noopener noreferrer" className="w-8 h-8 bg-restaurant-primary hover:bg-restaurant-secondary rounded-full flex items-center justify-center transition-colors">
                 <Instagram className="w-4 h-4" />
               </a>
               <a href="#" className="w-8 h-8 bg-restaurant-primary hover:bg-restaurant-secondary rounded-full flex items-center justify-center transition-colors">
