@@ -5,7 +5,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import type { Order, OrderItem } from "@shared/schema";
 
 interface OrderHistoryProps {
-  tableNumber: number;
+  tableNumber: number | string | null;
 }
 
 export default function OrderHistory({ tableNumber }: OrderHistoryProps) {

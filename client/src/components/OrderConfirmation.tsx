@@ -3,7 +3,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import type { OrderItem } from "@shared/schema";
 
 interface OrderConfirmationProps {
-  tableNumber: number;
+  tableNumber: number | string;
   orderItems: OrderItem[];
   totalAmount: number;
   onClose: () => void;

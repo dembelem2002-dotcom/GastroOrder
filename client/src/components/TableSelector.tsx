@@ -7,7 +7,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { Link } from "wouter";
 
 interface TableSelectorProps {
-  onTableSelect: (tableNumber: number) => void;
+  onTableSelect: (tableNumber: number | string) => void;
 }
 
 export default function TableSelector({ onTableSelect }: TableSelectorProps) {
@@ -16,13 +16,28 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const num = parseInt(tableNumber);
-    if (num && num > 0 && num < 100) {
+    const input = tableNumber.trim();
+    
+    // Check if it's a VIP table
+    if (input.toLowerCase().startsWith('vip')) {
+      const vipNum = input.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (vipNum === 'vip 1' || vipNum === 'vip 2') {
+        onTableSelect(vipNum.toUpperCase());
+        return;
+      }
+    }
+    
+    // Check if it's a regular table number
+    const num = parseInt(input);
+    if (num && num >= 1 && num <= 22) {
       onTableSelect(num);
     }
   };
 
-  const quickSelectTables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  // Tables 1-22 plus VIP tables
+  const regularTables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+  const vipTables = ['VIP 1', 'VIP 2'];
+  const quickSelectTables = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // First 12 for quick access
 
   return (
     <div className="min-h-screen bg-restaurant-bg flex items-center justify-center p-4">
@@ -57,12 +72,10 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
             <div className="flex items-center space-x-2 mb-4">
               <Hash className="w-5 h-5 text-gray-400" />
               <Input
-                type="number"
-                placeholder={t('enterTableNumber')}
+                type="text"
+                placeholder={t('language') === 'de' ? 'Tischnummer (1-22, VIP 1, VIP 2)' : 'Table number (1-22, VIP 1, VIP 2)'}
                 value={tableNumber}
                 onChange={(e) => setTableNumber(e.target.value)}
-                min="1"
-                max="99"
                 className="flex-1"
               />
               <Button
@@ -79,17 +92,50 @@ export default function TableSelector({ onTableSelect }: TableSelectorProps) {
             {language === 'de' ? 'oder wählen Sie schnell:' : 'or select quickly:'}
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
-            {quickSelectTables.map((num) => (
-              <Button
-                key={num}
-                variant="outline"
-                className="aspect-square text-sm hover:bg-restaurant-primary hover:text-white"
-                onClick={() => onTableSelect(num)}
-              >
-                {num}
-              </Button>
-            ))}
+          <div className="space-y-3">
+            {/* Regular tables quick select */}
+            <div>
+              <p className="text-xs text-gray-500 mb-2">{language === 'de' ? 'Normale Tische:' : 'Regular Tables:'}</p>
+              <div className="grid grid-cols-4 gap-2">
+                {quickSelectTables.map((num) => (
+                  <Button
+                    key={num}
+                    variant="outline"
+                    className="aspect-square text-sm hover:bg-restaurant-primary hover:text-white"
+                    onClick={() => onTableSelect(num)}
+                  >
+                    {num}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            
+            {/* VIP tables */}
+            <div>
+              <p className="text-xs text-gray-500 mb-2">{language === 'de' ? 'VIP Tische:' : 'VIP Tables:'}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {vipTables.map((vip) => (
+                  <Button
+                    key={vip}
+                    variant="outline"
+                    className="py-3 text-sm font-semibold hover:bg-gradient-to-r hover:from-yellow-400 hover:to-yellow-500 hover:text-white border-yellow-300"
+                    onClick={() => onTableSelect(vip)}
+                  >
+                    {vip}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            
+            {/* More tables link */}
+            <div className="text-center">
+              <p className="text-xs text-gray-500">
+                {language === 'de' 
+                  ? 'Tische 13-22 verfügbar - Nummer oben eingeben' 
+                  : 'Tables 13-22 available - Enter number above'
+                }
+              </p>
+            </div>
           </div>
 
           {/* Takeaway Button */}

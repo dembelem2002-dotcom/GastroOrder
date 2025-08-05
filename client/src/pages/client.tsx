@@ -23,7 +23,7 @@ import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
 
 export default function ClientPage() {
   const params = useParams();
-  const [tableNumber, setTableNumber] = useState<number | null>(null);
+  const [tableNumber, setTableNumber] = useState<number | string | null>(null);
   const [orderType, setOrderType] = useState<'dine_in' | 'takeaway' | undefined>(undefined);
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
   const [showMobileCart, setShowMobileCart] = useState(false);
@@ -49,9 +49,16 @@ export default function ClientPage() {
   // Handle table number from URL parameters (QR code scanning)
   useEffect(() => {
     if (params.tableId) {
-      const tableId = parseInt(params.tableId);
-      if (tableId && tableId > 0) {
-        setTableNumber(tableId);
+      const tableId = params.tableId;
+      // Check if it's a VIP table
+      if (tableId.toLowerCase().startsWith('vip')) {
+        setTableNumber(tableId.toUpperCase());
+      } else {
+        // Try to parse as regular table number
+        const num = parseInt(tableId);
+        if (num && num >= 1 && num <= 22) {
+          setTableNumber(num);
+        }
       }
     }
   }, [params.tableId]);
@@ -266,10 +273,20 @@ export default function ClientPage() {
           {/* Table Info */}
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-restaurant-primary rounded-full flex items-center justify-center">
-              <span className="text-white text-xs font-bold">{tableNumber}</span>
+              <span className="text-white text-xs font-bold">
+                {typeof tableNumber === 'string' && tableNumber.startsWith('VIP') 
+                  ? 'VIP' 
+                  : tableNumber
+                }
+              </span>
             </div>
             <div className="text-sm">
-              <div className="font-semibold text-gray-800">{t('tableNumber')}</div>
+              <div className="font-semibold text-gray-800">
+                {typeof tableNumber === 'string' && tableNumber.startsWith('VIP')
+                  ? tableNumber
+                  : `${t('tableNumber')} ${tableNumber}`
+                }
+              </div>
               <div className="text-xs text-gray-500">
                 {orderType === 'dine_in' 
                   ? (t('language') === 'de' ? 'Im Restaurant' : 'Dine In')
@@ -308,7 +325,7 @@ export default function ClientPage() {
       {/* Order Confirmation Overlay */}
       {showOrderConfirmation && lastOrder && lastOrderItems.length > 0 && (
         <OrderConfirmation
-          tableNumber={tableNumber || 0}
+          tableNumber={tableNumber || 1}
           orderItems={lastOrderItems}
           totalAmount={lastOrderItems.reduce((sum, item) => sum + (item.price * item.quantity), 0)}
           onClose={handleCloseConfirmation}
