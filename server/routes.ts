@@ -189,18 +189,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const orders = await storage.getAllOrders();
       const now = new Date();
       
-      // Calculate the start of "business day" which begins after closing time (22:00)
-      // If it's currently before 22:00, use yesterday 22:00 as start
-      // If it's after 22:00, use today 22:00 as start
+      // Calculate the start of "business day" which resets at 9:00 AM
+      // If it's currently before 9:00 AM, use yesterday 9:00 AM as start
+      // If it's after 9:00 AM, use today 9:00 AM as start
       const businessDayStart = new Date();
       
-      if (now.getHours() >= 22) {
-        // After 22:00 today - start counting from today 22:00
-        businessDayStart.setHours(22, 0, 0, 0);
+      if (now.getHours() >= 9) {
+        // After 9:00 AM today - start counting from today 9:00 AM
+        businessDayStart.setHours(9, 0, 0, 0);
       } else {
-        // Before 22:00 today - count from yesterday 22:00
+        // Before 9:00 AM today - count from yesterday 9:00 AM
         businessDayStart.setDate(businessDayStart.getDate() - 1);
-        businessDayStart.setHours(22, 0, 0, 0);
+        businessDayStart.setHours(9, 0, 0, 0);
       }
 
       const todayOrders = orders.filter(order => {
