@@ -170,69 +170,52 @@ export default function ClientPage() {
     <div className="min-h-screen bg-restaurant-bg">
       {/* Fixed Header - Always stays at top */}
       <div className="client-header-container bg-gradient-african shadow-lg">
-        <Header tableNumber={tableNumber} totalOrderCount={totalOrderCount} orderType={orderType} />
+        <Header 
+          tableNumber={tableNumber} 
+          totalOrderCount={totalOrderCount} 
+          orderType={orderType}
+          onCartClick={() => setShowMobileCart(true)}
+        />
       </div>
+
+      {/* Mobile Cart Sheet */}
+      <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
+        <SheetContent side="right" className="w-full max-w-md lg:hidden">
+          <SheetHeader>
+            <SheetTitle className="text-restaurant-primary font-bold text-xl">
+              {t('language') === 'de' ? 'Warenkorb' : 'Your Order'}
+            </SheetTitle>
+          </SheetHeader>
+          <div className="mt-6">
+            <OrderSummary
+              orderItems={orderItems}
+              onUpdateQuantity={handleUpdateQuantity}
+              onSubmitOrder={() => {
+                submitOrderMutation.mutate();
+                setShowMobileCart(false);
+              }}
+              isSubmitting={submitOrderMutation.isPending}
+            />
+          </div>
+        </SheetContent>
+      </Sheet>
 
       {/* Main Content with proper spacing from fixed header */}
       <div className="pt-24 px-4 pb-20 lg:pb-6 max-w-7xl mx-auto">
-        {/* Mobile Navigation Tabs with Cart Button */}
+        {/* Mobile Navigation Tabs */}
         <div className="lg:hidden mb-6">
-          <div className="flex items-center gap-4 mb-4">
-            <Tabs defaultValue="menu" className="flex-1">
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="menu" className="flex items-center space-x-2">
-                  <MenuIcon className="w-4 h-4" />
-                  <span>{t('language') === 'de' ? 'Menü' : 'Menu'}</span>
-                </TabsTrigger>
-                <TabsTrigger value="orders" className="flex items-center space-x-2">
-                  <History className="w-4 h-4" />
-                  <span>{t('orderHistory')}</span>
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
-            
-            {/* Mobile Cart Button next to tabs */}
-            <Sheet open={showMobileCart} onOpenChange={setShowMobileCart}>
-              <SheetTrigger asChild>
-                <Button
-                  size="lg"
-                  className={`relative shadow-lg transition-all duration-300 ${
-                    totalOrderCount > 0 
-                      ? 'w-14 h-14 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border-2 border-white' 
-                      : 'w-12 h-12 bg-gray-400 opacity-50'
-                  } rounded-full flex flex-col items-center justify-center shrink-0`}
-                  disabled={totalOrderCount === 0}
-                >
-                  <ShoppingCart className={`${totalOrderCount > 0 ? 'w-6 h-6' : 'w-4 h-4'} text-white`} />
-                  {totalOrderCount > 0 && (
-                    <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-bounce">
-                      {totalOrderCount}
-                    </div>
-                  )}
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-full max-w-md">
-                <SheetHeader>
-                  <SheetTitle className="text-restaurant-primary font-bold text-xl">
-                    {t('language') === 'de' ? 'Warenkorb' : 'Your Order'}
-                  </SheetTitle>
-                </SheetHeader>
-                <div className="mt-6">
-                  <OrderSummary
-                    orderItems={orderItems}
-                    onUpdateQuantity={handleUpdateQuantity}
-                    onSubmitOrder={() => {
-                      submitOrderMutation.mutate();
-                      setShowMobileCart(false);
-                    }}
-                    isSubmitting={submitOrderMutation.isPending}
-                  />
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-          
           <Tabs defaultValue="menu" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="menu" className="flex items-center space-x-2">
+                <MenuIcon className="w-4 h-4" />
+                <span>{t('language') === 'de' ? 'Menü' : 'Menu'}</span>
+              </TabsTrigger>
+              <TabsTrigger value="orders" className="flex items-center space-x-2">
+                <History className="w-4 h-4" />
+                <span>{t('orderHistory')}</span>
+              </TabsTrigger>
+            </TabsList>
+            
             <TabsContent value="menu" className="mt-6">
               <MenuSection onAddToOrder={handleAddToOrder} />
             </TabsContent>
