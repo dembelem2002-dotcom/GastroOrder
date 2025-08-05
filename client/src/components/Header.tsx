@@ -16,12 +16,12 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <header className="text-white w-full backdrop-blur-md bg-gradient-african/95 sticky top-0 z-50">
+    <header className="text-white w-full backdrop-blur-md bg-gradient-premium sticky top-0 z-50 shadow-lg">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center hover-glow overflow-hidden">
-              <img src={stgLogo} alt="STG Afro Lounge Logo" className="w-10 h-10 object-contain rounded" />
+            <div className="w-12 h-12 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center hover-glow overflow-hidden border border-white/30">
+              <img src={stgLogo} alt="STG Afro Lounge Logo" className="w-10 h-10 object-contain rounded-lg" />
             </div>
             <div>
               <h1 className="text-xl font-bold">STG Afro Lounge</h1>
@@ -53,16 +53,16 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               <Button
                 onClick={onCartClick}
                 size="sm"
-                className={`relative transition-all duration-300 ${
+                className={`relative transition-all duration-300 mobile-touch ${
                   totalOrderCount > 0 
-                    ? 'w-10 h-10 bg-gradient-to-r from-restaurant-primary to-red-600 hover:from-red-600 hover:to-restaurant-primary border border-white' 
-                    : 'w-8 h-8 bg-gray-500 opacity-70'
+                    ? 'w-12 h-12 bg-gradient-sunset hover:bg-gradient-african border-2 border-white shadow-lg hover-glow' 
+                    : 'w-10 h-10 bg-white/20 opacity-70 border border-white/30'
                 } rounded-full flex items-center justify-center lg:hidden`}
                 disabled={totalOrderCount === 0}
               >
                 <ShoppingCart className={`${totalOrderCount > 0 ? 'w-5 h-5' : 'w-4 h-4'} text-white`} />
                 {totalOrderCount > 0 && (
-                  <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-bounce border-2 border-white shadow-lg">
+                  <div className="absolute -top-2 -right-2 bg-restaurant-accent text-white text-xs font-bold rounded-full w-7 h-7 flex items-center justify-center animate-bounce border-2 border-white shadow-xl">
                     {totalOrderCount}
                   </div>
                 )}
@@ -70,9 +70,9 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
             )}
             
             {/* Kitchen Hours */}
-            <div className="hidden sm:flex items-center space-x-1 text-xs bg-white/10 px-2 py-1 rounded">
-              <Clock className="w-3 h-3" />
-              <span>{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
+            <div className="hidden sm:flex items-center space-x-2 text-sm bg-white/20 px-4 py-2 rounded-full backdrop-blur border border-white/30">
+              <Clock className="w-4 h-4 text-restaurant-accent" />
+              <span className="font-medium">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
             </div>
             
             {/* Language Toggle - moved to the end */}

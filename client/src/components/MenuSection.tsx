@@ -215,26 +215,26 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="bg-white rounded-xl shadow-lg p-6">
+      <div className="card-premium rounded-xl p-6 mb-6">
         <div className="flex items-center justify-between">
-          <h2 className="text-3xl font-bold bg-gradient-african bg-clip-text text-transparent flex items-center">
-            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-accent" />
+          <h2 className="text-3xl font-bold bg-gradient-premium bg-clip-text text-transparent flex items-center">
+            <UtensilsCrossed className="w-8 h-8 mr-3 text-restaurant-primary" />
             STG Afro Lounge {t('menuTitle')}
           </h2>
-          <div className="text-sm text-gray-500 flex items-center">
-            <Clock className="w-4 h-4 mr-1" />
+          <div className="text-sm text-restaurant-dark flex items-center bg-restaurant-light px-3 py-2 rounded-full">
+            <Clock className="w-4 h-4 mr-1 text-restaurant-accent" />
             {t('kitchenHours')}
           </div>
         </div>
-        <p className="text-restaurant-dark mt-2 font-medium">
+        <p className="text-restaurant-dark mt-3 font-medium text-lg">
 {t('welcome')}
         </p>
       </div>
 
       {/* Category Selection */}
-      <Card className="bg-white/90 backdrop-blur-md shadow-lg">
-        <CardContent className="p-6">
-          <h3 className="text-2xl font-bold text-restaurant-dark mb-6 text-center">
+      <Card className="card-premium">
+        <CardContent className="p-8">
+          <h3 className="text-3xl font-bold text-restaurant-dark mb-8 text-center">
             {t('chooseCategory')}
           </h3>
           
@@ -248,31 +248,31 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                   key={category}
                   onClick={() => setSelectedCategory(category)}
                   variant="outline"
-                  className="h-auto p-0 overflow-hidden flex flex-col hover:bg-gradient-sunset hover:text-white hover:border-restaurant-primary transition-all group relative hover-glow"
+                  className="h-auto p-0 overflow-hidden flex flex-col hover:bg-gradient-premium hover:text-white hover:border-restaurant-primary transition-all group relative hover-glow mobile-touch border-2 border-restaurant-light hover:border-restaurant-accent"
                 >
                   {/* Category Image or Icon */}
-                  <div className="w-full h-32 bg-gray-100 flex items-center justify-center relative overflow-hidden">
+                  <div className="w-full h-40 bg-gradient-card flex items-center justify-center relative overflow-hidden">
                     {categoryImage ? (
                       <img
                         src={categoryImage}
                         alt={category}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                     ) : (
-                      <div className="text-restaurant-primary group-hover:text-white scale-150">
+                      <div className="text-restaurant-primary group-hover:text-white scale-[2] drop-shadow-lg">
                         {getCategoryIcon(category)}
                       </div>
                     )}
-                    {/* Overlay for better text readability */}
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-restaurant-primary/30 transition-colors"></div>
+                    {/* Enhanced overlay for premium look */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent group-hover:from-restaurant-primary/40 transition-all duration-300"></div>
                   </div>
                   
                   {/* Category Info */}
-                  <div className="p-4 text-center w-full">
-                    <h4 className="font-bold text-lg uppercase text-restaurant-dark group-hover:text-white">
+                  <div className="p-6 text-center w-full bg-white/80 group-hover:bg-transparent transition-all">
+                    <h4 className="font-bold text-xl uppercase text-restaurant-dark group-hover:text-white tracking-wide">
                       {category}
                     </h4>
-                    <p className="text-sm text-gray-500 group-hover:text-white/80 mt-1">
+                    <p className="text-sm text-restaurant-muted group-hover:text-white/90 mt-2 font-medium">
                       {itemCount} {itemCount === 1 ? t('itemSingular') : t('itemPlural')}
                     </p>
                   </div>

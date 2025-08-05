@@ -19,6 +19,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Business Day Revenue Tracking (August 5, 2025)**: Modified daily revenue calculation to reset at 9:00 AM instead of midnight, allowing revenue to persist through closing until the next morning
 - **STG Logo Integration (August 5, 2025)**: Added authentic STG Afro Lounge logo in header replacing generic icon
 - **Category Background Enhancement (August 5, 2025)**: Applied restaurant photo as background image for main menu categories section with overlay for better readability
+- **STG Color Palette Update (August 5, 2025)**: Implemented logo-inspired color scheme with premium gold/orange gradients, enhanced mobile-friendly touch targets (44px minimum), and premium card styling with backdrop blur effects
 
 # User Preferences
 

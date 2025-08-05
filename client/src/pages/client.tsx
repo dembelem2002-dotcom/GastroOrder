@@ -181,7 +181,7 @@ export default function ClientPage() {
       <div className="absolute inset-0 bg-black/40 z-0"></div>
       
       {/* Fixed Header - Always stays at top */}
-      <div className="client-header-container bg-gradient-african shadow-lg relative z-50">
+      <div className="client-header-container relative z-50">
         <Header 
           tableNumber={tableNumber} 
           totalOrderCount={totalOrderCount} 
