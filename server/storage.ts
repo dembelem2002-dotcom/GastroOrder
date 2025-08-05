@@ -59,27 +59,27 @@ export class MemStorage implements IStorage {
 
   private initializeDefaultMenu() {
     const defaultItems: InsertMenuItem[] = [
-      // GETRÄNKE - Boissons sans alcool (Softs)
-      { itemNumber: "200", name: "Coca Cola", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 1 },
-      { itemNumber: "201", name: "Big Cola", description: "", price: "6.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 2 },
-      { itemNumber: "202", name: "Mezzo-Mix", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 3 },
-      { itemNumber: "203", name: "Sprite", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 4 },
-      { itemNumber: "204", name: "Fanta", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 5 },
-      { itemNumber: "205", name: "Cola Light", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 6 },
-      { itemNumber: "206", name: "Cola Zero", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 7 },
-      { itemNumber: "207", name: "Eau plate", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 8 },
-      { itemNumber: "208", name: "Eau gazeuse", description: "", price: "3.00", category: "Getränke", subcategory: "Boissons sans alcool", sortOrder: 9 },
+      // GETRÄNKE - Softs (Non-Alcoholic)
+      { itemNumber: "200", name: "Coca Cola", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 1 },
+      { itemNumber: "201", name: "Big Cola", description: "", price: "6.00", category: "Getränke", subcategory: "Softs", sortOrder: 2 },
+      { itemNumber: "202", name: "Mezzo-Mix", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 3 },
+      { itemNumber: "203", name: "Sprite", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 4 },
+      { itemNumber: "204", name: "Fanta", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 5 },
+      { itemNumber: "205", name: "Cola Light", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 6 },
+      { itemNumber: "206", name: "Cola Zero", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 7 },
+      { itemNumber: "207", name: "Still Water", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 8 },
+      { itemNumber: "208", name: "Sparkling Water", description: "", price: "3.00", category: "Getränke", subcategory: "Softs", sortOrder: 9 },
       
-      // GETRÄNKE - Boissons Énergisantes
-      { itemNumber: "210", name: "Red Bull", description: "", price: "5.00", category: "Getränke", subcategory: "Boissons Énergisantes", sortOrder: 10 },
-      { itemNumber: "211", name: "Smirnoff Ice", description: "", price: "5.00", category: "Getränke", subcategory: "Boissons Énergisantes", sortOrder: 11 },
-      { itemNumber: "212", name: "Oragin", description: "", price: "4.00", category: "Getränke", subcategory: "Boissons Énergisantes", sortOrder: 12 },
+      // GETRÄNKE - Energy Drinks
+      { itemNumber: "210", name: "Red Bull", description: "", price: "5.00", category: "Getränke", subcategory: "Energy Drinks", sortOrder: 10 },
+      { itemNumber: "211", name: "Smirnoff Ice", description: "", price: "5.00", category: "Getränke", subcategory: "Energy Drinks", sortOrder: 11 },
+      { itemNumber: "212", name: "Oragin", description: "", price: "4.00", category: "Getränke", subcategory: "Energy Drinks", sortOrder: 12 },
 
-      // GETRÄNKE - Jus Frais (Fresh Juice)
-      { itemNumber: "220", name: "Orange / Orangen Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 20 },
-      { itemNumber: "221", name: "Ananas / Pineapple Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 21 },
-      { itemNumber: "222", name: "Pastèque / Watermelon Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 22 },
-      { itemNumber: "223", name: "Jus Mixé / Mix Juice", description: "", price: "5.00", category: "Getränke", subcategory: "Jus Frais", sortOrder: 23 },
+      // GETRÄNKE - Fresh Juice
+      { itemNumber: "220", name: "Orange / Orangen Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 20 },
+      { itemNumber: "221", name: "Ananas / Pineapple Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 21 },
+      { itemNumber: "222", name: "Pastèque / Watermelon Saft", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 22 },
+      { itemNumber: "223", name: "Jus Mixé / Mix Juice", description: "", price: "5.00", category: "Getränke", subcategory: "Fresh Juice", sortOrder: 23 },
 
       // GETRÄNKE - Wein
       { itemNumber: "230", name: "Dry Wine", description: "", price: "30.00", category: "Getränke", subcategory: "Wein", sortOrder: 30 },
