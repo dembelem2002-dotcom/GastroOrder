@@ -55,14 +55,14 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
                 size="sm"
                 className={`relative transition-all duration-300 mobile-touch ${
                   totalOrderCount > 0 
-                    ? 'w-12 h-12 bg-gradient-sunset hover:bg-gradient-african border-2 border-white shadow-lg hover-glow' 
+                    ? 'w-12 h-12 bg-blue-600 hover:bg-blue-700 border-2 border-white shadow-lg hover-glow' 
                     : 'w-10 h-10 bg-white/20 opacity-70 border border-white/30'
                 } rounded-full flex items-center justify-center lg:hidden`}
                 disabled={totalOrderCount === 0}
               >
                 <ShoppingCart className={`${totalOrderCount > 0 ? 'w-5 h-5' : 'w-4 h-4'} text-white`} />
                 {totalOrderCount > 0 && (
-                  <div className="absolute -top-2 -right-2 bg-restaurant-accent text-white text-xs font-bold rounded-full w-7 h-7 flex items-center justify-center animate-bounce border-2 border-white shadow-xl">
+                  <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-7 h-7 flex items-center justify-center animate-bounce border-2 border-white shadow-xl">
                     {totalOrderCount}
                   </div>
                 )}
