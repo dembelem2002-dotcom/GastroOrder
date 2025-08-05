@@ -9,7 +9,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import OptimizedImage from "@/components/OptimizedImage";
 import type { MenuItem } from "@shared/schema";
 import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
-import cocktailsImg from "@assets/cocktails_image.jpg";
+import cocktailsImg from "@assets/WhatsApp Image 2025-08-05 at 23.04.51_1754428401197.jpeg";
 import gerichteImg from "@assets/WhatsApp Image 2025-08-05 at 23.11.03_1754428331413.jpeg";
 
 interface MenuSectionProps {
