@@ -34,13 +34,13 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               <img src={stgLogo} alt="STG Afro Lounge Logo" className="w-10 h-10 object-contain rounded-lg" />
             </div>
             <div>
-              <h1 className="text-xl font-bold">STG Afro Lounge</h1>
+              <h1 className="text-xl font-bold text-yellow-300">STG Afro Lounge</h1>
               <div className="flex items-center space-x-2 text-sm opacity-90">
-                <span>
-                  {t('tableNumber')} <span className="font-semibold bg-white/20 px-2 py-0.5 rounded">{tableNumber}</span>
+                <span className="text-yellow-200">
+                  {t('tableNumber')} <span className="font-semibold bg-yellow-500/30 px-2 py-0.5 rounded text-yellow-100">{tableNumber}</span>
                 </span>
                 {orderType && (
-                  <span className="bg-white/20 px-2 py-0.5 rounded text-xs">
+                  <span className="bg-yellow-500/30 px-2 py-0.5 rounded text-xs text-yellow-100">
                     {orderType === 'dine_in' 
                       ? (t('language') === 'de' ? 'Im Restaurant' : 'Dine In')
                       : (t('language') === 'de' ? 'Takeaway' : 'Takeaway')
@@ -55,7 +55,7 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
             {/* Connection Status */}
             <div className="flex items-center space-x-2">
               <div className={`w-2 h-2 rounded-full ${isConnected ? 'bg-green-400 animate-pulse' : 'bg-red-400'}`}></div>
-              <Wifi className="w-4 h-4" />
+              <Wifi className="w-4 h-4 text-yellow-300" />
             </div>
             
             {/* Mobile Cart Button in Header - positioned where language was */}
@@ -80,9 +80,9 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
             )}
             
             {/* Kitchen Hours */}
-            <div className="hidden sm:flex items-center space-x-2 text-sm bg-white/20 px-4 py-2 rounded-full backdrop-blur border border-white/30">
+            <div className="hidden sm:flex items-center space-x-2 text-sm bg-yellow-500/20 px-4 py-2 rounded-full backdrop-blur border border-yellow-300/30">
               <Clock className="w-4 h-4 text-yellow-300" />
-              <span className="font-medium text-white">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
+              <span className="font-medium text-yellow-100">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
             </div>
             
             {/* Language Toggle - moved to the end */}
@@ -90,11 +90,11 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               variant="ghost"
               size="sm"
               onClick={toggleLanguage}
-              className="text-white hover:bg-white/10 p-2"
+              className="text-yellow-200 hover:bg-yellow-500/20 p-2"
               title={t('language')}
             >
-              <Languages className="w-4 h-4 mr-1" />
-              <span className="text-xs font-semibold">{language.toUpperCase()}</span>
+              <Languages className="w-4 h-4 mr-1 text-yellow-300" />
+              <span className="text-xs font-semibold text-yellow-200">{language.toUpperCase()}</span>
             </Button>
           </div>
         </div>
