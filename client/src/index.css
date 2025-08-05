@@ -161,13 +161,26 @@
     position: relative !important;
   }
   
-  /* Mobile cart positioning - center right */
+  /* Mobile cart positioning - center right and always fixed */
   .mobile-cart-center {
     position: fixed !important;
     top: 50% !important;
     right: 1rem !important;
     transform: translateY(-50%) !important;
     z-index: 9998 !important;
+    /* Prevent any movement during scroll */
+    will-change: auto !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    /* Force hardware acceleration for smooth positioning */
+    transform: translateY(-50%) translateZ(0) !important;
+    -webkit-transform: translateY(-50%) translateZ(0) !important;
+  }
+  
+  /* Ensure no scroll interference */
+  .mobile-cart-center,
+  .mobile-cart-center * {
+    pointer-events: auto !important;
   }
   
   /* Gradient background for header */
