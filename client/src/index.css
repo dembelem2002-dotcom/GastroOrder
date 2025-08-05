@@ -125,6 +125,25 @@
     background-color: var(--restaurant-warning);
   }
   
+  /* Fixed header styles */
+  .header-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  /* Gradient background for header */
+  .bg-gradient-african {
+    background: linear-gradient(135deg, 
+      var(--restaurant-primary) 0%, 
+      var(--restaurant-secondary) 50%, 
+      var(--restaurant-accent) 100%);
+  }
+  
   .bg-restaurant-bg {
     background-color: var(--restaurant-bg);
   }
