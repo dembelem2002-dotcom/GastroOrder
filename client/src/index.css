@@ -144,7 +144,7 @@
     z-index: 9999 !important;
   }
   
-  /* Force fixed positioning for client page header */
+  /* Force fixed positioning for client page header with maximum stability */
   .client-header-container {
     position: fixed !important;
     top: 0 !important;
@@ -154,11 +154,42 @@
     z-index: 9999 !important;
     transform: none !important;
     transition: none !important;
+    /* Enhanced stability for all content */
+    will-change: auto !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    /* Force hardware acceleration */
+    transform: translateZ(0) !important;
+    -webkit-transform: translateZ(0) !important;
+    /* Prevent layout shifts */
+    contain: layout style !important;
+    overflow: visible !important;
   }
   
-  /* Prevent any scrolling on the header */
+  /* Ensure all header elements stay stable during scroll */
   .client-header-container * {
     position: relative !important;
+    /* Prevent text selection interference */
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    /* Prevent touch callouts on mobile */
+    -webkit-touch-callout: none !important;
+    /* Hardware acceleration for all elements */
+    transform: translateZ(0) !important;
+    -webkit-transform: translateZ(0) !important;
+    /* Prevent subpixel rendering issues */
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+  
+  /* Allow interaction with buttons and inputs */
+  .client-header-container button,
+  .client-header-container input,
+  .client-header-container a {
+    -webkit-user-select: auto !important;
+    user-select: auto !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
   }
   
   /* Mobile cart positioning - center right and always fixed */
