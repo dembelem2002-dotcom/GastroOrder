@@ -28,6 +28,7 @@ This is a QR code-based restaurant ordering system called "STG Afro Lounge" that
 - **Complete Table System Implementation (August 5, 2025)**: Implemented full table numbering system 1-22 plus VIP 1 and VIP 2 with specialized QR code generation, VIP table styling, and comprehensive QR code management in admin panel
 - **Bulk QR Download System (August 5, 2025)**: Added comprehensive bulk download functionality for all 24 table QR codes with progress tracking, professional flyer generation with authentic STG logo, and organized file management system
 - **Automatic Order History Cleanup (August 5, 2025)**: Implemented 24-hour automatic deletion system for orders and notifications, running cleanup every hour to maintain database performance and privacy compliance
+- **Three-Language Support (August 6, 2025)**: Extended bilingual system to trilingual with German, English, and French support throughout the client interface, including updated language toggle cycling through all three languages
 
 # User Preferences
 

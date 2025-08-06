@@ -42,8 +42,8 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
                 {orderType && (
                   <span className="bg-yellow-500/30 px-2 py-0.5 rounded text-xs text-yellow-100">
                     {orderType === 'dine_in' 
-                      ? (t('language') === 'de' ? 'Im Restaurant' : 'Dine In')
-                      : (t('language') === 'de' ? 'Takeaway' : 'Takeaway')
+                      ? (language === 'de' ? 'Im Restaurant' : language === 'en' ? 'Dine In' : 'Sur Place')
+                      : (language === 'de' ? 'Takeaway' : language === 'en' ? 'Takeaway' : 'À Emporter')
                     }
                   </span>
                 )}
@@ -82,7 +82,7 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
             {/* Kitchen Hours */}
             <div className="hidden sm:flex items-center space-x-2 text-sm bg-yellow-500/20 px-4 py-2 rounded-full backdrop-blur border border-yellow-300/30">
               <Clock className="w-4 h-4 text-yellow-300" />
-              <span className="font-medium text-yellow-100">{language === 'de' ? 'Küche bis 22:00' : 'Kitchen until 10 PM'}</span>
+              <span className="font-medium text-yellow-100">{t('kitchenHours')}</span>
             </div>
             
             {/* Language Toggle - moved to the end */}
@@ -91,7 +91,7 @@ export default function Header({ tableNumber, totalOrderCount = 0, orderType, on
               size="sm"
               onClick={toggleLanguage}
               className="text-yellow-200 hover:bg-yellow-500/20 p-2"
-              title={t('language')}
+              title={`${t('language')}: ${language === 'de' ? t('german') : language === 'en' ? t('english') : t('french')}`}
             >
               <Languages className="w-4 h-4 mr-1 text-yellow-300" />
               <span className="text-xs font-semibold text-yellow-200">{language.toUpperCase()}</span>
