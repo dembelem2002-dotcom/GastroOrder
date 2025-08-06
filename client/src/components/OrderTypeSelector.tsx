@@ -28,10 +28,10 @@ export default function OrderTypeSelector({ tableNumber, onOrderTypeSelect }: Or
           </div>
 
           <div className="space-y-4">
-            {/* Dine In Option */}
+            {/* Dine In Option - Black */}
             <Button
               onClick={() => onOrderTypeSelect('dine_in')}
-              className="w-full h-20 bg-gradient-to-r from-restaurant-primary to-restaurant-secondary hover:from-restaurant-secondary hover:to-restaurant-primary text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center space-y-2"
+              className="w-full h-20 bg-gradient-to-r from-black to-gray-800 hover:from-gray-800 hover:to-black text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center space-y-2"
             >
               <Utensils className="w-8 h-8" />
               <div className="text-center">
@@ -44,10 +44,10 @@ export default function OrderTypeSelector({ tableNumber, onOrderTypeSelect }: Or
               </div>
             </Button>
 
-            {/* Takeaway Option */}
+            {/* Takeaway Option - Gold */}
             <Button
               onClick={() => onOrderTypeSelect('takeaway')}
-              className="w-full h-20 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center space-y-2"
+              className="w-full h-20 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-orange-500 hover:to-yellow-500 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center space-y-2"
             >
               <ShoppingBag className="w-8 h-8" />
               <div className="text-center">
