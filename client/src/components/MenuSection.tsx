@@ -131,8 +131,15 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
               <div key={subcategory} className="mb-6 last:mb-0">
                 {subcategory !== 'main' && (
                   <div className="mb-4">
-                    <h4 className="text-xl font-semibold text-restaurant-primary uppercase mb-3">
-                      {subcategory}
+                    <h4 className="text-xl font-semibold text-restaurant-primary uppercase mb-3 flex items-center gap-2">
+                      {subcategory === 'Plats Camerounais' ? (
+                        <>
+                          <span className="text-2xl">🇨🇲</span>
+                          Kamerunische Gerichte
+                        </>
+                      ) : (
+                        subcategory
+                      )}
                     </h4>
                     <Separator className="mb-4" />
                   </div>

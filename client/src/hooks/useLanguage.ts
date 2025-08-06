@@ -371,6 +371,13 @@ export const translations: Translations = {
     de: "Fehler",
     en: "Error",
     fr: "Erreur"
+  },
+  
+  // Cameroon dishes
+  cameroonDishes: {
+    de: "Kamerunische Gerichte",
+    en: "Cameroon Dishes",
+    fr: "Plats Camerounais"
   }
 };
 
