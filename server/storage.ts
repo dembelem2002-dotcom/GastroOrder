@@ -191,6 +191,13 @@ export class MemStorage implements IStorage {
       { itemNumber: "C1", name: "Eru", description: "", price: "15.00", category: "Gerichte", subcategory: "Plats Camerounais", sortOrder: 320 },
       { itemNumber: "C2", name: "Ndolé", description: "", price: "15.00", category: "Gerichte", subcategory: "Plats Camerounais", sortOrder: 321 },
       { itemNumber: "C3", name: "Poisson braisé", description: "", price: "20.00", category: "Gerichte", subcategory: "Plats Camerounais", sortOrder: 322 },
+
+      // GERICHTE - Nigerian Gerichte
+      { itemNumber: "N1", name: "Amala & Ewedu", description: "Traditional Nigerian yam flour with ewedu soup", price: "12.00", category: "Gerichte", subcategory: "Nigerian Gerichte", sortOrder: 330 },
+      { itemNumber: "N2", name: "Pounded Yam & Egusi", description: "Nigerian pounded yam with egusi soup", price: "12.00", category: "Gerichte", subcategory: "Nigerian Gerichte", sortOrder: 331 },
+      { itemNumber: "N3", name: "Eba & Okro Soup", description: "Cassava fufu with okra soup", price: "10.00", category: "Gerichte", subcategory: "Nigerian Gerichte", sortOrder: 332 },
+      { itemNumber: "N4", name: "Tuwo Shinkafa", description: "Northern Nigerian rice dish", price: "12.00", category: "Gerichte", subcategory: "Nigerian Gerichte", sortOrder: 333 },
+      { itemNumber: "N5", name: "Suya", description: "Spiced grilled meat skewers", price: "8.00", category: "Gerichte", subcategory: "Nigerian Gerichte", sortOrder: 334 },
     ];
 
     defaultItems.forEach(item => {
