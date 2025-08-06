@@ -12,6 +12,7 @@ import backgroundImage from "@assets/photo 1 stg_1754425235263.jpeg";
 import cocktailsImg from "@assets/WhatsApp Image 2025-08-05 at 23.04.51_1754428401197.jpeg";
 import gerichteImg from "@assets/WhatsApp Image 2025-08-05 at 23.11.03_1754428331413.jpeg";
 import cameroonFlag from "@assets/Flag_of_Cameroon.svg_1754474115168.png";
+import nigeriaFlag from "@assets/Flag_of_Nigeria.svg_1754474431663.png";
 
 interface MenuSectionProps {
   onAddToOrder: (item: MenuItem) => void;
@@ -145,6 +146,21 @@ export default function MenuSection({ onAddToOrder }: MenuSectionProps) {
                         <h4 className="relative text-2xl font-bold text-white uppercase mb-3 flex items-center gap-3 drop-shadow-lg">
                           <span className="text-3xl">🇨🇲</span>
                           Kamerunische Gerichte
+                        </h4>
+                      </div>
+                    ) : subcategory === 'Nigerian Gerichte' ? (
+                      <div 
+                        className="relative mb-4 p-6 rounded-xl overflow-hidden"
+                        style={{
+                          backgroundImage: `url(${nigeriaFlag})`,
+                          backgroundSize: 'cover',
+                          backgroundPosition: 'center'
+                        }}
+                      >
+                        <div className="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+                        <h4 className="relative text-2xl font-bold text-white uppercase mb-3 flex items-center gap-3 drop-shadow-lg">
+                          <span className="text-3xl">🇳🇬</span>
+                          Nigerian Gerichte
                         </h4>
                       </div>
                     ) : (

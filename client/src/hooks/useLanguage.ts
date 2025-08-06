@@ -378,6 +378,13 @@ export const translations: Translations = {
     de: "Kamerunische Gerichte",
     en: "Cameroon Dishes",
     fr: "Plats Camerounais"
+  },
+  
+  // Nigerian dishes
+  nigerianDishes: {
+    de: "Nigerian Gerichte",
+    en: "Nigerian Dishes",
+    fr: "Plats Nigérians"
   }
 };
 
