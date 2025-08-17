@@ -1,0 +1,373 @@
+<html lang="de" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Gastro24 - QR Bestellsystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'restaurant-primary': '#8B4513',
+                        'restaurant-secondary': '#F4A460',
+                        'restaurant-success': '#228B22',
+                        'restaurant-warning': '#FF8C00',
+                        'restaurant-bg': '#FFF8DC',
+                        'restaurant-dark': '#2C2C2C'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-restaurant-bg min-h-full font-sans">
+    <!-- @COMPONENT: QROrderingSystem -->
+    <div class="min-h-screen">
+        <!-- Mobile Header -->
+        <header class="bg-restaurant-primary text-white p-4 shadow-lg">
+            <div class="container mx-auto">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <i class="fas fa-utensils text-2xl"></i>
+                        <div>
+                            <h1 class="text-xl font-bold">D-Gastro24</h1>
+                            <p class="text-sm opacity-90">Tisch <span data-bind="tableNumber" class="font-semibold">5</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="bg-restaurant-warning px-2 py-1 rounded-full text-xs font-medium" data-bind="orderCount">
+                            <span data-mock="true">2</span> Bestellungen
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="container mx-auto p-4">
+            <!-- Customer View (Mobile First) -->
+            <div class="lg:grid lg:grid-cols-3 lg:gap-8">
+                <!-- Menu Section -->
+                <div class="lg:col-span-2 mb-8 lg:mb-0">
+                    <!-- @COMPONENT: MenuSection -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-bold text-restaurant-dark flex items-center">
+                                <i class="fas fa-book-open mr-3 text-restaurant-primary"></i>
+                                Unsere Speisekarte
+                            </h2>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>
+                                Küche bis 22:00 Uhr
+                            </div>
+                        </div>
+
+                        <!-- @MAP: menuItems.map(item => ( -->
+                        <!-- Menu Item 1: Schnitzel -->
+                        <div class="bg-gradient-to-r from-white to-restaurant-bg border border-restaurant-secondary/20 rounded-lg p-4 mb-4 shadow-sm hover:shadow-md transition-shadow" data-mock="true">
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <!-- A golden crispy schnitzel with french fries on a white plate -->
+                                <img src="https://pixabay.com/get/g02c368e059bdc918e7d7af24e7dc00636c42ccff95f5e1d3ba7f51a225913c26d6f8646b89e45a47e765f3b252a18ea2c9cc215aa541f890a5be49550e4e0e06_1280.jpg" 
+                                     alt="Schnitzel mit Pommes" 
+                                     class="w-full sm:w-32 h-24 object-cover rounded-lg" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-restaurant-dark">Wiener Schnitzel mit Pommes</h3>
+                                        <span class="text-xl font-bold text-restaurant-primary">12,00€</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Zartes Kalbsschnitzel, goldbraun gebraten, serviert mit knusprigen Pommes frites und frischem Salat</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">
+                                                <i class="fas fa-leaf mr-1"></i>Frisch zubereitet
+                                            </span>
+                                            <span><i class="fas fa-clock mr-1"></i>15-20 Min</span>
+                                        </div>
+                                        <button class="bg-restaurant-primary hover:bg-restaurant-primary/90 text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center" data-event="click:handleOrder" data-implementation="Add item to order">
+                                            <i class="fas fa-plus mr-2"></i>
+                                            Bestellen
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 2: Bratwurst -->
+                        <div class="bg-gradient-to-r from-white to-restaurant-bg border border-restaurant-secondary/20 rounded-lg p-4 mb-4 shadow-sm hover:shadow-md transition-shadow" data-mock="true">
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <!-- Traditional German bratwurst with sauerkraut on a wooden plate -->
+                                <img src="https://pixabay.com/get/g02a2c79e9d41389c8561c586662082fb9262357c21200140fb99b240fca9ecf841f47557e601946d5b4ad2c30afc09c5e26db207bb21a6359108148437bb7f9d_1280.jpg" 
+                                     alt="Bratwurst mit Sauerkraut" 
+                                     class="w-full sm:w-32 h-24 object-cover rounded-lg" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-restaurant-dark">Thüringer Bratwurst mit Sauerkraut</h3>
+                                        <span class="text-xl font-bold text-restaurant-primary">9,00€</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Original Thüringer Bratwurst gegrillt, dazu hausgemachtes Sauerkraut und Senf</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded-full">
+                                                <i class="fas fa-fire mr-1"></i>Traditionell
+                                            </span>
+                                            <span><i class="fas fa-clock mr-1"></i>10-15 Min</span>
+                                        </div>
+                                        <button class="bg-restaurant-primary hover:bg-restaurant-primary/90 text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center" data-event="click:handleOrder" data-implementation="Add item to order">
+                                            <i class="fas fa-plus mr-2"></i>
+                                            Bestellen
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Menu Item 3: Veggie Burger -->
+                        <div class="bg-gradient-to-r from-white to-restaurant-bg border border-restaurant-secondary/20 rounded-lg p-4 mb-4 shadow-sm hover:shadow-md transition-shadow" data-mock="true">
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <!-- A gourmet vegetarian burger with fresh vegetables and a sesame bun -->
+                                <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=200" 
+                                     alt="Veggie-Burger" 
+                                     class="w-full sm:w-32 h-24 object-cover rounded-lg" />
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-restaurant-dark">Veggie-Burger Deluxe</h3>
+                                        <span class="text-xl font-bold text-restaurant-primary">10,00€</span>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-3">Hausgemachter Gemüse-Patty mit Avocado, Tomaten und Rucola im Brioche-Brötchen</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-2 text-xs text-gray-500">
+                                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded-full">
+                                                <i class="fas fa-seedling mr-1"></i>Vegetarisch
+                                            </span>
+                                            <span><i class="fas fa-clock mr-1"></i>12-18 Min</span>
+                                        </div>
+                                        <button class="bg-restaurant-primary hover:bg-restaurant-primary/90 text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center" data-event="click:handleOrder" data-implementation="Add item to order">
+                                            <i class="fas fa-plus mr-2"></i>
+                                            Bestellen
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP -->
+
+                        <!-- Payment Info -->
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mt-6">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-info-circle text-yellow-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-yellow-800 mb-1">Zahlungshinweis</h4>
+                                    <p class="text-sm text-yellow-700">💰 Zahlung erfolgt in bar beim Servicepersonal. Karten- und Digitalzahlung auf Anfrage möglich.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: MenuSection -->
+
+                    <!-- Current Order Summary (Mobile) -->
+                    <!-- @COMPONENT: OrderSummary -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 lg:hidden" data-bind="currentOrder">
+                        <h3 class="text-lg font-bold text-restaurant-dark mb-4 flex items-center">
+                            <i class="fas fa-shopping-cart mr-2 text-restaurant-primary"></i>
+                            Ihre Bestellung
+                        </h3>
+                        
+                        <!-- @STATE: orderItems:array = [] -->
+                        <div class="space-y-3" data-mock="true">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <div class="flex-1">
+                                    <span class="font-medium">Wiener Schnitzel mit Pommes</span>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <button class="text-restaurant-primary hover:bg-restaurant-primary/10 w-6 h-6 rounded-full flex items-center justify-center text-sm" data-event="click:decreaseQuantity">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="text-sm bg-gray-100 px-2 py-1 rounded">1</span>
+                                        <button class="text-restaurant-primary hover:bg-restaurant-primary/10 w-6 h-6 rounded-full flex items-center justify-center text-sm" data-event="click:increaseQuantity">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-restaurant-primary">12,00€</span>
+                            </div>
+                            
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <div class="flex-1">
+                                    <span class="font-medium">Thüringer Bratwurst</span>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <button class="text-restaurant-primary hover:bg-restaurant-primary/10 w-6 h-6 rounded-full flex items-center justify-center text-sm" data-event="click:decreaseQuantity">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <span class="text-sm bg-gray-100 px-2 py-1 rounded">1</span>
+                                        <button class="text-restaurant-primary hover:bg-restaurant-primary/10 w-6 h-6 rounded-full flex items-center justify-center text-sm" data-event="click:increaseQuantity">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-restaurant-primary">9,00€</span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-4 mt-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-lg font-bold">Gesamtsumme:</span>
+                                <span class="text-xl font-bold text-restaurant-primary" data-bind="totalAmount">21,00€</span>
+                            </div>
+                            
+                            <button class="w-full bg-restaurant-success hover:bg-restaurant-success/90 text-white py-3 rounded-lg font-semibold transition-colors flex items-center justify-center" data-event="click:submitOrder" data-implementation="Submit order to kitchen">
+                                <i class="fas fa-check mr-2"></i>
+                                Bestellung abschicken
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: OrderSummary -->
+                </div>
+
+                <!-- Admin Dashboard (Desktop Sidebar) -->
+                <!-- @COMPONENT: AdminDashboard -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-lg p-6 sticky top-4">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-restaurant-dark flex items-center">
+                                <i class="fas fa-cog mr-2 text-restaurant-primary"></i>
+                                Admin-Dashboard
+                            </h2>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-restaurant-success rounded-full animate-pulse"></div>
+                                <span class="text-xs text-gray-500">Live</span>
+                            </div>
+                        </div>
+
+                        <!-- Order Notifications -->
+                        <div class="mb-6">
+                            <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                                <i class="fas fa-bell mr-2"></i>
+                                Neue Bestellungen
+                            </h3>
+                            
+                            <!-- @STATE: notifications:array = [] -->
+                            <div class="bg-gray-50 rounded-lg p-3 max-h-64 overflow-y-auto" data-mock="true">
+                                <div class="space-y-2">
+                                    <div class="bg-restaurant-warning/10 border border-restaurant-warning/20 rounded-lg p-3">
+                                        <div class="flex items-start justify-between">
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-restaurant-dark">Tisch 5</p>
+                                                <p class="text-xs text-gray-600 mt-1">Neue Bestellung: Wiener Schnitzel mit Pommes</p>
+                                                <p class="text-xs text-gray-500 mt-1">vor 2 Minuten</p>
+                                            </div>
+                                            <button class="text-restaurant-success hover:bg-restaurant-success/10 p-1 rounded" data-event="click:markAsRead">
+                                                <i class="fas fa-check text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-restaurant-warning/10 border border-restaurant-warning/20 rounded-lg p-3">
+                                        <div class="flex items-start justify-between">
+                                            <div class="flex-1">
+                                                <p class="text-sm font-medium text-restaurant-dark">Tisch 3</p>
+                                                <p class="text-xs text-gray-600 mt-1">Neue Bestellung: Veggie-Burger Deluxe</p>
+                                                <p class="text-xs text-gray-500 mt-1">vor 5 Minuten</p>
+                                            </div>
+                                            <button class="text-restaurant-success hover:bg-restaurant-success/10 p-1 rounded" data-event="click:markAsRead">
+                                                <i class="fas fa-check text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center py-4 text-gray-500 text-sm" style="display: none;" data-bind="emptyState">
+                                    <i class="fas fa-inbox text-2xl mb-2 block"></i>
+                                    Keine neuen Bestellungen
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kitchen Status -->
+                        <div class="mb-6">
+                            <h3 class="text-sm font-semibold text-gray-700 mb-3 flex items-center">
+                                <i class="fas fa-fire mr-2"></i>
+                                Küchenstatus
+                            </h3>
+                            
+                            <div class="space-y-2" data-mock="true">
+                                <div class="flex items-center justify-between p-2 bg-yellow-50 rounded-lg">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div>
+                                        <span class="text-sm">Tisch 5 - Schnitzel</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">8 Min</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm">Tisch 3 - Veggie-Burger</span>
+                                    </div>
+                                    <span class="text-xs text-restaurant-success">Fertig</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stats -->
+                        <div class="border-t border-gray-200 pt-4">
+                            <h3 class="text-sm font-semibold text-gray-700 mb-3">Heute</h3>
+                            <div class="grid grid-cols-2 gap-4 text-center">
+                                <div class="bg-restaurant-bg/50 rounded-lg p-3">
+                                    <div class="text-lg font-bold text-restaurant-primary" data-bind="todayOrders">24</div>
+                                    <div class="text-xs text-gray-600">Bestellungen</div>
+                                </div>
+                                <div class="bg-restaurant-bg/50 rounded-lg p-3">
+                                    <div class="text-lg font-bold text-restaurant-primary" data-bind="todayRevenue">312€</div>
+                                    <div class="text-xs text-gray-600">Umsatz</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: AdminDashboard -->
+            </div>
+        </div>
+
+        <!-- Floating Action Button (Mobile) -->
+        <div class="fixed bottom-6 right-6 lg:hidden">
+            <button class="bg-restaurant-primary hover:bg-restaurant-primary/90 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors" data-event="click:toggleOrderSummary">
+                <i class="fas fa-shopping-cart text-lg"></i>
+                <span class="absolute -top-2 -right-2 bg-restaurant-warning text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold" data-bind="cartItemCount">2</span>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: QROrderingSystem -->
+
+    <script>
+        // TODO: Implement React state management, API calls, and real-time notifications
+        // TODO: Integrate with Firebase or WebSocket for live order updates
+        // TODO: Add order persistence and table management
+        // TODO: Implement proper form validation and error handling
+        
+        (function() {
+            // Mock notification system for demonstration
+            let notifications = [
+                { id: 1, table: 5, item: "Wiener Schnitzel mit Pommes", time: "vor 2 Minuten" },
+                { id: 2, table: 3, item: "Veggie-Burger Deluxe", time: "vor 5 Minuten" }
+            ];
+            
+            // Mock order management
+            let currentOrder = [
+                { id: 1, name: "Wiener Schnitzel mit Pommes", price: 12.00, quantity: 1 },
+                { id: 2, name: "Thüringer Bratwurst mit Sauerkraut", price: 9.00, quantity: 1 }
+            ];
+            
+            // Simulate real-time updates (for demo purposes)
+            setInterval(() => {
+                // This would be replaced with actual WebSocket or Firebase listeners
+                console.log("Checking for new orders...");
+            }, 5000);
+        })();
+    </script>
+</body>
+</html>
